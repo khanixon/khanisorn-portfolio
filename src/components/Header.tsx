@@ -72,9 +72,6 @@ export const Header = () => {
           position: "fixed",
         }}
       >
-        <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
-          {display.location && <Row s={{ hide: true }}>{person.location}</Row>}
-        </Row>
         <Row fillWidth horizontal="center">
           <Row
             background="page"
@@ -87,7 +84,7 @@ export const Header = () => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
+                <ToggleButton prefixIcon="home" href="/" size="l" selected={pathname === "/"} />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
               {routes["/work"] && (
@@ -96,6 +93,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="grid"
                       href="/work"
+                      size="l"
                       label={work.label}
                       selected={pathname.startsWith("/work")}
                     />
@@ -104,6 +102,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="grid"
                       href="/work"
+                      size="l"
                       selected={pathname.startsWith("/work")}
                     />
                   </Row>
@@ -115,6 +114,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="book"
                       href="/blog"
+                      size="l"
                       label={blog.label}
                       selected={pathname.startsWith("/blog")}
                     />
@@ -123,6 +123,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="book"
                       href="/blog"
+                      size="l"
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>
@@ -134,6 +135,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="gallery"
                       href="/gallery"
+                      size="l"
                       label={gallery.label}
                       selected={pathname.startsWith("/gallery")}
                     />
@@ -142,6 +144,7 @@ export const Header = () => {
                     <ToggleButton
                       prefixIcon="gallery"
                       href="/gallery"
+                      size="l"
                       selected={pathname.startsWith("/gallery")}
                     />
                   </Row>
@@ -156,19 +159,6 @@ export const Header = () => {
             </Row>
           </Row>
         </Row>
-        <Flex fillWidth horizontal="end" vertical="center">
-          <Flex
-            paddingRight="12"
-            horizontal="end"
-            vertical="center"
-            textVariant="body-default-s"
-            gap="20"
-          >
-            <Flex s={{ hide: true }}>
-              {display.time && <TimeDisplay timeZone={person.location} />}
-            </Flex>
-          </Flex>
-        </Flex>
       </Row>
     </>
   );
