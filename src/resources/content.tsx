@@ -22,7 +22,7 @@ const newsletter: Newsletter = {
 const social: Social = [
   // Links are automatically displayed.
   // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the about page
+  // Set essentials: true for links you want to show on the home page
   {
     name: "GitHub",
     icon: "github",
@@ -77,9 +77,10 @@ const home: Home = {
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based {person.role.toLowerCase()} with a passion for transforming complex challenges
-        into simple, elegant design solutions. Their work spans digital interfaces, interactive
-        experiences, and the convergence of design and technology.
+        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
+        {person.role.toLowerCase()} with a passion for transforming complex challenges into simple,
+        elegant design solutions. Their work spans digital interfaces, interactive experiences, and
+        the convergence of design and technology.
       </>
     ),
   },
@@ -149,9 +150,7 @@ const home: Home = {
     skills: [
       {
         title: "Figma",
-        description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
-        ),
+        description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
         tags: [
           {
             name: "Figma",
@@ -176,9 +175,7 @@ const home: Home = {
       },
       {
         title: "Next.js",
-        description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
-        ),
+        description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
         tags: [
           {
             name: "JavaScript",
