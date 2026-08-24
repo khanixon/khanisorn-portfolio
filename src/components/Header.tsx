@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, blog, work, gallery } from "@/resources";
+import { routes, display, home, blog, work, gallery } from "@/resources";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 
@@ -84,25 +84,40 @@ export const Header = () => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" size="l" selected={pathname === "/"} />
+                <>
+                  <Row s={{ hide: true }}>
+                    <ToggleButton
+                      fillWidth
+                      size="l"
+                      prefixIcon="home"
+                      href="/"
+                      label={home.label}
+                      selected={pathname === "/"}
+                    />
+                  </Row>
+                  <Row hide s={{ hide: false }}>
+                    <ToggleButton prefixIcon="home" href="/" size="l" selected={pathname === "/"} />
+                  </Row>
+                </>
               )}
-              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+
               {routes["/work"] && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
+                      fillWidth
+                      size="l"
                       prefixIcon="grid"
                       href="/work"
-                      size="l"
                       label={work.label}
                       selected={pathname.startsWith("/work")}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      size="l"
                       prefixIcon="grid"
                       href="/work"
-                      size="l"
                       selected={pathname.startsWith("/work")}
                     />
                   </Row>
@@ -112,18 +127,19 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
+                      fillWidth
+                      size="l"
                       prefixIcon="book"
                       href="/blog"
-                      size="l"
                       label={blog.label}
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      size="l"
                       prefixIcon="book"
                       href="/blog"
-                      size="l"
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>
@@ -133,18 +149,19 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
+                      fillWidth
+                      size="l"
                       prefixIcon="gallery"
                       href="/gallery"
-                      size="l"
                       label={gallery.label}
                       selected={pathname.startsWith("/gallery")}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
+                      size="l"
                       prefixIcon="gallery"
                       href="/gallery"
-                      size="l"
                       selected={pathname.startsWith("/gallery")}
                     />
                   </Row>
