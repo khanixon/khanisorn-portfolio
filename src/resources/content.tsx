@@ -1,5 +1,4 @@
-import { Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
+import type { Blog, Gallery, Home, Newsletter, Person, Projects, Social } from "@/types";
 
 const person: Person = {
   firstName: "Selene",
@@ -58,7 +57,7 @@ const social: Social = [
 const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
-  label: "About me",
+  label: "About Me",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
   tableOfContent: {
@@ -204,6 +203,15 @@ const home: Home = {
   },
 };
 
+const projects: Projects = {
+  path: "/projects",
+  label: "My Projects",
+  title: `Projects – ${person.name}`,
+  description: `Design and dev projects by ${person.name}`,
+  // Create new project pages by adding a new .mdx file to app/blog/posts
+  // All projects will be listed on the /home and /projects routes
+};
+
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
@@ -211,15 +219,6 @@ const blog: Blog = {
   description: `Read what ${person.name} has been up to recently`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
-};
-
-const work: Work = {
-  path: "/work",
-  label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
 };
 
 const gallery: Gallery = {
@@ -273,4 +272,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, home, blog, work, gallery };
+export { blog, gallery, home, newsletter, person, projects, social };

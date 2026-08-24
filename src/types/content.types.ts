@@ -1,5 +1,5 @@
-import { IconName } from "@/resources/icons";
 import { zones } from "tzdata";
+import { IconName } from "@/resources/icons";
 
 /**
  * IANA time zone string (e.g., 'Asia/Calcutta', 'Europe/Vienna').
@@ -203,10 +203,10 @@ export interface Home extends BasePageConfig {
 export interface Blog extends BasePageConfig {}
 
 /**
- * Work/projects page configuration.
- * @description Configuration for the Work/Projects page, including metadata and navigation label.
+ * Projects page configuration.
+ * @description Configuration for the Projects page, including metadata and navigation label.
  */
-export interface Work extends BasePageConfig {}
+export interface Projects extends BasePageConfig {}
 
 /**
  * Gallery page configuration.
