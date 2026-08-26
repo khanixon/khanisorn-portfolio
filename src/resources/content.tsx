@@ -1,49 +1,30 @@
+// KNITZ Portfolio Content
 import type { Blog, Gallery, Home, Newsletter, Person, Projects, Social } from "@/types";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
+  firstName: "Khanisorn",
+  lastName: "Chanthaprom",
+  name: `Khanisorn Chanthaprom`,
+  role: "Full-stack Developer",
   avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
-  locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
-};
-
-const newsletter: Newsletter = {
-  display: true,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>My weekly newsletter about creativity and engineering</>,
+  email: "leo.knitz@gmail.com",
+  phone: "063-5167320",
+  location: "Asia/Bangkok",
+  languages: ["Thai", "English"],
+  locale: "en",
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the home page
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
+    link: "https://github.com/khanixon",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
-    essential: true,
-  },
-  {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
-  },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    link: "https://linkedin.com/in/khanisorn",
     essential: true,
   },
   {
@@ -59,217 +40,118 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "About Me",
   title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  tableOfContent: {
-    display: true,
-    subItems: false,
-  },
-  avatar: {
-    display: true,
-  },
-  calendar: {
-    display: true,
-    link: "https://cal.com",
-  },
+  description: `Full-stack Developer with 5+ years experience in Backend, DevOps & Cross-platform Development`,
+  
   intro: {
     display: true,
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
-        {person.role.toLowerCase()} with a passion for transforming complex challenges into simple,
-        elegant design solutions. Their work spans digital interfaces, interactive experiences, and
-        the convergence of design and technology.
+        Full-stack Developer with 5+ years experience building web and mobile applications.
+        Specialized in NestJS backend, React/Next.js frontend, Flutter mobile apps, and AWS infrastructure.
+        Passionate about creating scalable, maintainable products that solve real-world problems.
       </>
     ),
   },
+
   work: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "Freelance",
+        timeframe: "Nov 2568 - Present",
+        role: "Full-stack Developer",
         achievements: [
-          <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
-          </>,
-          <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
-          </>,
+          <>ออกแบบ UX/UI ด้วย Figma พร้อมวางสถาปัตยกรรมระบบและ database</>,
+          <>พัฒนา Web และ Mobile Application ด้วย React (Next.js) และ Flutter</>,
+          <>วาง CI/CD pipeline ด้วย GitLab CI ตั้งแต่ build จนถึง deploy บน AWS</>,
         ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
+        company: "แมพพ้อยท์เอเซีย โลจิสติกส์ โซลูชั่นส์",
+        timeframe: "Jul 2566 - Aug 2568",
+        role: "Full-stack Developer",
         achievements: [
-          <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
-          </>,
+          <>ออกแบบ UX/UI ด้วย Figma และพัฒนา Mobile Application ด้วย Flutter และ React Native</>,
+          <>พัฒนา Web Dashboard ด้วย React (Next.js) พร้อม integrate Google Maps API</>,
+          <>ดูแล store policy และติดตามวิเคราะห์ผู้ใช้งานผ่าน Google Play Console</>,
+        ],
+        images: [],
+      },
+      {
+        company: "สำนักเทคโนโลยีดิจิทัล มหาวิทยาลัยขอนแก่น",
+        timeframe: "Apr 2565 - Jun 2565",
+        role: "System Developer",
+        achievements: [
+          <>พัฒนาระบบจดจำป้ายทะเบียนรถด้วย Python แสดงผลแบบ real-time</>,
+          <>เขียนโปรแกรมและติดตั้ง Raspberry Pi เพื่อควบคุมอุปกรณ์ฮาร์ดแวร์</>,
         ],
         images: [],
       },
     ],
   },
+
   studies: {
-    display: true, // set to false to hide this section
-    title: "Studies",
+    display: true,
+    title: "Education",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
+        name: "มหาวิทยาลัยราชภัฏอุดรธานี",
+        description: <>ปริญญาตรี วิศวกรรมคอมพิวเตอร์และการสื่อสาร (2562-2566)</>,
       },
       {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "วิทยาลัยอาชีวศึกษาหนองคาย",
+        description: <>ประกาศนียบัตรวิชาชีพชั้นสูง เทคโนโลยีสารสนเทศ (2560-2562)</>,
       },
     ],
   },
+
   technical: {
-    display: true, // set to false to hide this section
-    title: "Technical skills",
+    display: true,
+    title: "Technical Skills",
     skills: [
       {
-        title: "Figma",
-        description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
+        title: "Backend Development",
+        description: <>NestJS, Express.js, Node.js, REST API Design, PostgreSQL, MongoDB</>,
         tags: [
-          {
-            name: "Figma",
-            icon: "figma",
-          },
+          { name: "NestJS", icon: "nest" },
+          { name: "Node.js", icon: "javascript" },
+          { name: "PostgreSQL", icon: "database" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        title: "Next.js",
-        description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
+        title: "Frontend Development",
+        description: <>React, Next.js, TypeScript, Figma, CSS Modules, Responsive Design</>,
         tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
-            name: "Next.js",
-            icon: "nextjs",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
+          { name: "React", icon: "react" },
+          { name: "Next.js", icon: "javascript" },
+          { name: "TypeScript", icon: "typescript" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
+        images: [],
+      },
+      {
+        title: "Mobile Development",
+        description: <>Flutter, React Native (Expo), Dart, Cross-platform Development</>,
+        tags: [
+          { name: "Flutter", icon: "flutter" },
+          { name: "Dart", icon: "dart" },
         ],
+        images: [],
+      },
+      {
+        title: "Cloud & DevOps",
+        description: <>AWS (EC2, S3, Lambda), Docker, Terraform, GitLab CI/CD, Fastlane</>,
+        tags: [
+          { name: "AWS", icon: "aws" },
+          { name: "Docker", icon: "docker" },
+        ],
+        images: [],
       },
     ],
   },
 };
 
-const projects: Projects = {
-  path: "/projects",
-  label: "My Projects",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /projects routes
-};
-
-const blog: Blog = {
-  path: "/blog",
-  label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
-};
-
-const gallery: Gallery = {
-  path: "/gallery",
-  label: "Gallery",
-  title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
-  images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-3.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-2.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/horizontal-4.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-  ],
-};
-
-export { blog, gallery, home, newsletter, person, projects, social };
+export { person, social, home };
