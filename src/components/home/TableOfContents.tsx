@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Column, Flex, Text } from "@once-ui-system/core";
+import { Column, Flex, Text, Icon } from "@once-ui-system/core";
 import styles from "./home.module.scss";
 
 interface TableOfContentsProps {
@@ -9,6 +9,7 @@ interface TableOfContentsProps {
     title: string;
     display: boolean;
     items: string[];
+    icon?: string;
   }[];
   about: {
     tableOfContent: {
@@ -36,16 +37,9 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
 
   return (
     <Column
-      left="0"
-      style={{
-        top: "50%",
-        transform: "translateY(-50%)",
-        whiteSpace: "nowrap",
-      }}
-      position="fixed"
-      paddingLeft="24"
-      gap="32"
-      m={{ hide: true }}
+      gap="24"
+      fillWidth
+      paddingTop="m"
     >
       {structure
         .filter((section) => section.display)
@@ -54,31 +48,29 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
             <Flex
               cursor="interactive"
               className={styles.hover}
-              gap="8"
+              gap="12"
               vertical="center"
               onClick={() => scrollTo(section.title, 80)}
             >
-              <Flex height="1" minWidth="16" background="neutral-strong"></Flex>
-              <Text>{section.title}</Text>
+              <Icon name={(section.icon as any) || "document"} size="s" onBackground="neutral-weak" />
+              <Text variant="body-default-s" weight="strong">{section.title}</Text>
             </Flex>
             {about.tableOfContent.subItems && (
-              <>
+              <Column gap="8" paddingLeft="32">
                 {section.items.map((item, itemIndex) => (
                   <Flex
                     l={{ hide: true }}
                     key={itemIndex}
-                    style={{ cursor: "pointer" }}
+                    style={{ cursor: "pointer", opacity: 0.7 }}
                     className={styles.hover}
                     gap="12"
-                    paddingLeft="24"
                     vertical="center"
                     onClick={() => scrollTo(item, 80)}
                   >
-                    <Flex height="1" minWidth="8" background="neutral-strong"></Flex>
-                    <Text>{item}</Text>
+                    <Text variant="body-default-s">{item}</Text>
                   </Flex>
                 ))}
-              </>
+              </Column>
             )}
           </Column>
         ))}

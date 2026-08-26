@@ -33,21 +33,25 @@ export default function Home() {
       title: home.intro.title,
       display: home.intro.display,
       items: [],
+      icon: "person",
     },
     {
       title: home.work.title,
       display: home.work.display,
       items: home.work.experiences.map((experience) => experience.company),
+      icon: "clipboard",
     },
     {
       title: home.studies.title,
       display: home.studies.display,
       items: home.studies.institutions.map((institution) => institution.name),
+      icon: "document",
     },
     {
       title: home.technical.title,
       display: home.technical.display,
       items: home.technical.skills.map((skill) => skill.title),
+      icon: "computer",
     },
   ];
   return (
@@ -65,31 +69,19 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      {home.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
-        >
-          <TableOfContents structure={structure} about={home} />
-        </Column>
-      )}
       <Row fillWidth s={{ direction: "column"}} horizontal="center">
         {home.avatar.display && (
           <Column
             className={styles.avatar}
             top="64"
-            fitHeight
             position="sticky"
             s={{ position: "relative", style: { top: "auto" } }}
             xs={{ style: { top: "auto" } }}
+            style={{ maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}
             minWidth="160"
             paddingX="l"
             paddingBottom="xl"
-            gap="m"
+            gap="l"
             flex={3}
             horizontal="center"
           >
@@ -99,13 +91,24 @@ export default function Home() {
               {person.location}
             </Row>
             {person.languages && person.languages.length > 0 && (
-              <Row wrap gap="8">
+              <Row wrap gap="8" horizontal="center">
                 {person.languages.map((language, index) => (
                   <Tag key={index} size="l">
                     {language}
                   </Tag>
                 ))}
               </Row>
+            )}
+
+            {home.tableOfContent.display && (
+              <Column hide s={{ hide: false }} paddingTop="l">
+                <TableOfContents structure={structure} about={home} />
+              </Column>
+            )}
+            {home.tableOfContent.display && (
+              <Column s={{ hide: true }} paddingTop="l" fillWidth>
+                <TableOfContents structure={structure} about={home} />
+              </Column>
             )}
           </Column>
         )}
