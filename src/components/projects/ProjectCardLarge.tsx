@@ -1,7 +1,6 @@
 "use client";
 
-import { Card, Column, Media, Row, Text } from "@once-ui-system/core";
-
+import { Card, Column, Media, Row, Text, Tag } from "@once-ui-system/core";
 interface ProjectCardLargeProps {
   post: any;
 }
@@ -17,6 +16,7 @@ export function ProjectCardLarge({ post }: ProjectCardLargeProps) {
       direction="column"
       border="neutral-alpha-weak"
       radius="l-4"
+      style={{ overflow: "hidden" }}
     >
       {coverImage && (
         <Media
@@ -31,13 +31,10 @@ export function ProjectCardLarge({ post }: ProjectCardLargeProps) {
         <Row vertical="center" gap="12" wrap>
           <Text variant="heading-strong-xl">{post.metadata.title}</Text>
           {post.metadata.tag && (
-            <Text variant="label-default-s" onBackground="neutral-medium" style={{ border: "1px solid var(--neutral-alpha-weak)", padding: "4px 8px", borderRadius: "8px" }}>
-              {post.metadata.tag}
-            </Text>
+            <Tag variant="neutral" size="s" label={post.metadata.tag} />
           )}
         </Row>
         <Text variant="body-default-l" onBackground="neutral-weak">
-          {post.metadata.summary}
         </Text>
       </Column>
     </Card>

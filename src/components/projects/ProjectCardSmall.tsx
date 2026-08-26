@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, Column, Media, Row, Text } from "@once-ui-system/core";
+import { Card, Column, Media, Row, Text, Tag } from "@once-ui-system/core";
 
 interface ProjectCardSmallProps {
   post: any;
@@ -20,11 +20,12 @@ export function ProjectCardSmall({ post }: ProjectCardSmallProps) {
       radius="l-4"
       padding="16"
       gap="24"
+      style={{ overflow: "hidden" }}
     >
       {thumbnail && (
-        <Column style={{ width: "240px", flexShrink: 0 }} s={{ style: { width: "100%" } }}>
+        <Column style={{ minWidth: "280px", maxWidth: "280px" }} s={{ style: { minWidth: "100%", maxWidth: "100%" } }}>
           <Media
-            sizes="(max-width: 768px) 100vw, 240px"
+            sizes="(max-width: 768px) 100vw, 280px"
             src={thumbnail}
             alt={post.metadata.title}
             aspectRatio="16 / 9"
@@ -36,9 +37,7 @@ export function ProjectCardSmall({ post }: ProjectCardSmallProps) {
         <Row vertical="center" gap="12" wrap>
           <Text variant="heading-strong-l">{post.metadata.title}</Text>
           {post.metadata.tag && (
-            <Text variant="label-default-s" onBackground="neutral-medium" style={{ border: "1px solid var(--neutral-alpha-weak)", padding: "4px 8px", borderRadius: "8px" }}>
-              {post.metadata.tag}
-            </Text>
+            <Tag variant="neutral" size="s" label={post.metadata.tag} />
           )}
         </Row>
         <Text variant="body-default-m" onBackground="neutral-weak">

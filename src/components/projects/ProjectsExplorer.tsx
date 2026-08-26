@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Column, Row, Input, Button, Text, Heading } from "@once-ui-system/core";
+import { Column, Row, Input, Button, Text, Heading, Grid, ToggleButton } from "@once-ui-system/core";
 import { ProjectCardLarge, ProjectCardSmall } from "@/components";
 
 interface ProjectsExplorerProps {
@@ -11,7 +11,7 @@ interface ProjectsExplorerProps {
 export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [visibleCount, setVisibleCount] = useState(4);
+  const [visibleCount, setVisibleCount] = useState(6);
 
   // Extract unique categories (tags)
   const categories = Array.from(new Set(allProjects.map((p) => p.metadata.tag).filter(Boolean))) as string[];
@@ -29,9 +29,9 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
   const hasMore = (selectedCategory ? filteredProjects.length : otherProjects.length) > visibleCount;
 
   return (
-    <Column fillWidth gap="xl" marginBottom="40" paddingX="l">
+    <Column fillWidth gap="40" marginBottom="40" paddingX="l">
       {/* Search and Filter */}
-      <Column fillWidth gap="m">
+      <Column fillWidth gap="m" marginBottom="40">
         <Input
           id="search"
           label="Search projects"
@@ -39,35 +39,43 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
           onChange={(e) => setSearchQuery(e.target.value)}
         />
         <Row gap="s" wrap>
-          <Button
-            variant={selectedCategory === null ? "primary" : "secondary"}
-            onClick={() => { setSelectedCategory(null); setVisibleCount(4); }}
+          <ToggleButton
+            selected={selectedCategory === null}
+            onClick={() => { setSelectedCategory(null); setVisibleCount(6); }}
+            prefixIcon="sparkle"
             size="m"
           >
             All
-          </Button>
-          {categories.map((category) => (
-            <Button
-              key={category}
-              variant={selectedCategory === category ? "primary" : "secondary"}
-              onClick={() => { setSelectedCategory(category); setVisibleCount(4); }}
-              size="m"
-            >
-              {category}
-            </Button>
-          ))}
+          </ToggleButton>
+          {categories.map((category) => {
+            let icon = "document";
+            if (category.toLowerCase().includes("develop")) icon = "computer";
+            if (category.toLowerCase().includes("design")) icon = "edit";
+
+            return (
+              <ToggleButton
+                key={category}
+                selected={selectedCategory === category}
+                onClick={() => { setSelectedCategory(category); setVisibleCount(6); }}
+                prefixIcon={icon as any}
+                size="m"
+              >
+                {category}
+              </ToggleButton>
+            );
+          })}
         </Row>
       </Column>
 
       {/* Featured Section */}
       {selectedCategory === null && featuredProjects.length > 0 && (
-        <Column fillWidth gap="l">
+        <Column fillWidth gap="l" marginBottom="40">
           <Heading variant="heading-strong-xl">Featured Projects</Heading>
-          <Column fillWidth gap="l">
+          <Grid columns={2} s={{ columns: 1 }} fillWidth gap="16">
             {featuredProjects.map((post) => (
               <ProjectCardLarge key={post.slug} post={post} />
             ))}
-          </Column>
+          </Grid>
         </Column>
       )}
 
@@ -77,14 +85,14 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
           <Heading variant="heading-strong-xl">
             {selectedCategory ? `${selectedCategory} Projects` : "Other Projects"}
           </Heading>
-          <Column fillWidth gap="m">
+          <Grid columns={1} fillWidth gap="16">
             {displayedOtherProjects.map((post) => (
               <ProjectCardSmall key={post.slug} post={post} />
             ))}
-          </Column>
+          </Grid>
           {hasMore && (
             <Row horizontal="center" fillWidth paddingTop="m">
-              <Button onClick={() => setVisibleCount((prev) => prev + 4)} variant="secondary" size="l">
+              <Button onClick={() => setVisibleCount((prev) => prev + 6)} variant="secondary" size="l">
                 Load more projects
               </Button>
             </Row>
