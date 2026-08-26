@@ -8,3 +8,6 @@ export { Providers } from "@/components/Providers";
 export { ScrollToHash } from "@/components/ScrollToHash";
 export { ThemeToggle } from "@/components/ThemeToggle";
 export { CustomMDX } from "@/components/mdx";
+export { ProjectsExplorer } from "./projects/ProjectsExplorer";
+export { ProjectCardLarge } from "./projects/ProjectCardLarge";
+export { ProjectCardSmall } from "./projects/ProjectCardSmall";
