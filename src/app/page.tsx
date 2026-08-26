@@ -106,7 +106,7 @@ export default function Home() {
               </Column>
             )}
             {home.tableOfContent.display && (
-              <Column s={{ hide: true }} paddingTop="l" fillWidth>
+              <Column s={{ hide: true }} paddingTop="l">
                 <TableOfContents structure={structure} about={home} />
               </Column>
             )}

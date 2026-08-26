@@ -38,7 +38,6 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
   return (
     <Column
       gap="24"
-      fillWidth
       paddingTop="m"
     >
       {structure
