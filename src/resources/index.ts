@@ -1,7 +1,7 @@
 // import a pre-defined template for config and content options
 export {
   blog,
-  gallery,
+  contact,
   home,
   newsletter,
   person,

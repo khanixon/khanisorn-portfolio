@@ -4,7 +4,7 @@ import { Fade, Line, Row, ToggleButton } from "@once-ui-system/core";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { blog, display, gallery, home, projects, routes } from "@/resources";
+import { blog, display, contact, home, projects, routes } from "@/resources";
 
 import styles from "./Header.module.scss";
 import { ThemeToggle } from "./ThemeToggle";
@@ -145,24 +145,24 @@ export const Header = () => {
                   </Row>
                 </>
               )}
-              {routes["/gallery"] && (
+              {routes["/contact"] && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       fillWidth
                       size="l"
-                      prefixIcon="gallery"
-                      href="/gallery"
-                      label={gallery.label}
-                      selected={pathname.startsWith("/gallery")}
+                      prefixIcon="person"
+                      href="/contact"
+                      label={contact.label}
+                      selected={pathname.startsWith("/contact")}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       size="l"
-                      prefixIcon="gallery"
-                      href="/gallery"
-                      selected={pathname.startsWith("/gallery")}
+                      prefixIcon="person"
+                      href="/contact"
+                      selected={pathname.startsWith("/contact")}
                     />
                   </Row>
                 </>

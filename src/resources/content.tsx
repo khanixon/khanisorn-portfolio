@@ -181,12 +181,31 @@ const blog: Blog = {
   description: `Articles and notes by ${person.name}`,
 };
 
-const gallery: Gallery = {
-  path: "/gallery",
-  label: "Gallery",
-  title: `Connect & Links`,
+const contact = {
+  path: "/contact",
+  label: "Contact",
+  title: `Connect with ${person.name}`,
   description: `Links and contact info for ${person.name}`,
-  images: [], // Will be ignored once we refactor Gallery to Links
+  links: [
+    {
+      name: "Email Me",
+      description: "leo.knitz@gmail.com",
+      link: "mailto:leo.knitz@gmail.com",
+      icon: "email",
+    },
+    {
+      name: "LinkedIn",
+      description: "Connect professionally",
+      link: "https://linkedin.com/in/khanisorn",
+      icon: "linkedin",
+    },
+    {
+      name: "GitHub",
+      description: "View my open-source work",
+      link: "https://github.com/khanixon",
+      icon: "github",
+    },
+  ]
 };
 
-export { blog, gallery, home, newsletter, person, projects, social };
+export { blog, contact, home, newsletter, person, projects, social };

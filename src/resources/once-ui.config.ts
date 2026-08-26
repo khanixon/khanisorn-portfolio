@@ -20,7 +20,7 @@ const routes: RoutesConfig = {
   "/": true,
   "/projects": true,
   "/blog": true,
-  "/gallery": true,
+  "/contact": true,
 };
 
 const display: DisplayConfig = {
