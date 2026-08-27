@@ -19,6 +19,8 @@ interface ProjectCardProps {
   description: string;
   avatars: { src: string }[];
   link: string;
+  googlePlay?: string;
+  appStore?: string;
   subpages?: { title: string; href: string }[];
 }
 
@@ -30,6 +32,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   description,
   avatars,
   link,
+  googlePlay,
+  appStore,
   subpages,
 }) => {
   return (
@@ -39,6 +43,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           src={images[0]}
           alt={title}
           aspectRatio="16 / 9"
+          radius="m"
           sizes="(max-width: 960px) 100vw, 960px"
         />
       )}
@@ -80,6 +85,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   href={link}
                 >
                   <Text variant="body-default-s">View project</Text>
+                </SmartLink>
+              )}
+              {googlePlay && (
+                <SmartLink
+                  suffixIcon="arrowUpRightFromSquare"
+                  style={{ margin: "0", width: "fit-content" }}
+                  href={googlePlay}
+                >
+                  <Text variant="body-default-s">Google Play</Text>
+                </SmartLink>
+              )}
+              {appStore && (
+                <SmartLink
+                  suffixIcon="arrowUpRightFromSquare"
+                  style={{ margin: "0", width: "fit-content" }}
+                  href={appStore}
+                >
+                  <Text variant="body-default-s">App Store</Text>
                 </SmartLink>
               )}
             </Flex>

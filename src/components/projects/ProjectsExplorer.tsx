@@ -85,6 +85,8 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
                 content={post.content}
                 avatars={post.metadata.team?.map((member: any) => ({ src: member.avatar })) || []}
                 link={post.metadata.link || ""}
+                googlePlay={post.metadata.googlePlay || ""}
+                appStore={post.metadata.appStore || ""}
               />
             ))}
           </Grid>
@@ -109,6 +111,8 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
                 content={post.content}
                 avatars={post.metadata.team?.map((member: any) => ({ src: member.avatar })) || []}
                 link={post.metadata.link || ""}
+                googlePlay={post.metadata.googlePlay || ""}
+                appStore={post.metadata.appStore || ""}
               />
             ))}
           </Grid>
