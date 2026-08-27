@@ -91,7 +91,7 @@ export default async function Project({
   return (
     <Row fillWidth>
       <Column
-        maxWidth={12}
+        maxWidth={20}
         paddingRight="40"
         fitHeight
         position="sticky"
@@ -163,7 +163,7 @@ export default async function Project({
         </Column>
       </Row>
       <Column
-        maxWidth={12}
+        maxWidth={20}
         paddingLeft="40"
         fitHeight
         position="sticky"
