@@ -19,8 +19,6 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
-  googlePlay?: string;
-  appStore?: string;
   featured?: boolean;
   parent?: string;
   order?: number;
@@ -55,8 +53,6 @@ function readMDXFile(filePath: string) {
     tag: data.tag || "",
     team: data.team || [],
     link: data.link || "",
-    googlePlay: data.googlePlay || "",
-    appStore: data.appStore || "",
     featured: data.featured === true,
     parent: data.parent,
     order: data.order,
