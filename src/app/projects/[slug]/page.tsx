@@ -5,6 +5,7 @@ import {
   Column,
   Flex,
   Heading,
+  HeadingNav,
   Line,
   Media,
   Meta,
@@ -15,7 +16,7 @@ import {
 } from "@once-ui-system/core";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CustomMDX, ScrollToHash } from "@/components";
+import { CustomMDX, ProjectSidebarNav, ScrollToHash } from "@/components";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { baseURL, home, person, projects } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
@@ -62,11 +63,25 @@ export default async function Project({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "projects", "posts"]).find((post) => post.slug === slugPath);
+  let allPosts = getPosts(["src", "app", "projects", "posts"]);
+  let post = allPosts.find((post) => post.slug === slugPath);
 
   if (!post) {
     notFound();
   }
+
+  // Determine parent slug (if this is a subpage, use its parent, otherwise use its own slug)
+  const parentSlug = post.metadata.parent || post.slug;
+  
+  // Find all pages belonging to this project
+  const subpages = allPosts
+    .filter((p) => p.slug === parentSlug || p.metadata.parent === parentSlug)
+    .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0))
+    .map((p) => ({
+      title: p.slug === parentSlug ? "Overview" : p.metadata.title,
+      slug: p.slug,
+      order: p.metadata.order || 0,
+    }));
 
   const avatars =
     post.metadata.team?.map((person) => ({
@@ -74,7 +89,20 @@ export default async function Project({
     })) || [];
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
+    <Row fillWidth>
+      <Column
+        maxWidth={12}
+        paddingRight="40"
+        fitHeight
+        position="sticky"
+        top="80"
+        gap="16"
+        m={{ hide: true }}
+      >
+        {subpages.length > 1 && <ProjectSidebarNav subpages={subpages} />}
+      </Column>
+      <Row fillWidth horizontal="center">
+        <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
       <Schema
         as="blogPosting"
         baseURL={baseURL}
@@ -121,7 +149,7 @@ export default async function Project({
       {post.metadata.images.length > 0 && (
         <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
       )}
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
+      <Column as="article" maxWidth="s">
         <CustomMDX source={post.content} />
       </Column>
       <Column fillWidth gap="40" horizontal="center" marginTop="40">
@@ -131,7 +159,20 @@ export default async function Project({
         </Heading>
         <ProjectList exclude={[post.slug]} range={[2]} />
       </Column>
-      <ScrollToHash />
-    </Column>
+          <ScrollToHash />
+        </Column>
+      </Row>
+      <Column
+        maxWidth={12}
+        paddingLeft="40"
+        fitHeight
+        position="sticky"
+        top="80"
+        gap="16"
+        m={{ hide: true }}
+      >
+        <HeadingNav fitHeight />
+      </Column>
+    </Row>
   );
 }

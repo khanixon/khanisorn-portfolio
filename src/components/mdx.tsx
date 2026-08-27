@@ -170,6 +170,30 @@ function createHR() {
   );
 }
 
+function createTable({ children }: { children: ReactNode }) {
+  return (
+    <div style={{ width: "100%", overflowX: "auto", marginBottom: "1.5rem" }}>
+      <table style={{ minWidth: "100%", borderCollapse: "collapse" }}>{children}</table>
+    </div>
+  );
+}
+
+function createTh({ children }: { children: ReactNode }) {
+  return (
+    <th style={{ padding: "0.75rem", borderBottom: "1px solid var(--neutral-border-medium)", textAlign: "left" }}>
+      <Text variant="label-strong-s" onBackground="neutral-strong">{children}</Text>
+    </th>
+  );
+}
+
+function createTd({ children }: { children: ReactNode }) {
+  return (
+    <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--neutral-border-weak)" }}>
+      <Text variant="body-default-s" onBackground="neutral-medium">{children}</Text>
+    </td>
+  );
+}
+
 const components = {
   p: createParagraph as any,
   h1: createHeading("h1") as any,
@@ -186,6 +210,9 @@ const components = {
   ul: createList("ul") as any,
   li: createListItem as any,
   hr: createHR as any,
+  table: createTable as any,
+  th: createTh as any,
+  td: createTd as any,
   Heading,
   Text,
   CodeBlock,

@@ -13,18 +13,19 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(6);
 
+  const mainProjects = allProjects.filter((p) => !p.metadata.parent);
   // Extract unique categories (tags)
-  const categories = Array.from(new Set(allProjects.map((p) => p.metadata.tag).filter(Boolean))) as string[];
+  const categories = Array.from(new Set(mainProjects.map((p) => p.metadata.tag).filter(Boolean))) as string[];
 
-  const filteredProjects = allProjects.filter((project) => {
+  const filteredProjects = mainProjects.filter((project) => {
     const matchesSearch = project.metadata.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           project.metadata.summary.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory ? project.metadata.tag === selectedCategory : true;
     return matchesSearch && matchesCategory;
   });
 
-  const featuredProjects = filteredProjects.slice(0, 2); // Pick top 2 as featured, or use featured flag
-  const otherProjects = filteredProjects.slice(2);
+  const featuredProjects = filteredProjects.filter((p) => p.metadata.featured);
+  const otherProjects = filteredProjects.filter((p) => !p.metadata.featured);
   const displayedOtherProjects = (selectedCategory ? filteredProjects : otherProjects).slice(0, visibleCount);
   const hasMore = (selectedCategory ? filteredProjects.length : otherProjects.length) > visibleCount;
 

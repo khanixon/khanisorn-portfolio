@@ -11,3 +11,5 @@ export { CustomMDX } from "@/components/mdx";
 export { ProjectsExplorer } from "./projects/ProjectsExplorer";
 export { ProjectCardLarge } from "./projects/ProjectCardLarge";
 export { ProjectCardSmall } from "./projects/ProjectCardSmall";
+export { ProjectTableOfContents } from "./projects/ProjectTableOfContents";
+export { ProjectSidebarNav } from "./projects/ProjectSidebarNav";

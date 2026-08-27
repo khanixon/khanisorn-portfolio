@@ -19,7 +19,11 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
+  featured?: boolean;
+  parent?: string;
+  order?: number;
 };
+
 
 import { notFound } from "next/navigation";
 
@@ -46,9 +50,11 @@ function readMDXFile(filePath: string) {
     summary: data.summary || "",
     image: data.image || "",
     images: data.images || [],
-    tag: data.tag || [],
-    team: data.team || [],
+    tag: data.tag || "",
     link: data.link || "",
+    featured: data.featured === true,
+    parent: data.parent,
+    order: data.order,
   };
 
   return { metadata, content };

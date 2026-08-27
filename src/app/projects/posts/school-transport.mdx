@@ -1,0 +1,103 @@
+---
+title: "School Transport"
+publishedAt: "2024-12-01"
+summary: "ระบบติดตามการรับ-ส่งนักเรียนด้วยรถโรงเรียนแบบเรียลไทม์"
+tag: "Development"
+featured: true
+image: "/images/projects/school-transport/cover/Cover.webp"
+images:
+  - "/images/projects/school-transport/cover/Cover.webp"
+  - "/images/projects/school-transport/screenshots/Screenshot - Student Journey Monitoring.webp"
+  - "/images/projects/school-transport/screenshots/Screenshot - Student Attendance Management.png"
+  - "/images/projects/school-transport/screenshots/Photo - Dual-Role Authentication.jpg"
+team:
+  - name: "Khanisorn Chanthaprom"
+    role: "UX/UI Designer & Front-End Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://linkedin.com/in/khanisorn"
+order: 1
+---
+
+# School Transport
+
+![Cover](/images/projects/school-transport/cover/Cover.webp)
+
+ระบบติดตามการรับ-ส่งนักเรียนด้วยรถโรงเรียนในรูปแบบ **Mobile App Cross-Platform** ที่เชื่อมต่อผู้ปกครองกับเจ้าหน้าที่บนรถเข้าด้วยกันแบบเรียลไทม์ ผ่านการผสมผสานระหว่าง **RFID Attendance** และ **GPS Tracking**
+
+---
+
+## The Problem
+
+### ความกังวลของผู้ปกครอง
+
+ผู้ปกครองส่งลูกขึ้นรถแล้วไม่มีช่องทางตรวจสอบว่าลูกถึงไหนแล้ว ต้องโทรศัพท์สอบถามโรงเรียนซ้ำ ๆ โดยเฉพาะในวันฝนตกหรือรถติด สร้างความวิตกกังวลตลอดเส้นทาง
+
+---
+
+### การเช็คชื่อที่อาจตกหล่น
+
+เจ้าหน้าที่บนรถต้องเช็คชื่อด้วยกระดาษในเวลาเร่งรีบ หากนักเรียนลืมบัตรหรือสลับบัตรกัน ข้อมูลจะตกหล่น ซ้ำซ้อน หรือบันทึกผิดคนได้ง่าย
+
+---
+
+### ข้อมูลคนละชุดระหว่างฝ่าย
+
+ผู้ปกครอง คนขับรถ และฝ่ายปกครอง ไม่เคยเห็นข้อมูลชุดเดียวกันในเวลาเดียวกัน ต้องโทรสอบถามไปมา สิ้นเปลืองเวลาและเกิดความเข้าใจผิด
+
+---
+
+## The Solution
+
+เราออกแบบและพัฒนาแอปพลิเคชันแยกเป็น **2 ฝั่ง** บน Codebase เดียว (Flutter) ให้แต่ละกลุ่มผู้ใช้เห็นเฉพาะสิ่งที่ตัวเองต้องใช้:
+
+### แอปสำหรับผู้ปกครอง (Parent App)
+
+![Student Journey Monitoring](/images/projects/school-transport/screenshots/Screenshot - Student Journey Monitoring.webp)
+
+แอปฝั่งผู้ปกครองเน้นการ ติดตามสถานะการเดินทาง ประกอบด้วยการแสดงรายละเอียดการเดินทางของนักเรียน และเส้นทางการเดินทางแบบแนวตั้งพร้อม ETA
+
+### แอปสำหรับผู้ดูแลบนรถ (Bus Monitor App)
+
+![Student Attendance Management](/images/projects/school-transport/screenshots/Screenshot - Student Attendance Management.png)
+
+แอปฝั่งเจ้าหน้าที่เน้นการ จัดการเส้นทางและเช็คชื่อ รองรับการใช้งานบนรถ ประกอบด้วยหน้าแสดงภาพรวมรอบการเดินทาง รายชื่อนักเรียน และการเช็คชื่อในสถานการณ์ต่างๆ
+
+---
+
+## Key Features
+
+### Real-Time Student Tracking
+
+ข้อมูลสถานะนักเรียนไหลจาก RFID Reader หรือการกดบันทึกโดยผู้ดูแลบนรถ → ไปยังมือถือผู้ปกครองทันที ผู้ปกครองรู้ได้เลยว่าลูกขึ้นรถเมื่อไหร่ ถึงโรงเรียนเมื่อไหร่ และกลับถึงบ้านเมื่อไหร่
+
+---
+
+### Live Trip Timeline & ETA
+
+ระบบแสดงเส้นทางการเดินทางแบบลำดับขั้นตอน (Timeline) พร้อมเวลาที่คาดว่าจะถึง (ETA) ผู้ปกครองวางแผนเวลารอรับลูกได้เหมาะสม ส่วนเจ้าหน้าที่มองเห็นลำดับจุดรับ-ส่งและจำนวนนักเรียนในแต่ละจุดได้ครบถ้วน
+
+---
+
+### Multi-Student Dashboard
+
+รองรับครอบครัวที่มีบุตรหลายคนใช้บริการ ผู้ปกครองดูสถานะและ Timeline ของแต่ละคนแยกกันชัดเจน ภายใต้บัญชีเดียว ไม่ต้องสลับบัญชีหรือล็อกอินใหม่
+
+---
+
+## Scope of Work
+
+### ภายในขอบเขต (In Scope)
+
+- **UX/UI Design**: ออกแบบทั้งระบบด้วย Figma/Figjam ได้แก่ User Flow, Information Architecture, Wireframe, Prototype
+- **Design System**: Color Palette, Typography, Spacing, Custom Components บนพื้นฐาน Material Design 3
+- **Frontend Development**: พัฒนา Mobile App แบบ Cross-platform (Android, iOS) ด้วย Flutter
+- **API Integration**: เชื่อมต่อแอปกับ REST API ที่จัดเตรียมไว้ รวมถึง Authentication (OAuth 2.0 / JWT)
+- **State Management**: จัดการสถานะต่าง ๆ ในแอปด้วย Bloc (Business Logic Component)
+
+---
+
+### นอกขอบเขต (Out of Scope)
+
+- **Backend API & Database**: บริษัทมีระบบหลังบ้านและ REST API อยู่แล้ว เราทำหน้าที่ Consume และ Integrate เท่านั้น
+- **GPS Tracking & RFID**: ฮาร์ดแวร์ GPS และเครื่องอ่านบัตร RFID มีการจัดเตรียมและเป็นหน้าที่ของทีมอื่น
+- **Azure AD & SSO Infrastructure**: ระบบ Authentication ของผู้ปกครองผ่าน Azure AD เป็นระบบที่โรงเรียนมีอยู่แล้ว เราเพียง Integrate เข้ากับแอป

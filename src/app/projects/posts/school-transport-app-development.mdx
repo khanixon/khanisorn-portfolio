@@ -1,0 +1,401 @@
+---
+title: "App Development"
+publishedAt: "2024-12-01"
+summary: "จาก Flutter Codebase เดียว สู่แอป 2 ฝั่งที่ต้องรองรับ Offline, Real-time Sync"
+parent: "school-transport"
+images: []
+team:
+  - name: "Khanisorn Chanthaprom"
+    role: "UX/UI Designer & Front-End Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://linkedin.com/in/khanisorn"
+order: 3
+---
+
+# App Development
+
+แอปพลิเคชันถูกพัฒนาจาก Flutter codebase เดียวที่แบ่งโครงสร้างภายในด้วย Clean Architecture ออกเป็น 3 ชั้น Presentation (UI), Business Logic (BLoC), และ Data (Repository/Data Source) เพื่อให้ทั้งแอปสำหรับผู้ปกครองและผู้ดูแลรถทำงานได้แยกจากกัน แต่ยังแชร์ logic พื้นฐานร่วมกันได้ ซึ่งช่วยให้การดูแล ปรับปรุง และทดสอบระบบทำได้ง่ายขึ้นในระยะยาว
+
+---
+
+## System Architecture
+
+แอปพลิเคชันแบ่งออกเป็น 3 Layer ตามหลัก Clean Architecture เพื่อแยกความรับผิดชอบของ Codebase ให้ชัดเจนและง่ายต่อการ Test/Maintain:
+
+- **Presentation Layer:** UI, Widgets, Page Views
+
+- **Business Logic Layer:** BLoC, Events, States, Use Cases
+
+- **Data Layer:** Repositories, Data Sources (REST API client, Local Storage/Cache)
+
+---
+
+### Activity Diagram
+
+การเดินทางแบ่งเป็น **2 รอบต่อวัน** ที่มีทิศทางตรงข้ามกัน:
+
+#### จากบ้านไปโรงเรียน (Morning Process)
+
+![Activity Diagram - Morning Process](/images/projects/school-transport/diagrams/Activity Diagram - Morning Process.png)
+
+**Many-to-One**: รับหลายจุด ปลายทางเดียว
+
+คนขับแวะรับนักเรียนทีละจุดจอด → นักเรียนแตะบัตรขึ้นรถ → ระบบแจ้งผู้ปกครองทันที → ทำซ้ำจนครบทุกจุด → มุ่งหน้าสู่โรงเรียน → จบด้วยการแตะบัตรลงรถที่โรงเรียน
+
+---
+
+#### จากโรงเรียนกลับถึงบ้าน (Afternoon Process)
+
+![Activity Diagram - Afternoon Process](/images/projects/school-transport/diagrams/Activity Diagram - Afternoon Process.png)
+
+**One-to-Many**: ต้นทางเดียว กระจายหลายจุดส่ง
+
+นักเรียนขึ้นรถที่โรงเรียนพร้อมกัน → แตะบัตรขึ้นรถ → ระบบเช็คว่ารับครบทุกคนก่อนออก → รถวิ่งส่งนักเรียนทีละบ้าน → แตะบัตรลงรถที่จุดของแต่ละคน → แจ้งผู้ปกครองเมื่อถึงบ้าน
+
+---
+
+### Techical Stack
+
+| Layer                | Technology                                       |
+| -------------------- | ------------------------------------------------ |
+| **Framework**        | Flutter (Cross-platform: iOS, Android)           |
+| **State Management** | Bloc (Business Logic Component)                  |
+| **Authentication**   | OAuth 2.0 / OIDC (Azure AD), JWT + Refresh Token |
+| **Design System**    | Material Design 3 (M3)                           |
+
+---
+
+### Technical Decisions
+
+#### เหตุผลที่เลือกใช้ Flutter
+
+เนื่องจากการออกแบบ UI ใช้ **Material Design 3 (M3)** เป็นหลัก ซึ่ง Flutter มีการรองรับ M3 มาในตัวอย่างสมบูรณ์ ทำให้สามารถพัฒนา UI ได้ตรงตาม Design System โดยไม่ต้องปรับแต่งเพิ่มเติมมากนัก
+
+นอกจากนี้ Flutter ยังช่วยให้ใช้ **Codebase เดียว** ครอบคลุมทั้งสองแพลตฟอร์ม (Android / iOS) ช่วยลดเวลาและต้นทุนในการพัฒนา รวมถึงมีประสิทธิภาพใกล้เคียง Native ในทั้งสองแพลตฟอร์ม
+
+---
+
+#### เหตุผลที่เลือกใช้ Bloc
+
+เราเลือกใช้ **Bloc (Business Logic Component)** เพราะเป็น State Management ที่ได้รับการแนะนำจากทีม Flutter อย่างเป็นทางการ และมี Community ที่ใหญ่ ทำให้หาแหล่งอ้างอิงและแก้ปัญหาได้ง่าย
+
+---
+
+#### การใช้ Polling สำหรับการอัปเดตข้อมูล
+
+เนื่องจากฝั่ง **Backend มีข้อจำกัดในการรองรับ Real-time Communication** (เช่น ไม่รองรับ WebSocket หรือ Server-Sent Events) การใช้ **HTTP Polling** จึงเป็นทางเลือกที่เหมาะสมที่สุดในสถานการณ์ปัจจุบัน
+
+---
+
+## Implementation Highlights
+
+### Dual Authentication Flow
+
+เนื่องจากผู้ใช้แต่ละกลุ่มมี Identity Provider ที่ต่างกัน เราจึง implement Authentication แยกตามแอป โดยมี **Auth Bloc ของแต่ละแอป** จัดการ State เอง:
+
+#### 1. ระบบยืนยันตัวตนสำหรับผู้ปกครอง (OAuth 2.0 + Azure AD)
+
+ผู้ปกครองล็อกอินผ่าน SSO โรงเรียนด้วย **Authorization Code Flow + PKCE** ผ่านแพ็คเกจ `aad_oauth` เพื่อดึงข้อมูลผู้ใช้จาก Microsoft Graph API แล้วนำ `Azure ID` ไป Mapping กับระบบภายในผ่าน REST API
+
+```dart
+// ตั้งค่า Config และสั่ง Login
+final config = Config(tenant: '***', clientId: '***', scope: 'openid profile email User.Read', navigatorKey: navigatorKey);
+final result = await AadOAuth(config).login();
+
+// ดึง Access Token หลังล็อกอินสำเร็จ
+String? accessToken;
+await result.fold(
+	(failure) => null,
+	(token) async => accessToken = await AadOAuth(config).getAccessToken(),
+);
+
+// ดึง Profile จาก Microsoft Graph API
+final graphRes = await http.get(
+	Uri.parse('https://graph.microsoft.com/v1.0/me'),
+	headers: {'Authorization': 'Bearer $accessToken'},
+);
+final azureId = jsonDecode(graphRes.body)['id'];
+
+// นำ Azure ID ไป Mapping ข้อมูลกับระบบภายใน (Backend)
+final backendRes = await http.get(
+	Uri.parse('https://api.com/user/$azureId'),
+	headers: {'Content-Type': 'application/json'},
+);
+final userData = jsonDecode(backendRes.body);
+```
+
+---
+
+#### 2. ระบบยืนยันตัวตนสำหรับผู้ดูแลรถ (JWT + Refresh Token)
+
+ผู้ดูแลรถล็อกอินผ่าน REST API ภายใน หลังยืนยันตัวตนจะได้รับ Access Token (อายุสั้น) + Refresh Token (อายุยาว) เก็บใน Secure Storage
+
+```dart
+// ล็อกอินผ่าน REST API เพื่อรับ Tokens
+final response = await http.post(
+	Uri.parse('https://api.com/v1/auth/login'),
+	body: jsonEncode({'username': username, 'password': password}),
+	headers: {'Content-Type': 'application/json'},
+);
+final tokens = jsonDecode(response.body);
+
+// บันทึก Access Token และ Refresh Token ลงใน FlutterSecureStorage
+await storage.write(key: 'access_token', value: tokens['accessToken']);
+await storage.write(key: 'refresh_token', value: tokens['refreshToken']);
+
+// อ่าน Refresh Token เพื่อนำไปขอ Access Token ใหม่เมื่อ Token เดิมหมดอายุ
+final refreshToken = await storage.read(key: 'refresh_token');
+
+// ยิง API ต่ออายุ Session (Refresh Token)
+final refreshRes = await http.post(
+	Uri.parse('https://api.com/v1/auth/refresh'),
+	body: jsonEncode({'refreshToken': refreshToken}),
+	headers: {'Content-Type': 'application/json'},
+);
+final newTokens = jsonDecode(refreshRes.body);
+
+// อัปเดต Tokens ชุดใหม่ลงใน Secure Storage
+await storage.write(key: 'access_token', value: newTokens['accessToken']);
+await storage.write(key: 'refresh_token', value: newTokens['refreshToken']);
+```
+
+---
+
+#### 3. ระบบตรวจสอบสถานะเข้าสู่ระบบอัตโนมัติ (Silent Authentication)
+
+เพื่อไม่ให้ผู้ใช้ต้องล็อกอินซ้ำทุกครั้งที่เปิดแอป ระบบจะทำ **Silent Authentication** ในเบื้องหลังผ่าน Auth BLoc เมื่อเปิดแอปขึ้นมา โดยตรวจสอบ Token ตามลำดับเงื่อนไขดังนี้:
+
+- Access Token ยังไม่หมดอายุ > ข้ามหน้า Login เข้าใช้งานแอปได้ทันที
+
+- Access Token หมดอายุ แต่ Refresh Token ยังใช้ได้ > ทำการ Refresh Token แบบ Silent ใน Background อัตโนมัติ
+
+- ทั้งคู่หมดอายุ / ไม่พบ Token > Redirect ไปหน้า Login
+
+```dart
+// อ่าน Access Token จาก Secure Storage เมื่อเปิดแอป
+final accessToken = await storage.read(key: 'access_token');
+
+// ตรวจสอบว่า Access Token หมดอายุแล้วหรือยัง
+if (accessToken != null && !JwtDecoder.isExpired(accessToken)) {
+	emit(Authenticated()); // เข้าใช้งานแอปได้ทันที
+} else {
+	// กรณี Access Token หมดอายุ ให้ลองใช้ Refresh Token ทำ Silent Refresh
+	final refreshToken = await storage.read(key: 'refresh_token');
+	
+	if (refreshToken != null) {
+	    final isSuccess = await authRepository.refreshToken(refreshToken);
+	    if (isSuccess) {
+			emit(Authenticated()); // Refresh สำเร็จ เข้าใช้งานต่อได้
+		    return;
+	    }
+	}
+	// หาก Refresh ไม่สำเร็จหรือไม่มี Token ให้ไปหน้า Login
+	emit(Unauthenticated());
+}
+```
+
+---
+
+### Real-Time Timeline from Polling
+
+หน้า Timeline เป็นหน้าที่ผู้ปกครองดูบ่อยที่สุด ต้องแสดงเส้นทางการเดินทางแบบลำดับขั้นตอน พร้อมตำแหน่งปัจจุบันของรถ แต่ข้อจำกัดคือ Backend ให้ข้อมูล GPS ที่ไม่ใช่ Real-time Stream
+
+ถ้ารอข้อมูลใหม่จาก API แล้ววาดใหม่ทั้งหมดทุกครั้ง ผู้ใช้จะเห็นรถกระตุกทุกนาที สร้างประสบการณ์ที่แย่ เราจึง implement ให้แอปทำงานแบบนี้:
+
+#### 1. Polling ข้อมูลการเดินทางผ่าน API ใน Bloc แล้วเก็บข้อมูลไว้ใน State
+
+```dart
+class TimelineBloc extends Bloc<TimelineEvent, TimelineState> {
+	Timer? _timer;
+	TimelineBloc(this._repository) : super(TimelineInitial()) {
+		on<StartTracking>(_onStart);
+		on<StopTracking>((_, __) => _timer?.cancel());
+	}
+	
+	void _onStart(StartTracking event, Emitter emit) async {
+	    // ดึงข้อมูลทุก 1 นาที (ตามที่ Backend รองรับ)
+		_timer = Timer.periodic(const Duration(minutes: 1), (_) async {
+			final trip = await _repository.fetchTrip(event.tripId);
+			final currentLocIndex = trip.locations.lastIndexWhere((loc) {
+				return loc.checkoutTime == null
+			});
+			
+			emit(TimelineUpdated(
+				locations: trip.locations,
+				currentLat: trip.busInfo.lat,
+				currentLng: trip.busInfo.lng,
+				currentIndex: currentLocIndex,
+				currentProgress: _calculateProgress(
+					from: trip.locations[currentLocIndex],
+					to: trip.locations[currentLocIndex + 1],
+				),
+			));
+		});
+	}
+	...
+}
+```
+
+---
+
+#### 2. สร้าง Widget สำหรับแสดงตำแหน่งการเดินทางแบบ Real-time และเรียกใช้งาน
+
+```dart
+// อ่านค่า State ปัจจุบันจาก BLoC
+final state = context.read<TimelineBloc>().state;
+
+// เรียกใช้งาน TimelineView
+TimelineView(
+	stops: state.locations.map((loc) => Stop(
+		name: loc.name,
+	    lat: loc.lat,
+	    lng: loc.lng,
+	    eta: DateFormat(formatPattern).parse(loc.eta),
+	)).toList(),
+	currentIndex: state.currentIndex,
+    currentProgress: state.currentProgress,
+	currentLat: state.currentLat,
+	currentLng: state.currentLng,
+)
+```
+
+---
+
+### User-Friendly Error & Localization
+
+การแสดง Error จากระบบดิบๆ เช่น Internal Server Error หรือ Status Code 500 จะทำให้ผู้ใช้สับสน หลุดข้อมูลเชิงเทคนิค (Internal System) และสร้างประสบการณ์ที่ไม่ดี นอกจากนี้การจัดการ Error แยกตามหน้ายังทำให้ยากต่อการรองรับหลายภาษา
+
+เราจึงสร้างตัวจัดการ Error ส่วนกลางที่แยกประเภท Error เป็น `AppErrorType` แล้วแมปไปยังข้อความที่ผู้ใช้เข้าใจง่าย พร้อมแปลภาษาตาม Locale ปัจจุบันผ่าน Flutter Localizations (`l10n`):
+
+#### 1. จัดประเภท Error ที่ Domain Layer
+
+```dart
+enum AppErrorType { networkTimeout, noInternet, serverError, unauthorized, ..., unknown }
+```
+
+---
+
+#### 2. แปลง Exception ดิบ ไปเป็น AppErrorType ที่ Data Layer
+
+```dart
+AppErrorType mapError(dynamic e) => switch (e) {
+  DioException(type: connectionTimeout || receiveTimeout) => AppErrorType.networkTimeout,
+  DioException(response: Response(statusCode: 401)) => AppErrorType.unauthorized,
+  DioException(response: Response(statusCode: >= 500)) => AppErrorType.serverError,
+  ...
+  _ => AppErrorType.unknown,
+};
+```
+
+---
+
+#### 3. แมป AppErrorType สำหรับแสดงผลแจ้งเตือน (UI Display Data)
+
+```dart
+({String title, String msg, IconData icon}) localize(
+  BuildContext context, AppErrorType type,
+) {
+  final l = AppLocalizations.of(context)!;
+  return switch (type) {
+    AppErrorType.networkTimeout => (
+        title: l.errTimeoutTitle, msg: l.errTimeoutMsg,
+        icon: Icons.wifi_off,
+    ),
+    AppErrorType.unauthorized => (
+        title: l.errSessionTitle, msg: l.errSessionMsg,
+        icon: Icons.lock_outline,
+    ),
+    ...
+    _ => (
+        title: l.errUnknownTitle, msg: l.errUnknownMsg,
+        icon: Icons.error_outline,
+    ),
+  };
+}
+```
+
+---
+
+#### 4. ดักจับ AppException และแสดงผลด้วย AlertDialog
+
+```dart
+// Repository
+try {
+	return await api.getStudent(id);
+} catch (e) {
+	throw AppException(mapError(e)); // แปลงเป็น Type
+}
+
+// Bloc
+} on AppException catch (e) {
+	emit(Failure(e.type)); // ส่ง Type ต่อ
+}
+
+// UI
+if (state is Failure)
+	showDialog(
+	    context: context,
+	    builder: (context) => AlertDialog(
+		    icon: Icon(e.icon),
+		    title: Text(e.title),
+		    content: Text(e.msg),
+		    actions: [
+		        TextButton(
+			        onPressed: () => Navigator.pop(context),
+			    ),
+			],
+		),
+	),
+
+```
+
+---
+
+## Challenges & Solutions
+
+| Challenge                                                                                           | Solution                                                                                                              | Result                                                                                               |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Timeline กระตุก จากข้อมูล GPS ที่อัปเดตทุก 1 นาทีผ่าน                                               | ใช้ Animation Interpolation คำนวณ Progress ระหว่างจุดบน UI                                                            | ผู้ใช้เห็น Timeline เคลื่อนที่ Smooth สม่ำเสมอ                                                       |
+| RFID Event ซ้ำ นักเรียนแตะบัตรค้างไว้ ทำให้ยิง Request ถี่                                          | ใช้ Debouncing ร่วมกับ State Transition Validation ใน BLoc                                                            | ป้องกันข้อมูลขยะและบันทึกสถานะตรงตามลำดับจริง                                                        |
+| นักเรียนลืมบัตร RFID ไม่สามารถเช็คชื่อผ่าน Hardware ได้                                             | เพิ่มระบบ Manual Check-in/Check-out สำหรับผู้ดูแลรถ                                                                   | ข้อมูลการเดินทางของนักเรียนอัปเดตต่อเนื่อง ไม่ตกหล่น                                                 |
+| การเข้าสู่ระบบแบบผู้ปกครอง เสี่ยงถูก Reverse Engineer เพื่อเอา Client Secret                        | เปลี่ยนมาใช้ **OAuth 2.0 PKCE Flow** สำหรับ Azure AD SSO                                                              | การเข้าสู่ระบบของผู้ปกครองปลอดภัยสูง                                                                 |
+| Token หมดอายุระหว่างใช้งาน ทำให้ผู้ดูแลรถกำลังปฏิบัติหน้าที่แล้ว Session หลุด                       | ทำ **Silent Refresh Token Interceptor** ใน Background                                                                 | แอปทำงานต่อเนื่องโดยที่ผู้ดูแลรถไม่ต้องล็อกอินใหม่ให้เสียเวลา                                        |
+| การแสดง Error แบบเดิมอาจหลุดข้อมูลระบบ (Internal Error) ทำให้ผู้ใช้สับสน และรองรับการสลับภาษาได้ยาก | สร้าง **Centralized Error Handler** แปลง Exception เป็น `AppErrorType` แล้วดึงคำแปลจากไฟล์ `.arb` ตาม Locale ปัจจุบัน | ข้อความแจ้งเตือนซ่อนข้อมูลเชิงเทคนิค เปลี่ยนเป็นข้อความที่ผู้ใช้เข้าใจง่าย และรองรับการแสดงผล 2 ภาษา |
+
+---
+
+## Key Learnings
+
+### ประโยชน์ของสถาปัตยกรรมแบบแยก
+
+การแยก Data Layer กับ UI Layer ผ่าน BLoc และการทำ Centralized Error Localization ช่วยลดความซับซ้อนอย่างมาก ทำให้ทั้ง Parent App และ Bus Monitor App สามารถแชร์ Logic การจัดการ Error และ Data Models ร่วมกันได้ง่าย
+
+---
+
+### ไม่เก็บ Secret ในแอป (OAuth 2.0 + PKCE)
+
+การพัฒนาแอปมือถือไม่ควรฝัง Client Secret ใดๆ ไว้ในโค้ด การเลือกใช้ OAuth 2.0 ร่วมกับ PKCE ช่วยเพิ่มความปลอดภัยของระบบยืนยันตัวตนได้อย่างสมบูรณ์
+
+---
+
+### ETA ไม่ใช่แค่ "ระยะทาง ÷ ความเร็ว"
+
+ก่อนโปรเจกต์นี้คิดว่า ETA คำนวณจาก GPS ได้เลย แต่พบว่าต้องคิดถึง **จำนวนจุดจอด จำนวนนักเรียนที่ต้องขึ้น-ลง รูปแบบการจราจรในแต่ละช่วงเวลา** และ **เวลาแตะบัตร RFID ของแต่ละคน** ทำให้เข้าใจว่าระบบ Logistics ที่ดีต้องอิงข้อมูลจริงจากการปฏิบัติงาน ไม่ใช่แค่ข้อมูลจากแผนที่
+
+---
+
+### User Perception > Technical Limitations
+
+ผู้ใช้ไม่สนใจว่าข้อมูลเบื้องหลังจะมาจาก Polling หรือ WebSocket สิ่งสำคัญคือการออกแบบ UI Animation และ State Handling ที่ดีเพื่อปิด Gap ข้อจำกัดทางเทคนิค ทำให้ประสบการณ์ใช้งานราบรื่น
+
+---
+
+## Related Resources & Links
+
+- **Overview:** [ดูสรุปภาพรวมโปรเจกต์ทั้งหมด](https://www.google.com/search?q=%23)
+
+- **Design Process:** [อ่านกระบวนการออกแบบ Design System, Wireframes และ Prototype](https://www.google.com/search?q=%23)
+
+- **Android App:** [Google Play](https://www.google.com/search?q=%23)
+
+- **iOS App:** [App Store](https://www.google.com/search?q=%23)
