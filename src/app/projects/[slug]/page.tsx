@@ -163,7 +163,6 @@ export default async function Project({
         </Column>
       </Row>
       <Column
-        maxWidth={20}
         paddingLeft="40"
         fitHeight
         position="sticky"

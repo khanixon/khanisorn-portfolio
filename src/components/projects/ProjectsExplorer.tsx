@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Column, Row, Input, Button, Text, Heading, Grid, ToggleButton } from "@once-ui-system/core";
-import { ProjectCardLarge, ProjectCardSmall } from "@/components";
+import { ProjectCard } from "@/components/ProjectCard";
+
 
 interface ProjectsExplorerProps {
   allProjects: any[];
@@ -58,7 +59,7 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
                 key={category}
                 selected={selectedCategory === category}
                 onClick={() => { setSelectedCategory(category); setVisibleCount(6); }}
-                prefixIcon={icon as any}
+                prefixIcon={icon}
                 size="m"
               >
                 {category}
@@ -68,28 +69,37 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
         </Row>
       </Column>
 
-      {/* Featured Section */}
-      {selectedCategory === null && featuredProjects.length > 0 && (
-        <Column fillWidth gap="l" marginBottom="40">
-          <Heading variant="heading-strong-xl">Featured Projects</Heading>
-          <Grid columns={2} s={{ columns: 1 }} fillWidth gap="16">
-            {featuredProjects.map((post) => (
-              <ProjectCardLarge key={post.slug} post={post} />
-            ))}
-          </Grid>
-        </Column>
-      )}
-
-      {/* Selected Category or Other Projects Section */}
-      {filteredProjects.length > 0 ? (
+      {/* Projects Grid */}
+      {displayedOtherProjects.length > 0 || (selectedCategory === null && featuredProjects.length > 0) ? (
         <Column fillWidth gap="l">
-          <Heading variant="heading-strong-xl">
-            {selectedCategory ? `${selectedCategory} Projects` : "Other Projects"}
-          </Heading>
-          <Grid columns={1} fillWidth gap="16">
-            {displayedOtherProjects.map((post) => (
-              <ProjectCardSmall key={post.slug} post={post} />
-            ))}
+          <Grid columns={2} s={{ columns: 1 }} fillWidth gap="24">
+            {/* If All is selected, we merge featured and other. If a category is selected, we just show displayedOtherProjects */}
+            {(selectedCategory === null ? [...featuredProjects, ...displayedOtherProjects] : displayedOtherProjects).map((post, index) => {
+              // Find subpages
+              const allPosts = allProjects;
+              const subpages = allPosts
+                .filter((p) => p.metadata.parent === post.slug || p.slug === post.slug)
+                .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0))
+                .map((p) => ({
+                  title: p.slug === post.slug ? "Overview" : p.metadata.title,
+                  href: `/projects/${p.slug}`,
+                }));
+
+              return (
+                <ProjectCard
+                  key={post.slug}
+                  priority={index < 2}
+                  href={`/projects/${post.slug}`}
+                  images={post.metadata.images || (post.metadata.image ? [post.metadata.image] : [])}
+                  title={post.metadata.title}
+                  description={post.metadata.summary}
+                  content={post.content}
+                  avatars={post.metadata.team?.map((member: any) => ({ src: member.avatar })) || []}
+                  link={post.metadata.link || ""}
+                  subpages={subpages.length > 1 ? subpages : undefined}
+                />
+              );
+            })}
           </Grid>
           {hasMore && (
             <Row horizontal="center" fillWidth paddingTop="m">
