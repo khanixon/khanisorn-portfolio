@@ -51,6 +51,7 @@ function readMDXFile(filePath: string) {
     image: data.image || "",
     images: data.images || [],
     tag: data.tag || "",
+    team: data.team || [],
     link: data.link || "",
     featured: data.featured === true,
     parent: data.parent,

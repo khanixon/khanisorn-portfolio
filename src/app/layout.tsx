@@ -37,6 +37,7 @@ export default async function RootLayout({
       as="html"
       lang={person.locale ?? "en"}
       fillWidth
+      data-scroll-behavior="smooth"
       className={classNames(
         fonts.heading.variable,
         fonts.body.variable,
