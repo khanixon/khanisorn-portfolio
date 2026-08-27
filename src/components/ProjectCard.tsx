@@ -2,7 +2,7 @@
 
 import {
   AvatarGroup,
-  Carousel,
+  Media,
   Column,
   Flex,
   Heading,
@@ -34,14 +34,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   return (
     <Column fillWidth gap="m">
-      <Carousel
-        aspectRatio="16 / 9"
-        sizes="(max-width: 960px) 100vw, 960px"
-        items={images.map((image) => ({
-          slide: image,
-          alt: title,
-        }))}
-      />
+      {images && images.length > 0 && (
+        <Media
+          src={images[0]}
+          alt={title}
+          aspectRatio="16 / 9"
+          sizes="(max-width: 960px) 100vw, 960px"
+        />
+      )}
       <Column
         fillWidth
         paddingX="s"
@@ -54,7 +54,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {title}
           </Heading>
         )}
-        {(avatars?.length > 0 || description?.trim() || content?.trim() || subpages?.length) && (
+        {(avatars?.length > 0 || description?.trim() || content?.trim()) && (
           <Column fillWidth gap="16">
             {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
             {description?.trim() && (
@@ -63,42 +63,26 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               </Text>
             )}
             
-            {/* Buttons Section */}
-            {subpages && subpages.length > 0 ? (
-              <Column gap="8" marginTop="8">
-                {subpages.map((subpage, idx) => (
-                  <SmartLink
-                    key={idx}
-                    suffixIcon="arrowRight"
-                    style={{ margin: "0", width: "fit-content" }}
-                    href={subpage.href}
-                  >
-                    <Text variant="body-default-s">Read {subpage.title}</Text>
-                  </SmartLink>
-                ))}
-              </Column>
-            ) : (
-              <Flex gap="24" wrap marginTop="8">
-                {content?.trim() && (
-                  <SmartLink
-                    suffixIcon="arrowRight"
-                    style={{ margin: "0", width: "fit-content" }}
-                    href={href}
-                  >
-                    <Text variant="body-default-s">Read case study</Text>
-                  </SmartLink>
-                )}
-                {link && (
-                  <SmartLink
-                    suffixIcon="arrowUpRightFromSquare"
-                    style={{ margin: "0", width: "fit-content" }}
-                    href={link}
-                  >
-                    <Text variant="body-default-s">View project</Text>
-                  </SmartLink>
-                )}
-              </Flex>
-            )}
+            <Flex gap="24" wrap marginTop="8">
+              {content?.trim() && (
+                <SmartLink
+                  suffixIcon="arrowRight"
+                  style={{ margin: "0", width: "fit-content" }}
+                  href={href}
+                >
+                  <Text variant="body-default-s">Read case study</Text>
+                </SmartLink>
+              )}
+              {link && (
+                <SmartLink
+                  suffixIcon="arrowUpRightFromSquare"
+                  style={{ margin: "0", width: "fit-content" }}
+                  href={link}
+                >
+                  <Text variant="body-default-s">View project</Text>
+                </SmartLink>
+              )}
+            </Flex>
           </Column>
         )}
       </Column>
