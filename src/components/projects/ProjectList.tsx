@@ -1,14 +1,16 @@
 import { Column } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
-import { getPosts } from "@/utils/utils";
+import { getLocalizedProjects } from "@/utils/utils";
+import type { Locale } from "@/utils/i18n";
 
 interface ProjectListProps {
   range?: [number, number?];
   exclude?: string[];
+  locale?: Locale;
 }
 
-export function ProjectList({ range, exclude }: ProjectListProps) {
-  let allProjects = getPosts(["src", "app", "projects", "posts"]);
+export function ProjectList({ range, exclude, locale = "th" }: ProjectListProps) {
+  let allProjects = getLocalizedProjects(locale).filter((post) => !post.metadata.parent);
 
   // Exclude by slug (exact match)
   if (exclude && exclude.length > 0) {
@@ -30,12 +32,20 @@ export function ProjectList({ range, exclude }: ProjectListProps) {
           priority={index < 2}
           key={post.slug}
           href={`/projects/${post.slug}`}
-          images={post.metadata.images}
+          images={
+            post.metadata.images?.length > 0
+              ? post.metadata.images
+              : post.metadata.cover
+                ? [post.metadata.cover]
+                : []
+          }
           title={post.metadata.title}
           description={post.metadata.summary}
           content={post.content}
           avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
           link={post.metadata.link || ""}
+          googlePlay={post.metadata.googlePlay || ""}
+          appStore={post.metadata.appStore || ""}
         />
       ))}
     </Column>

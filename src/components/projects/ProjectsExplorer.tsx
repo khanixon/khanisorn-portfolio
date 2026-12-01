@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { Column, Row, Input, Button, Text, Heading, Grid, ToggleButton } from "@once-ui-system/core";
 import { ProjectCard } from "@/components/ProjectCard";
-
+import type { UIStrings } from "@/resources";
 
 interface ProjectsExplorerProps {
   allProjects: any[];
+  ui?: UIStrings;
 }
 
-export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
+export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(6);
@@ -36,7 +37,7 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
       <Column fillWidth gap="m" marginBottom="40">
         <Input
           id="search"
-          label="Search projects"
+          label={ui?.searchProjects || "Search projects"}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -47,7 +48,7 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
             prefixIcon="sparkle"
             size="m"
           >
-            All
+            {ui?.all || "All"}
           </ToggleButton>
           {categories.map((category) => {
             let icon = "document";
@@ -72,14 +73,22 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
       {/* Featured Projects Section */}
       {selectedCategory === null && featuredProjects.length > 0 && (
         <Column fillWidth gap="l" marginBottom="40">
-          <Heading variant="heading-strong-xl">Featured Projects</Heading>
+          <Heading variant="heading-strong-xl">
+            {ui?.featuredProjects || "Featured Projects"}
+          </Heading>
           <Grid columns={2} s={{ columns: 1 }} fillWidth gap="24">
             {featuredProjects.map((post, index) => (
               <ProjectCard
                 key={post.slug}
                 priority={index < 2}
                 href={`/projects/${post.slug}`}
-                images={post.metadata.images || (post.metadata.image ? [post.metadata.image] : [])}
+                images={
+                  post.metadata.images?.length > 0
+                    ? post.metadata.images
+                    : post.metadata.cover
+                      ? [post.metadata.cover]
+                      : []
+                }
                 title={post.metadata.title}
                 description={post.metadata.summary}
                 content={post.content}
@@ -87,6 +96,8 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
                 link={post.metadata.link || ""}
                 googlePlay={post.metadata.googlePlay || ""}
                 appStore={post.metadata.appStore || ""}
+                readCaseStudyLabel={ui?.readCaseStudy}
+                viewProjectLabel={ui?.viewProject}
               />
             ))}
           </Grid>
@@ -97,15 +108,23 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
       {displayedOtherProjects.length > 0 ? (
         <Column fillWidth gap="l">
           <Heading variant="heading-strong-xl">
-            {selectedCategory ? `${selectedCategory} Projects` : "Other Projects"}
+            {selectedCategory
+              ? `${selectedCategory}${ui?.projectsSuffix ?? " Projects"}`
+              : ui?.otherProjects || "Other Projects"}
           </Heading>
           <Grid columns={2} s={{ columns: 1 }} fillWidth gap="24">
-            {displayedOtherProjects.map((post, index) => (
+            {displayedOtherProjects.map((post) => (
               <ProjectCard
                 key={post.slug}
                 priority={false}
                 href={`/projects/${post.slug}`}
-                images={post.metadata.images || (post.metadata.image ? [post.metadata.image] : [])}
+                images={
+                  post.metadata.images?.length > 0
+                    ? post.metadata.images
+                    : post.metadata.cover
+                      ? [post.metadata.cover]
+                      : []
+                }
                 title={post.metadata.title}
                 description={post.metadata.summary}
                 content={post.content}
@@ -113,13 +132,15 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
                 link={post.metadata.link || ""}
                 googlePlay={post.metadata.googlePlay || ""}
                 appStore={post.metadata.appStore || ""}
+                readCaseStudyLabel={ui?.readCaseStudy}
+                viewProjectLabel={ui?.viewProject}
               />
             ))}
           </Grid>
           {hasMore && (
             <Row horizontal="center" fillWidth paddingTop="m">
               <Button onClick={() => setVisibleCount((prev) => prev + 6)} variant="secondary" size="l">
-                Load more projects
+                {ui?.loadMoreProjects || "Load more projects"}
               </Button>
             </Row>
           )}
@@ -127,7 +148,7 @@ export function ProjectsExplorer({ allProjects }: ProjectsExplorerProps) {
       ) : (
         selectedCategory !== null && (
           <Text variant="body-default-m" onBackground="neutral-weak">
-            No projects found matching your criteria.
+            {ui?.noProjectsFound || "No projects found matching your criteria."}
           </Text>
         )
       )}

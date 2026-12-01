@@ -14,19 +14,20 @@ import {
   Schema,
   Row,
 } from "@once-ui-system/core";
-import { baseURL, home, person, social } from "@/resources";
+import { baseURL, getLocalizedContent, home as defaultHome, person, social } from "@/resources";
 import TableOfContents from "@/components/home/TableOfContents";
 import styles from "@/components/home/home.module.scss";
-import { getPosts } from "@/utils/utils";
+import { getLocalizedProjects } from "@/utils/utils";
+import { getLocale } from "@/utils/i18n";
 import React from "react";
 
 export async function generateMetadata() {
   return Meta.generate({
-    title: home.title,
-    description: home.description,
+    title: defaultHome.title,
+    description: defaultHome.description,
     baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(home.title)}`,
-    path: home.path,
+    image: `/api/og/generate?title=${encodeURIComponent(defaultHome.title)}`,
+    path: defaultHome.path,
   });
 }
 
@@ -100,8 +101,10 @@ function TimelineItem({
   );
 }
 
-export default function Home() {
-  const allProjects = getPosts(["src", "app", "projects", "posts"]);
+export default async function Home() {
+  const locale = await getLocale();
+  const { home, ui } = getLocalizedContent(locale);
+  const allProjects = getLocalizedProjects(locale);
   const featuredProjects = allProjects
     .filter((post) => !post.metadata.parent && post.content.trim().length > 0)
     .sort((a, b) => {
@@ -245,8 +248,8 @@ export default function Home() {
                 />
                 <Column fillWidth gap="12" paddingTop="4">
                   {person.email && (
-                    <Row gap="12" vertical="center" style={{ color: "var(--link-color)" }}>
-                      <Icon name="email" size="s" />
+                    <Row gap="12" vertical="center">
+                      <Icon onBackground="neutral-weak" name="email" size="s" />
                       <SmartLink
                         href={`mailto:${person.email}`}
                         style={{ color: "var(--link-color)", cursor: "pointer" }}
@@ -256,8 +259,8 @@ export default function Home() {
                     </Row>
                   )}
                   {person.phone && (
-                    <Row gap="12" vertical="center" style={{ color: "var(--link-color)" }}>
-                      <Icon name="phone" size="s" />
+                    <Row gap="12" vertical="center">
+                      <Icon onBackground="neutral-weak" name="phone" size="s" />
                       <SmartLink
                         href={`tel:${person.phone.replace(/-/g, "")}`}
                         style={{ color: "var(--link-color)", cursor: "pointer" }}
@@ -304,7 +307,7 @@ export default function Home() {
                         background: "var(--neutral-alpha-medium)",
                       }}
                     />
-                    <TableOfContents structure={structure} about={home} />
+                    <TableOfContents structure={structure} about={home} label={ui.onThisPage} />
                   </Column>
                 )}
               </Column>
@@ -465,14 +468,18 @@ export default function Home() {
                     variant="secondary"
                     size="s"
                     suffixIcon="arrowRight"
-                    label="View all projects"
+                    label={ui.viewAllProjects}
                   />
                 }
               />
               <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth marginBottom="40">
                 {featuredProjects.map((post) => {
                   const thumbnail =
-                    post.metadata.images?.[0] || post.metadata.image || "";
+                    post.metadata.thumbnail ||
+                    post.metadata.cover ||
+                    post.metadata.images?.[0] ||
+                    post.metadata.image ||
+                    "";
                   return (
                     <SmartLink
                       key={post.slug}

@@ -17,9 +17,14 @@ interface TableOfContentsProps {
       subItems: boolean;
     };
   };
+  label?: string;
 }
 
-const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) => {
+const TableOfContents: React.FC<TableOfContentsProps> = ({
+  structure,
+  about,
+  label = "On this page",
+}) => {
   const scrollTo = (id: string, offset: number) => {
     const element = document.getElementById(id);
     if (element) {
@@ -42,7 +47,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
         onBackground="neutral-weak"
         style={{ letterSpacing: "0.06em", textTransform: "uppercase" }}
       >
-        On this page
+        {label}
       </Text>
       {structure
         .filter((section) => section.display)
@@ -52,11 +57,13 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
               className={styles.hover}
               gap="12"
               vertical="center"
-              style={{ cursor: "pointer", color: "var(--link-color)" }}
+              style={{ cursor: "pointer" }}
               onClick={() => scrollTo(section.title, 80)}
             >
-              <Icon name={(section.icon as any) || "document"} size="s" />
-              <Text variant="body-strong-s">{section.title}</Text>
+              <Icon name={(section.icon as any) || "document"} size="s" onBackground="neutral-weak" />
+              <Text variant="body-strong-s" style={{ color: "var(--link-color)" }}>
+                {section.title}
+              </Text>
             </Flex>
             {about.tableOfContent.subItems && (
               <Column gap="8" paddingLeft="32">

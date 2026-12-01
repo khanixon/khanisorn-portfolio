@@ -1,7 +1,8 @@
 import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
 import { ProjectsExplorer } from "@/components";
-import { getPosts } from "@/utils/utils";
-import { baseURL, home, person, projects } from "@/resources";
+import { getLocalizedProjects } from "@/utils/utils";
+import { getLocale } from "@/utils/i18n";
+import { baseURL, getLocalizedContent, home, person, projects } from "@/resources";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -13,8 +14,10 @@ export async function generateMetadata() {
   });
 }
 
-export default function Projects() {
-  let allProjects = getPosts(["src", "app", "projects", "posts"]);
+export default async function Projects() {
+  const locale = await getLocale();
+  const { projects: localizedProjects, ui } = getLocalizedContent(locale);
+  const allProjects = getLocalizedProjects(locale);
 
   const sortedProjects = allProjects.sort((a, b) => {
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
@@ -25,15 +28,20 @@ export default function Projects() {
       <Schema
         as="webPage"
         baseURL={baseURL}
-        path={projects.path}
-        title={projects.title}
-        description={projects.description}
-        image={`/api/og/generate?title=${encodeURIComponent(projects.title)}`}
+        path={localizedProjects.path}
+        title={localizedProjects.title}
+        description={localizedProjects.description}
+        image={`/api/og/generate?title=${encodeURIComponent(localizedProjects.title)}`}
+        author={{
+          name: person.name,
+          url: `${baseURL}${home.path}`,
+          image: `${baseURL}${person.avatar}`,
+        }}
       />
-      <Heading marginBottom="l" variant="display-strong-s" align="center">
-        {projects.title}
+      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
+        {localizedProjects.title}
       </Heading>
-      <ProjectsExplorer allProjects={sortedProjects} />
+      <ProjectsExplorer allProjects={sortedProjects} ui={ui} />
     </Column>
   );
 }

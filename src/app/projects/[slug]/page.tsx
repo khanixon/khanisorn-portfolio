@@ -20,12 +20,13 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CustomMDX, ProjectSidebarNav, ScrollToHash } from "@/components";
 import { ProjectList } from "@/components/projects/ProjectList";
-import { baseURL, home, person, projects } from "@/resources";
+import { baseURL, getLocalizedContent, home, person, projects } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { getPosts } from "@/utils/utils";
+import { getLocalizedProjects } from "@/utils/utils";
+import { getLocale } from "@/utils/i18n";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "projects", "posts"]);
+  const posts = getLocalizedProjects("th");
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -41,7 +42,7 @@ export async function generateMetadata({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  const posts = getPosts(["src", "app", "projects", "posts"]);
+  const posts = getLocalizedProjects("th");
   const post = posts.find((post) => post.slug === slugPath);
 
   if (!post) return {};
@@ -65,7 +66,9 @@ export default async function Project({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  const allPosts = getPosts(["src", "app", "projects", "posts"]);
+  const locale = await getLocale();
+  const { ui } = getLocalizedContent(locale);
+  const allPosts = getLocalizedProjects(locale);
   const post = allPosts.find((post) => post.slug === slugPath);
 
   if (!post) {
@@ -80,11 +83,17 @@ export default async function Project({
     .filter((p) => p.slug === parentSlug || p.metadata.parent === parentSlug)
     .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0))
     .map((p) => ({
-      title: p.slug === parentSlug ? "Overview" : p.metadata.title,
+      title: p.slug === parentSlug ? ui.overview : p.metadata.title,
       description: p.metadata.summary,
       slug: p.slug,
       order: p.metadata.order || 0,
     }));
+
+  const heroCover =
+    post.metadata.coverFullscreen ||
+    post.metadata.cover ||
+    post.metadata.images?.[0] ||
+    "";
 
   return (
     <Row fillWidth>
@@ -144,7 +153,9 @@ export default async function Project({
             </Text>
           </Column>
 
-          <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.cover!} />
+          {heroCover && (
+            <Media priority aspectRatio="16 / 9" radius="m" enlarge alt={post.metadata.title} src={heroCover} />
+          )}
 
           {/* Content */}
           <Column as="article" maxWidth="s">
@@ -182,10 +193,10 @@ export default async function Project({
           <Column fillWidth gap="40" horizontal="center" marginTop="40">
             <Line maxWidth="40" />
             <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-              Related projects
+              {ui.relatedProjects}
             </Heading>
 
-            <ProjectList exclude={[post.slug]} range={[2]} />
+            <ProjectList exclude={[parentSlug, post.slug]} range={[1, 2]} locale={locale} />
           </Column>
           <ScrollToHash />
         </Column>
