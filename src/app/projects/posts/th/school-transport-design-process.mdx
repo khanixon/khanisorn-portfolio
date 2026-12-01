@@ -1,0 +1,161 @@
+---
+title: UX/UI Design
+subtitle: Mobile Application
+publishedAt: '2024-12-01'
+summary: ออกแบบประสบการณ์สองมุมมองจากข้อมูลการเดินทางชุดเดียว โดยจัดลำดับสถานะสำหรับผู้ปกครองและการปฏิบัติงานสำหรับเจ้าหน้าที่บนรถให้เหมาะกับบริบทของแต่ละฝ่าย
+tag: Mobile & UX/UI
+featured: false
+thumbnail: /images/projects/school-transport/00-cover/02-product-design.webp
+cover: /images/projects/school-transport/00-cover/02-product-design.webp
+coverFullscreen: /images/projects/school-transport/00-cover/02-product-design.webp
+images: []
+order: 2
+parent: school-transport
+---
+
+## ภาพรวมงานออกแบบ (Design Overview)
+
+งานออกแบบ School Transport แยกประสบการณ์ออกเป็น Parent App และ Bus Monitor App แม้ทั้งสองฝั่งใช้ข้อมูลการเดินทางชุดเดียวกัน ผู้ปกครองต้องเห็นความคืบหน้าของนักเรียนได้รวดเร็ว ส่วนเจ้าหน้าที่ต้องตรวจรายชื่อและบันทึกสถานะระหว่างปฏิบัติงานได้โดยไม่หลุดจากบริบทรอบปัจจุบัน
+
+### บริบทและเป้าหมาย (Context & Objectives)
+
+การเดินทางของนักเรียนเกิดจากหลายเหตุการณ์ ทั้งการแตะ RFID, การบันทึกแทนโดยเจ้าหน้าที่ และการเปลี่ยนสถานะของรอบเดินทาง งานออกแบบจึงเริ่มจาก Student Journey และขอบเขตของแต่ละบทบาท ก่อนจัดโครงสร้างข้อมูลและหน้าจอ เป้าหมายคือทำให้ผู้ปกครองอ่านสถานะได้ง่าย และทำให้เจ้าหน้าที่ดำเนินงานภายใต้เวลาจำกัดได้อย่างชัดเจน
+
+### ขอบเขตและแนวทางออกแบบ (Scope & Design Direction)
+
+- วิเคราะห์ Use Cases, Student Journey และเหตุการณ์จาก RFID
+- ออกแบบ Information Architecture และ User Flow แยกตามบทบาท
+- จัดทำ Wireframes และหน้าจอฉบับสมบูรณ์ของ Parent App กับ Bus Monitor App
+- วาง Design Foundation และชุดคอมโพเนนต์บน Material Design 3
+- กำหนดสถานะ สี ไอคอน และข้อความให้สื่อสารข้อมูลร่วมกันได้ทั้งสองแอป
+
+## โจทย์และความต้องการ (Problem & Requirements)
+
+### ปัญหาของผู้ใช้ (Pain Points & Opportunities)
+
+- ผู้ปกครองต้องการรู้ว่านักเรียนอยู่ในขั้นตอนใดของการเดินทาง โดยไม่ต้องอ่านข้อมูลปฏิบัติการทั้งหมด
+- เจ้าหน้าที่ต้องเห็นรอบ จุดจอด รายชื่อนักเรียน และ Action ที่เกี่ยวข้องในบริบทเดียวกัน
+- การใช้งานบนรถมีการเคลื่อนไหวและเวลาจำกัด จึงต้องกวาดตา อ่าน และกดปุ่มสำคัญได้ง่าย
+- เมื่อ RFID ไม่พร้อม เจ้าหน้าที่ต้องบันทึกสถานะแทนได้โดยลดโอกาสเลือกนักเรียนหรือ Action ผิด
+
+### ความต้องการหลัก (User Stories & Constraints)
+
+- ผู้ปกครองตรวจสถานะล่าสุด ตำแหน่ง และ ETA ของนักเรียนแต่ละคนได้จากบัญชีเดียว
+- เจ้าหน้าที่ดูแผนงาน กรองรายชื่อนักเรียน และบันทึก Check-in, Check-out หรือ Cancel ได้
+- ผู้ใช้สองกลุ่มมี Identity Provider และ Authentication Flow ต่างกัน จึงต้องเลือกบทบาทก่อนเข้าสู่ระบบ
+- UI ต้องรองรับข้อมูลที่อัปเดตเป็นช่วง และแยกสถานะรอรถ กำลังเดินทาง ถึงจุดหมาย หรือไม่มีข้อมูลให้เข้าใจได้
+
+## การออกแบบเชิงแนวคิดและโครงสร้าง (Ideation & Structure)
+
+### บทบาทและขอบเขตการใช้งาน (Roles & Use Cases)
+
+ขอบเขตผลิตภัณฑ์แบ่งหน้าที่ของนักเรียน ผู้ดูแลบนรถ และผู้ปกครองอย่างชัดเจน นักเรียนสร้างเหตุการณ์ผ่าน RFID เจ้าหน้าที่ตรวจสอบและบันทึกสถานะแทนเมื่อจำเป็น ส่วนผู้ปกครองรับรู้ผลผ่านสถานะและ Timeline โดยไม่แก้ข้อมูลปฏิบัติการโดยตรง
+
+![01 - Use Cases](/images/projects/school-transport/01-diagrams/01-use-cases.webp)
+
+### สถาปัตยกรรมข้อมูล (Information Architecture)
+
+#### Parent App
+
+Parent App เริ่มจากรายชื่อนักเรียนและสถานะล่าสุด แล้วจึงเชื่อมไปยัง Timeline ตำแหน่งล่าสุด และ ETA การใช้ข้อมูลของนักเรียนเป็นบริบทหลักช่วยให้ครอบครัวที่มีนักเรียนหลายคนเข้าใจว่ากำลังดูสถานะของใครก่อนลงรายละเอียดเส้นทาง
+
+![03 - Parent App IA](/images/projects/school-transport/01-diagrams/03-parent-app-ia.webp)
+
+#### Bus Monitor App
+
+Bus Monitor App เริ่มจาก Trip context ได้แก่รอบ รถ จุดจอด และแผนงาน ก่อนเข้าสู่รายชื่อนักเรียน การเข้าถึงรายชื่อได้ทั้งจาก Plan และเมนูหลักรองรับการทำงานตามลำดับจุดจอด รวมถึงการค้นหานักเรียนโดยตรงเมื่อเกิดข้อยกเว้น
+
+![02 - Monitor App IA](/images/projects/school-transport/01-diagrams/02-monitor-app-ia.webp)
+
+### เส้นทางการใช้งาน (User Flows)
+
+การเลือกบทบาทเกิดก่อน Authentication เพื่อแยก Parent SSO ออกจากการเข้าสู่ระบบของ Bus Monitor ตั้งแต่ต้น หลังเข้าสู่ระบบ Parent Flow เน้นการอ่านสถานะและ Timeline ส่วน Monitor Flow เน้นการตรวจรอบ กรองรายชื่อ และยืนยันการเปลี่ยนสถานะของนักเรียน
+
+### โครงร่างหน้าจอ (Wireframing)
+
+Wireframe หน้าเข้าสู่ระบบใช้ตรวจลำดับการเลือกบทบาท Consent และเส้นทางกลับเมื่อเข้าสู่ระบบไม่สำเร็จ โดยไม่ทำให้ผู้ใช้หลุดไปยังอีกบทบาทหนึ่ง
+
+![01 - Login](/images/projects/school-transport/04-wireframes/01-login.webp)
+
+#### Parent App Wireframe
+
+Wireframe ของ Parent App จัดลำดับ Student, Current Status, ETA และ Timeline เพื่อให้ผู้ปกครองเข้าใจสถานการณ์ปัจจุบันก่อนดูรายละเอียดอื่น พร้อมแยกกรณีไม่มีข้อมูลออกจาก Trip ที่ยังไม่เริ่ม
+
+![03 - Parent App](/images/projects/school-transport/05-mockups/03-parent-app.webp)
+
+#### Bus Monitor App Wireframe
+
+Wireframe ของ Bus Monitor App เชื่อมแผนงาน จุดจอด และรายชื่อนักเรียนกับการบันทึกสถานะในรอบเดียว ตัวกรองช่วยค้นหาผู้ที่ยังไม่ได้รับหรือส่ง ส่วน Dialog ยืนยันรองรับการบันทึกแทน RFID โดยไม่ออกจากบริบทรอบปัจจุบัน
+
+![02 - Monitor App](/images/projects/school-transport/05-mockups/02-monitor-app.webp)
+
+## การออกแบบภาพและส่วนติดต่อผู้ใช้ (Visual Design)
+
+### รากฐานการออกแบบ (Design Foundation & Tokens)
+
+ใช้ Material Design 3 เป็นพื้นฐาน แล้วปรับ Grid, Spacing และ White Space ให้แยกกลุ่มข้อมูลได้ชัดเจน สีหลักจาก Design Guide ถูกแมปเป็น Semantic Tokens สำหรับโครงหลัก สถานะสำเร็จ คำเตือน และข้อผิดพลาด โดยใช้ข้อความกับไอคอนร่วมกับสีเพื่อไม่ให้ความหมายขึ้นกับสีเพียงอย่างเดียว
+
+![01 - Color Palette](/images/projects/school-transport/02-design-foundations/01-color-palette.webp)
+
+### คลังคอมโพเนนต์ (Component Library)
+
+#### การนำทาง (Navigation)
+
+Parent App ใช้ Navigation เพื่อสลับระหว่างรายชื่อนักเรียน Timeline และ Settings ส่วน Monitor App ใช้สลับระหว่าง Plan, Students และ Settings ทั้งสองฝั่งแชร์รูปแบบ Active State, พื้นที่กด และตำแหน่งเมนูรอง โดยไม่บังคับให้ชื่อเมนูหรือ Workflow เหมือนกัน
+
+![04 - Navigation](/images/projects/school-transport/03-ui-components/04-navigation.webp)
+
+#### การกรอกข้อมูล (Data Inputs)
+
+ช่องกรอกข้อมูลกำหนดสถานะ Default, Focused, Validated และ Error พร้อมข้อความใกล้จุดที่ต้องแก้ ใช้กับ Login, หมายเหตุของ Manual Attendance และช่องทางติดต่อ เพื่อให้ผู้ใช้เห็นผลของการกรอกโดยไม่สูญเสียข้อมูลเมื่อ Request ไม่สำเร็จ
+
+![02 - Data Inputs](/images/projects/school-transport/03-ui-components/02-data-inputs.webp)
+
+#### ปุ่มและการดำเนินการ (Action Controls)
+
+ระบบปุ่มแยก Primary Action ออกจากตัวกรองและการเปลี่ยนสถานะเฉพาะรายการ ปุ่มขนาดใหญ่รองรับการใช้งานบนรถ ส่วน Icon Button ใช้เฉพาะจุดที่มีบริบทกำกับชัดเจน พร้อมกำหนด Active, Disabled และ Confirmation State สำหรับ Action ที่เปลี่ยนข้อมูลจริง
+
+![01 - Buttons](/images/projects/school-transport/03-ui-components/01-buttons.webp)
+
+#### การแสดงข้อมูล (Data Display)
+
+Student Cards, List Items, Timeline และ Alerts ใช้ลำดับข้อมูลร่วมกัน ได้แก่ชื่อบุคคล สถานะ เวลา และการดำเนินการถัดไป Timeline สื่อความหมายด้วยตำแหน่งบนเส้น Label เวลา และ Semantic State เพื่อให้ผู้ใช้เข้าใจได้แม้ไม่อาศัยสีเพียงอย่างเดียว
+
+![03 - Data Display](/images/projects/school-transport/03-ui-components/03-data-display.webp)
+
+### หน้าจอฉบับสมบูรณ์ (High-Fidelity Screens)
+
+#### ประสบการณ์ผู้ปกครอง (Parent Experience)
+
+หน้าจอจริงคงลำดับจาก Wireframe โดยวางรายชื่อนักเรียนและสถานะล่าสุดไว้บนหน้าหลัก ก่อนเปิด Timeline เพื่อดูตำแหน่งรถ จุดหมาย และเวลาที่เกี่ยวข้อง การ์ดช่วยแยกนักเรียนหลายคนโดยไม่ต้องสลับบัญชี
+
+![03 - Parent App](/images/projects/school-transport/05-mockups/03-parent-app.webp)
+
+#### ประสบการณ์เจ้าหน้าที่ (Bus Monitor Experience)
+
+หน้าจอจริงวางรายละเอียดรอบ จุดจอด รายชื่อนักเรียน และ Action ตามลำดับงาน ตัวกรองกับปุ่มดำเนินการอยู่ใกล้ข้อมูลนักเรียน และ Dialog ยืนยันช่วยตรวจชื่อกับหมายเหตุก่อนบันทึกสถานะแทน RFID
+
+![02 - Monitor App](/images/projects/school-transport/05-mockups/02-monitor-app.webp)
+
+#### ภาษาภาพร่วมของระบบ (Shared Visual Language)
+
+ภาพรวมหน้าจอใช้ตรวจความต่อเนื่องของสี Typography, Navigation และสถานะระหว่างสองแอป Parent App ให้น้ำหนักกับการอ่านและความชัดเจนของข้อมูล ส่วน Monitor App ให้น้ำหนักกับการดำเนินการและการตรวจสอบผล
+
+![01 - Overview](/images/projects/school-transport/00-cover/01-overview.webp)
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+ส่งมอบ Use Cases, Information Architecture, Parent Journey, Monitor Attendance Flow, Wireframes, Design Foundation, UI Components และหน้าจอฉบับสมบูรณ์ แบบที่ออกแบบถูกนำไปพัฒนาและเผยแพร่บน iOS กับ Android
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+- การแชร์ Design Tokens และ Components ช่วยให้สองแอปมีภาษาภาพร่วมกัน โดยยังจัดองค์ประกอบตามเป้าหมายของแต่ละบทบาทได้
+- การเริ่มจาก Trip context และสถานะของนักเรียนช่วยกำหนด Information Hierarchy ได้ตรงกว่าการเริ่มจากโครงหน้าจอเดียวกัน
+- สถานะที่เปลี่ยนตามเวลาควรสื่อด้วยข้อความ ไอคอน เวลา และตำแหน่งร่วมกัน ไม่ควรพึ่งสีเพียงอย่างเดียว
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- [App Store](https://apps.apple.com/th/app/school-transport/id6473154971): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ iOS และ iPadOS
+- [Google Play](https://play.google.com/store/apps/details?id=com.mappointasia.schoolTransport): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ Android

@@ -1,0 +1,126 @@
+---
+title: UX/UI Design
+subtitle: Mobile Application
+publishedAt: '2025-06-01'
+summary: งานออกแบบ eZView LITE เวอร์ชันใหม่ คือการยกระดับประสบการณ์จาก Legacy App
+  ให้มีความทันสมัยและใช้งานง่ายขึ้น เพื่อรองรับผู้ใช้งานเก่าและผู้ใช้งานใหม่ในอนาคต
+  โดยการทำความเข้าใจผู้ใช้ใหม่ การปรับปรุงโครงสร้างเนื้อหา และวางมาตรฐานการออกแบบใหม่ทั้งหมด
+tag: Mobile & UX/UI
+featured: false
+thumbnail: /images/projects/ezview-lite/cover/cover-ux-ui-design.webp
+cover: /images/projects/ezview-lite/cover/cover-ux-ui-design.webp
+coverFullscreen: /images/projects/ezview-lite/cover/cover-ux-ui-design.webp
+images: []
+order: 2
+parent: ezview-lite
+---
+
+## ภาพรวมงานออกแบบ (Design Overview)
+
+งานออกแบบ eZView LITE เวอร์ชันใหม่ คือการยกระดับประสบการณ์จาก Legacy App ให้มีความทันสมัยและใช้งานง่ายขึ้น เพื่อรองรับผู้ใช้งานเก่าและผู้ใช้งานใหม่ในอนาคต โดยการทำความเข้าใจผู้ใช้ใหม่ การปรับปรุงโครงสร้างเนื้อหา และวางมาตรฐานการออกแบบใหม่ทั้งหมด
+
+### บริบทและเป้าหมาย (Context & Objectives)
+
+แอปพลิเคชัน **eZView LITE** รุ่นเดิมวางรากฐานด้านฟีเจอร์การติดตามรถไว้ได้อย่างครบถ้วน แต่เมื่อข้อมูลและการใช้งานมีความละเอียดมากขึ้น โครงสร้างหน้าจอเดิมจึงมีรายละเอียดที่ค่อนข้างซับซ้อนสำหรับผู้ใช้ใหม่ รวมถึงองค์ประกอบการออกแบบในแต่ละส่วนยังขาดความสม่ำเสมอ
+
+โจทย์สำคัญของการออกแบบครั้งนี้จึงเป็นการต่อยอดจากรากฐานเดิมให้ใช้งานง่ายและเป็นระบบมากขึ้น ผ่านการจัดวางโครงสร้างข้อมูล **(Information Architecture)** ให้เป็นระเบียบ ควบคู่ไปกับการสร้าง **Design System** ที่เป็นมาตรฐานเดียวกันทั้งแอป เพื่อยกระดับประสบการณ์ใช้งาน (UX) และเสริมภาพลักษณ์ของแบรนด์ให้ชัดเจนยิ่งขึ้น
+
+### ขอบเขตและแนวทางออกแบบ (Scope & Design Direction)
+
+- **ลดความซับซ้อนในการใช้งาน:** ออกแบบ Information Architecture และ User Flow ใหม่ ให้เข้าถึงง่ายและเป็นธรรมชาติสำหรับผู้ใช้ใหม่ตั้งแต่ครั้งแรก
+- **เน้นความคมชัดและการอ่านง่าย:** วางระบบสี Contrast และ Typography ให้สบายตา อ่านข้อมูลรถได้อย่างแม่นยำในทุกสภาพแสง ทั้งในที่ร่มและกลางแจ้ง
+- **สร้างเอกลักษณ์แบรนด์และความสม่ำเสมอ:** วางมาตรฐาน Design System กลางเพื่อสะท้อนภาพลักษณ์ของแบรนด์ให้ชัดเจน และคงความสม่ำเสมอ (Consistency) ของ UI ในทุกหน้าจอและอุปกรณ์
+
+## การสำรวจและวิจัยผู้ใช้ (User Research & Discovery)
+
+### กรณีการใช้งานของผู้ใช้ (Vehicle Owner Use Cases)
+
+เริ่มจากการวิเคราะห์พฤติกรรมและลำดับการใช้งานจริงของเจ้าของรถหรือผู้ใช้ เพื่อให้เห็นภาพรวมทั้งหมดของสิ่งที่ผู้ใช้ต้องทำในแอป ช่วยให้เราแยกแยะฟีเจอร์และจัดลำดับความสำคัญของแต่ละส่วนได้ชัดเจน โดยแบ่งออกเป็น 3 ส่วนหลัก:
+
+- **Account & Access:** เริ่มต้นใช้งานโดยผู้ใช้สามารถสมัครบัญชี ส่งเอกสารยืนยันตัวตน และเข้าสู่ระบบเพื่อยืนยันสิทธิ์เข้าใช้งาน
+- **Vehicle Management:** จัดการข้อมูลรถโดยการตั้งค่าและผูกเข้ากับอุปกรณ์ติดตามผ่านเลข IMEI เพื่อเตรียมข้อมูลให้พร้อมแสดงผลในระบบ
+- **Vehicle Monitoring:** ผู้ใช้สามารถจัดการงานหลัก โดยดูรายการและรายละเอียดรถ การเช็กตำแหน่งปัจจุบัน การย้อนดูประวัติเส้นทาง รวมถึงการตรวจสอบเหตุการณ์แจ้งเตือนของรถ
+
+![Vehicle Owner Use Cases](/images/projects/ezview-lite/diagrams/vehicle-owner-use-cases.webp)
+
+## การออกแบบเชิงแนวคิดและโครงสร้าง (Ideation & Structure)
+
+### สถาปัตยกรรมข้อมูล (Information Architecture)
+
+วางผังโครงสร้างและจัดกลุ่มหน้าจอใหม่ เพื่อให้ผู้ใช้มองเห็นภาพรวมของแอปได้ง่ายตั้งแต่ครั้งแรกที่เข้าใช้งาน และเข้าถึงฟีเจอร์แต่ละส่วนได้อย่างเป็นลำดับไม่ซับซ้อน โดยแบ่งภาพรวมของแอปเป็น 2 กลุ่ม:
+
+- **Auth Area:** รวบรวมเส้นทางก่อนเข้าสู่ระบบทั้งหมด ทั้งหน้า Login, Reset Password และการสมัครสมาชิกที่แยกตามประเภทผู้ใช้ชัดเจนระหว่างบุคคลธรรมดา (Personal), นิติบุคคล (Juristic) และตัวแทนจำหน่าย (Dealer)
+- **App Shell:** ส่วนหลักของแอป แบ่งออกเป็น 5 หมวดหมู่ตามจังหวะการใช้งาน ได้แก่ **Current Location**, **History**, **Notifications**, **Vehicle Management** และ **Documents** พร้อมวางจุดเชื่อมโยงข้ามหน้าจอ (Cross-Link) ระหว่างรายการรถ แผนที่ และหน้ารายละเอียดรถ เพื่อให้สลับดูข้อมูลได้ต่อเนื่องโดยไม่หลงทาง
+
+![Information Architecture](/images/projects/ezview-lite/diagrams/information-architecture.webp)
+
+## การออกแบบภาพและส่วนติดต่อผู้ใช้ (Visual Design)
+
+### รากฐานการออกแบบ (Design Foundation & Tokens)
+
+- **ระบบสีและมาตรฐานการเข้าถึง (Color Palette & Accessibility):** กำหนดชุดสีมาตรฐาน 5 กลุ่มหลัก (Primary, Success, Warning, Error, Neutral) ไล่เฉด 10 ระดับ โดยใช้สีน้ำเงินเข้มเป็นอัตลักษณ์แบรนด์คู่กับสีสถานะ Semantic และตรวจสอบค่า Contrast ทุกคู่สีให้ผ่านเกณฑ์ **WCAG (AA / AAA)** เพื่อให้อ่านข้อมูลรถได้คมชัดในทุกสภาพแสง
+
+![Color Palette](/images/projects/ezview-lite/design-foundations/color-palette.webp)
+
+- **ระบบตัวอักษร (Typography System):** วางลำดับขนาดตัวอักษร (Type Scale) 5 ระดับตั้งแต่ 11pt–57pt (Label, Body, Title, Headline, Display) เพื่อสร้างความแตกต่างที่ชัดเจนระหว่างหัวข้อ ข้อมูลรถ และป้ายสถานะ พร้อมทดสอบความคมชัดให้รองรับทั้ง **Light และ Dark Mode**
+
+![Typography](/images/projects/ezview-lite/design-foundations/typography.webp)
+
+### คลังคอมโพเนนต์ (Component Library)
+
+- **ปุ่มกดและการดำเนินการ (Buttons):** ออกแบบชุด Button ครบทุกลำดับความสำคัญ (Filled, Outlined, Segmented Controls, Icon Buttons) ในทุกกลุ่มสีสถานะ รวมถึงปุ่มเชื่อมต่อบัญชีภายนอก (Google, Facebook, LINE, เบอร์โทรศัพท์) ที่แสดงสถานะการเชื่อมต่อชัดเจน
+
+![Buttons](/images/projects/ezview-lite/design-components/buttons.webp)
+
+- **การแสดงผลข้อมูล (Data Display):** สร้างมาตรฐาน Filter Chips แบบมีปุ่มลบในตัวสำหรับคัดกรองสถานะรถ ควบคู่กับตัวบอกลำดับขั้นตอน (Stepper และ Timeline Node) เพื่อใช้ในหน้าลงทะเบียนหลายขั้นตอนและหน้าประวัติการเดินทาง
+
+![Data Display](/images/projects/ezview-lite/design-components/data-display.webp)
+
+- **การกรอกและนำเข้าข้อมูล (Data Inputs):** วางมาตรฐาน Form Controls (Text Input, Password, Dropdown, Date Picker, Radio, Checkbox) และการ์ดอัปโหลดเอกสารที่แสดงภาพตัวอย่างและรายละเอียดไฟล์ เพื่อลดความผิดพลาดขณะลงทะเบียนและตั้งค่ารถ
+
+![Data Inputs](/images/projects/ezview-lite/design-components/data-inputs.webp)
+
+- **องค์ประกอบบนแผนที่ (Map Elements):** ออกแบบ Marker แสดงตำแหน่งและทิศทางของรถที่แยกสีตามสถานะ พร้อมการ์ดสรุปข้อมูลและตัวสลับคันรถที่ลอยอยู่เหนือแผนที่โดยไม่บดบังพื้นที่ดูพิกัด
+
+![Map Elements](/images/projects/ezview-lite/design-components/map-elements.webp)
+
+### หน้าจอฉบับสมบูรณ์ (High-Fidelity Screens)
+
+- **Login & Home Screen (การเข้าสู่ระบบและหน้าหลัก):**
+	
+	- **Auth Entry:** หน้าจอเข้าสู่ระบบที่รองรับทั้งบัญชีปกติและ Social Login (Google, Facebook, LINE) เพื่อลดความยุ่งยากในการเริ่มต้นใช้งาน
+	- **Dashboard Overview:** หน้าหลักที่สรุปข้อมูลสำคัญไว้ในจุดเดียว ทั้งสถานะบัญชี จำนวนรถทั้งหมด/กำลังใช้งาน และทางลัดเข้าสู่ฟีเจอร์หลักผ่าน Bottom Navigation และเมนูหมวดหมู่
+
+![01 - Login & Home Screen](/images/projects/ezview-lite/screen-flows/01-login-home-screen.webp)
+
+- **User Register Flow (ขั้นตอนการลงทะเบียนผู้ใช้งาน):**
+	
+	 - ออกแบบการลงทะเบียนแบบ **Multi-step Form (Stepper)** แยกตามประเภทผู้ใช้งาน (บุคคลธรรมดา / นิติบุคคล / ตัวแทนจำหน่าย) เพื่อแบ่งข้อมูลและเอกสารยืนยันตัวตนที่ซับซ้อนออกเป็นขั้นตอนย่อยที่กรอกง่าย
+
+![02 - User Register Wireframe](/images/projects/ezview-lite/screen-flows/02-user-register-wireframe.webp)
+
+- **Vehicle Management Flow (การจัดการข้อมูลยานพาหนะ):**
+	
+	- **List & Filtering:** หน้าจอรายการรถพร้อมระบบค้นหาและตัวกรอง (Filter) ที่ช่วยแยกสถานะรถได้อย่างรวดเร็ว
+	- **Add / Edit Vehicle Stepper:** ลำดับการเพิ่มและแก้ไขข้อมูลรถแบบทีละขั้นตอน ตั้งแต่การเลือกประเภทรถ กรอกข้อมูลทะเบียน ไปจนถึงการเชื่อมต่ออุปกรณ์ GPS
+
+![03 - Vehicle Management Wireframe](/images/projects/ezview-lite/screen-flows/03-vehicle-management-wireframe.webp)
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+- **ยกระดับโครงสร้างจากระบบเดิม:** แยกพื้นที่ลงทะเบียน การจัดการข้อมูลรถ และการติดตามพิกัดออกจากกันอย่างชัดเจน ช่วยลดความสับสนในการใช้งานและรองรับการขยายฟีเจอร์ในอนาคต
+- **ระบบการออกแบบที่พร้อมนำไปพัฒนาต่อ:** วางโครงสร้าง Semantic Design Tokens ที่ผ่านเกณฑ์ค่า Contrast ควบคู่กับชุด UI Components ที่กำหนด Interactive States ไว้ครบ ช่วยลดช่องว่างและความคลาดเคลื่อนระหว่างไฟล์ดีไซน์กับโค้ดจริง
+- **ผังหน้าจอและ Prototype ที่ครบถ้วน:** ส่งมอบผังลำดับหน้าจอ (Screen Flows) ตั้งแต่ขั้นตอนยืนยันตัวตนไปจนถึงระบบ Fleet Management พร้อม Interactive Prototype ช่วยให้ทีมพัฒนาเห็นภาพการทำงานจริงและนำไปเขียนโค้ดต่อได้ทันที
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+- **โครงสร้างที่ดีช่วยลดความสับสนบนหน้าจอ:** การวาง Information Architecture และ Use Cases ให้ชัดเจนตั้งแต่ต้น ทำให้ผู้ใช้เข้าใจลำดับการใช้งานได้เองโดยไม่ต้องพึ่งคำอธิบายเยอะ และช่วยให้ทีมเห็นภาพรวมการทำงานตรงกัน
+- **Tokens และ States ลดช่องว่างสู่โค้ดจริง:** การกำหนด Semantic Tokens สเกลสี ค่า Contrast และสถานะของ Component (Default, Active, Disabled, Error) ให้ครบตั้งแต่แรก ช่วยให้ทีมพัฒนาแปลงสเปกไปเขียนโค้ดต่อได้ทันทีโดยไม่ต้องคาดเดาพฤติกรรมของ UI เอง
+- **โครงสร้าง Layer ที่สะอาดช่วยให้แปลงโค้ดได้ตรงจุด:** การวางลำดับชั้น Layer ตั้งชื่อให้เป็นระบบ และใช้ Auto Layout ให้สอดคล้องกับโครงสร้าง Flexbox/Layout จริงตั้งแต่ใน Figma ช่วยให้สามารถ Export หรือ Inspect โค้ดไปใช้งานต่อได้ทันทีโดยแทบไม่ต้องปรับโค้ดใหม่
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+  - [App Store](https://apps.apple.com/th/app/ezview-lite/id6739530695): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ iOS และ iPadOS
+  - [Google Play](https://play.google.com/store/apps/details?id=asia.ezviewlite.mobile): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ Android

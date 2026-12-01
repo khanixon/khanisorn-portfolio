@@ -1,0 +1,178 @@
+---
+title: App Development
+subtitle: Mobile Application
+publishedAt: '2024-12-01'
+summary: พัฒนา Parent App และ Bus Monitor App จาก Flutter codebase เดียว โดยแยก UI,
+  Business Logic และ Data พร้อมรองรับการยืนยันตัวตนสองรูปแบบและ Timeline ที่อัปเดตผ่าน
+  HTTP Polling
+tag: Mobile & UX/UI
+featured: false
+thumbnail: /images/projects/school-transport/00-cover/03-development.webp
+cover: /images/projects/school-transport/00-cover/03-development.webp
+coverFullscreen: /images/projects/school-transport/00-cover/03-development.webp
+images: []
+order: 3
+parent: school-transport
+---
+
+## ภาพรวมทางเทคนิค (Technical Overview)
+
+พัฒนา Parent App และ Bus Monitor App จาก Flutter codebase เดียว โดยแยก Presentation, Business Logic และ Data ออกจากกันด้วย BLoC และ Repository Pattern แอปเชื่อมต่อ REST API, รองรับระบบยืนยันตัวตนที่ต่างกันตามบทบาท และนำข้อมูล Trip, RFID Events กับการบันทึกของเจ้าหน้าที่มาแสดงเป็นสถานะการเดินทางที่สอดคล้องกันบน iOS และ Android
+
+ภาพรวมการทำงานเชื่อม Mobile Clients เข้ากับระบบยืนยันตัวตน Backend และข้อมูลจากการปฏิบัติงาน โดยส่วนที่รับผิดชอบอยู่ในแอปฝั่งผู้ใช้และการเชื่อมต่อ API
+
+### ขอบเขตงานและฟีเจอร์หลัก (Scope & Core Features)
+
+- พัฒนา Parent App สำหรับสถานะนักเรียน Timeline, ตำแหน่งล่าสุด และ ETA
+- พัฒนา Bus Monitor App สำหรับแผนงาน รายชื่อนักเรียน ตัวกรอง และ Manual Attendance
+- เชื่อม Parent SSO ผ่าน OAuth 2.0 Authorization Code Flow with PKCE และ Azure AD
+- เชื่อม Monitor Authentication ผ่าน Access Token กับ Refresh Token
+- จัดการ UI State และ Business Logic ด้วย BLoC
+- พัฒนา HTTP Polling, Silent Authentication และ Centralized Error Localization
+
+### เครื่องมือและเทคโนโลยีที่ใช้ (Tools & Tech Stack)
+
+| หมวดหมู่ | เทคโนโลยี |
+| --- | --- |
+| Framework | Flutter |
+| State Management | BLoC |
+| Architecture | Clean Architecture, Repository Pattern |
+| Authentication | OAuth 2.0 with PKCE, OpenID Connect, Azure AD, JWT, Refresh Token |
+| Networking | REST API, Dio |
+| UI | Material Design 3 |
+| Storage & Localization | Secure Storage, Flutter Localizations |
+
+## โจทย์และความต้องการทางเทคนิค (Technical Requirements)
+
+เป้าหมายทางเทคนิคคือทำให้แอปสองมุมมองใช้โครงสร้างพื้นฐานร่วมกันได้ โดยยังแยก Workflow, Authentication และ UI State ตามบทบาท พร้อมรักษาความต่อเนื่องของข้อมูลภายใต้ข้อจำกัดของ REST API ที่ไม่รองรับ WebSocket หรือ Server-Sent Events
+
+### ข้อกำหนดด้านการทำงาน (Functional Requirements)
+
+- แสดงสถานะและลำดับการเดินทางของนักเรียนจากข้อมูล Trip ล่าสุด
+- รองรับครอบครัวที่มีนักเรียนหลายคนในบัญชีเดียว
+- ให้เจ้าหน้าที่ดูรอบ จุดจอด รายชื่อนักเรียน และบันทึกสถานะแทน RFID ได้
+- แยกขั้นตอนยืนยันตัวตนของผู้ปกครองและเจ้าหน้าที่
+- รองรับ Silent Authentication และต่ออายุ Session เมื่อ Token หมดอายุ
+- แสดงข้อความข้อผิดพลาดที่เหมาะกับผู้ใช้และรองรับสองภาษา
+
+### ข้อกำหนดด้านคุณภาพ (Non-Functional Requirements)
+
+- ใช้ codebase เดียวสำหรับ iOS และ Android
+- แยก UI, Business Logic และ Data เพื่อให้เปลี่ยนแปลงแต่ละส่วนได้โดยลดผลกระทบข้ามชั้น
+- จัดเก็บ Token ใน Secure Storage และไม่ฝัง Client Secret ใน Mobile Application
+- รองรับข้อมูลที่อัปเดตเป็นช่วงด้วย State Handling และ UI Transition ที่ต่อเนื่อง
+
+## สถาปัตยกรรมฝั่งผู้ใช้ (Frontend Architecture)
+
+แอปแบ่งโครงสร้างออกเป็นสามชั้นเพื่อแยกหน้าที่ของ UI, กติกาทางธุรกิจ และการเชื่อมต่อข้อมูล
+
+### Presentation Layer
+
+ประกอบด้วย Pages, Widgets และ Material Design 3 Components ทำหน้าที่แสดง State จาก BLoC และส่ง User Events กลับเข้าสู่ระบบ โดยไม่ตัดสินกติกาของ Trip หรือ Authentication ภายใน Widget
+
+### Business Logic Layer
+
+ใช้ BLoC แปลง Events เป็น States และควบคุม Use Cases ของ Parent App กับ Bus Monitor App เช่นการเริ่มติดตาม Trip, เปลี่ยนสถานะนักเรียน, ต่ออายุ Session และแสดงผลเมื่อ Request ล้มเหลว
+
+### Data Layer
+
+Repository ทำหน้าที่เป็นขอบเขตระหว่าง Business Logic กับ REST API, Secure Storage และ Cache ช่วยให้ Parent App กับ Bus Monitor App แชร์ Data Models และ Error Contract ได้โดยไม่ผูก UI เข้ากับ Networking Library
+
+### การเชื่อมต่อระบบและการไหลของข้อมูล (System Integration & Data Flow)
+
+รอบเช้าเป็นเส้นทางแบบหลายจุดรับไปยังโรงเรียน ส่วนรอบบ่ายเริ่มจากโรงเรียนแล้วกระจายไปยังหลายจุดส่ง เหตุการณ์จาก RFID, การบันทึกด้วยเจ้าหน้าที่ และการเปลี่ยนจุดจอดถูกแปลงเป็น Event กับ State ก่อนแสดงบน Parent App เพื่อไม่ให้ UI แสดงเหตุการณ์ดิบโดยตรง
+
+แผนภาพกิจกรรมแสดงความสัมพันธ์ของคนขับ ผู้ดูแลบนรถ และผู้ปกครอง รวมถึงเส้นทางทางเลือกเมื่อไม่มีบัตรหรือเกิดเหตุการณ์ซ้ำ
+
+![04 - App Process Activity](/images/projects/school-transport/01-diagrams/04-app-process-activity.webp)
+
+## การพัฒนาระบบหลัก (Core Implementation)
+
+### ขั้นตอนยืนยันตัวตนสองรูปแบบ (Dual Authentication Flow)
+
+#### Parent Authentication
+
+ผู้ปกครองเข้าสู่ระบบผ่าน SSO ของโรงเรียนด้วย Authorization Code Flow with PKCE แอปรับ Access Token จาก Azure AD ดึงข้อมูลผู้ใช้ แล้วใช้ Azure ID เชื่อมกับบัญชีในระบบ School Transport แนวทางนี้เหมาะกับ Mobile Public Client เพราะไม่ต้องฝัง Client Secret ในแอป
+
+```dart
+final result = await AadOAuth(config).login();
+final accessToken = await result.fold(
+  (_) async => null,
+  (_) async => AadOAuth(config).getAccessToken(),
+);
+
+final profile = await graphApi.getProfile(accessToken);
+final user = await schoolTransportApi.getUser(profile.id);
+```
+
+#### Monitor Authentication
+
+เจ้าหน้าที่เข้าสู่ระบบผ่าน REST API ภายใน แอปจัดเก็บ Access Token และ Refresh Token ใน Secure Storage เมื่อ Access Token หมดอายุ ระบบขอ Token ใหม่ในเบื้องหลัง หากต่ออายุไม่ได้จึงนำผู้ใช้กลับไปยังหน้า Login
+
+```dart
+final tokens = await authRepository.login(username, password);
+await storage.write(key: 'access_token', value: tokens.accessToken);
+await storage.write(key: 'refresh_token', value: tokens.refreshToken);
+```
+
+### Timeline ที่อัปเดตด้วย HTTP Polling (Polling Timeline)
+
+Backend ไม่รองรับ WebSocket หรือ Server-Sent Events จึงใช้ HTTP Polling เพื่อขอข้อมูล Trip ใหม่เป็นช่วง BLoC รับผิดชอบเริ่มและหยุด Timer, เรียก Repository, คำนวณจุดปัจจุบัน และส่ง State ใหม่ให้ Timeline ส่วน UI ใช้ Animation Interpolation เพื่อให้การเปลี่ยนตำแหน่งระหว่างข้อมูลแต่ละรอบดูต่อเนื่องขึ้น
+
+```dart
+_timer = Timer.periodic(const Duration(minutes: 1), (_) async {
+  final trip = await repository.fetchTrip(tripId);
+  emit(TimelineUpdated.fromTrip(trip));
+});
+```
+
+Timer ถูกยกเลิกเมื่อออกจากหน้าติดตาม เพื่อไม่ให้ Request ทำงานต่อโดยไม่จำเป็น
+
+### การบันทึกสถานะแทน RFID (Manual Attendance)
+
+เมื่อบัตร RFID ไม่พร้อม เจ้าหน้าที่เลือกนักเรียนและบันทึก Check-in, Check-out หรือ Cancel จาก Monitor App ระบบใช้ Dialog ยืนยันชื่อและหมายเหตุก่อนส่งคำขอ พร้อมตรวจ State Transition ใน BLoC เพื่อป้องกันลำดับสถานะที่ไม่ถูกต้องและลด Request ซ้ำจากการแตะบัตรค้างด้วย Debouncing
+
+### ข้อผิดพลาดและการแปลภาษา (Error Handling & Localization)
+
+ข้อผิดพลาดจาก Network และ API ถูกแปลงเป็น `AppErrorType` ใน Data Layer ก่อนส่งให้ BLoC จากนั้น Presentation Layer เลือกข้อความตาม Locale ผ่าน Flutter Localizations วิธีนี้ป้องกันการแสดง Status Code หรือรายละเอียดภายในต่อผู้ใช้ และทำให้ Parent App กับ Bus Monitor App ใช้รูปแบบข้อผิดพลาดร่วมกันได้
+
+```dart
+enum AppErrorType {
+  networkTimeout,
+  noInternet,
+  serverError,
+  unauthorized,
+  unknown,
+}
+```
+
+## การปรับแต่งประสิทธิภาพและการทดสอบ (Performance & Testing)
+
+จุดที่ต้องควบคุมคือ Request จาก Polling, การเปลี่ยน State ของ Timeline และเหตุการณ์ RFID ซ้ำ ระบบยกเลิก Timer เมื่อไม่ใช้งาน ใช้ Debouncing กับ State Transition Validation และแยก BLoC ออกจาก Widget เพื่อให้ตรวจลำดับ Event กับ State ได้โดยไม่ต้องผูกกับการ Render UI
+
+มีการส่งมอบแอปบน iOS และ Android แต่ไม่มีข้อมูล Automated Test Coverage, Performance Benchmark หรือ Production Metrics จึงไม่สรุปผลเชิงตัวเลข
+
+## การสร้างและส่งมอบระบบ (Build & Deployment)
+
+รับผิดชอบกระบวนการ Build และ Release ของทั้ง iOS และ Android ตั้งแต่เตรียม Build สำหรับการทดสอบ จัดการเวอร์ชันบนช่องทางของแต่ละแพลตฟอร์ม ไปจนถึงการเผยแพร่ Release ด้วยตนเอง
+
+- **iOS:** สร้างและ Archive แอปด้วย `Xcode` ก่อนส่ง Build ผ่าน `TestFlight` เพื่อทดสอบ จากนั้นจัดการข้อมูล Release และการเผยแพร่บน `App Store Connect` จนครบกระบวนการส่งมอบฝั่ง iOS
+- **Android:** สร้าง `Android App Bundle (AAB)` ด้วยตนเอง แล้วอัปโหลดไปยัง `Google Play Console` เพื่อจัดการการทดสอบและการเผยแพร่ Release ฝั่ง Android
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+ส่งมอบ Parent App และ Bus Monitor App พร้อมการเชื่อมต่อ REST API, การยืนยันตัวตนตามบทบาท, Trip Timeline, Manual Attendance, Silent Authentication และ Centralized Error Localization บน iOS กับ Android โครงสร้างสามชั้นช่วยให้ทั้งสองมุมมองแชร์ Data Models และ Infrastructure ได้ โดยยังแยก Workflow กับ Business Logic ตามหน้าที่ของผู้ใช้
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+- Mobile Public Client ควรใช้ Authorization Code Flow with PKCE แทนการฝัง Client Secret ใน Binary
+- ประสบการณ์ใกล้เคียงเวลาจริงไม่ได้ขึ้นกับช่องทางส่งข้อมูลเพียงอย่างเดียว การจัดการ State, Timestamp และ Transition ช่วยลดผลกระทบจากข้อมูลที่มาเป็นช่วงได้
+- ETA ของระบบขนส่งต้องพิจารณาจุดจอด จำนวนนักเรียน รูปแบบการจราจร และเวลา RFID ร่วมกับข้อมูลตำแหน่ง
+- การแยก Error Contract ออกจาก Networking Library ช่วยให้ข้อความบน UI สอดคล้องกันและรองรับหลายภาษาได้ง่ายขึ้น
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- [App Store](https://apps.apple.com/th/app/school-transport/id6473154971): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ iOS และ iPadOS
+- [Google Play](https://play.google.com/store/apps/details?id=com.mappointasia.schoolTransport): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ Android

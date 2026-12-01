@@ -1,0 +1,148 @@
+---
+title: Frontend Development
+subtitle: Marketplace Platform
+publishedAt: '2026-03-01'
+summary: เจาะลึกสถาปัตยกรรมฝั่ง Frontend ของแพลตฟอร์มซื้อขายรถยนต์มือสอง Aesthetic
+  Car ครอบคลุมการแบ่งโครงสร้าง Route ภายใต้ Locale Layout การแยกจัดการ State ตามพฤติกรรมผู้ใช้
+  การต่ออายุ Session หลัง API Boundary และการทดสอบข้ามขนาดหน้าจอ
+tag: Full-Stack
+featured: false
+thumbnail: /images/projects/aesthetic-car/cover/thumbnail.webp
+cover: /images/projects/aesthetic-car/cover/display.webp
+coverFullscreen: /images/projects/aesthetic-car/cover/fullscreen.webp
+images: []
+order: 2
+parent: aesthetic-car
+---
+
+## ภาพรวมทางเทคนิค (Technical Overview)
+
+**Aesthetic Car Web** เป็นเว็บแอปพลิเคชันบน **Next.js 16** และ **React 19** ที่พัฒนาขึ้นเพื่อรองรับตลาดซื้อขายรถยนต์มือสองออนไลน์ โดยวางโครงสร้างหลักครอบคลุมการใช้งาน 2 ภาษา แบ่งสัดส่วนหน้าเว็บตามกลุ่มผู้ใช้งานอย่างชัดเจน และเชื่อมต่อกับ Backend API กลางผ่านระบบ Session ที่ปลอดภัย พร้อมแชร์ Type Contracts ร่วมกับระบบหลักใน Monorepo
+
+### ขอบเขตงานและฟีเจอร์หลัก (Scope & Core Features)
+
+* **Marketplace & Discovery:** หน้าค้นหาและกรองรถยนต์หลายเงื่อนไข หน้ารายละเอียดประกาศ (Listing Detail) ระบบรายการโปรด (Favorite) และระบบเปรียบเทียบสเปครถยนต์ (Vehicle Comparison)
+* **Authentication & Session Flow:** ระบบสมัครสมาชิก เข้าสู่ระบบ ยืนยัน OTP รีเซ็ตรหัสผ่าน และต่ออายุ Session อัตโนมัติผ่าน API Boundary
+* **Account & Seller Workspace:** พื้นที่จัดการโปรไฟล์ผู้ใช้งาน แดชบอร์ดผู้ขาย ฟอร์มลงประกาศขายรถหลายขั้นตอน (Multi-step Listing Wizard) และระบบส่งเอกสารยืนยันตัวตน (KYC)
+* **Internationalization (i18n):** รองรับการใช้งาน 2 ภาษา (ไทยและอังกฤษ) ภายใต้โครงสร้าง Locale Routing เดียวกัน
+
+### เครื่องมือและเทคโนโลยีที่ใช้ (Tools & Tech Stack)
+
+| หมวดหมู่                      | เทคโนโลยีและเครื่องมือ                                            |
+| :---------------------------- | :---------------------------------------------------------------- |
+| **Core Framework & Language** | Next.js 16, React 19, TypeScript 5                                |
+| **UI, Styling & Theme**       | Chakra UI v3, Tailwind CSS v4, Emotion, next-themes               |
+| **Motion & Icons**            | Framer Motion, Lottie (`lottie-react`), Lucide React, React Icons |
+| **Localization & Date**       | next-intl, `@internationalized/date`                              |
+| **State & Client Storage**    | Redux, React Context, URL Query State, Browser LocalStorage       |
+| **Testing & Code Quality**    | Playwright, ESLint 9                                              |
+| **Build & Deployment**        | Docker, NGINX, GitLab CI, Terraform, AWS Lightsail                |
+
+## โจทย์และความต้องการทางเทคนิค (Technical Requirements)
+
+### ข้อกำหนดด้านการทำงาน (Functional Requirements)
+
+* **URL-Driven Discovery:** ระบบค้นหา กรอง เรียงลำดับ และแบ่งหน้า ต้องซิงก์สถานะกับ URL Query Parameters เพื่อให้ผู้ใช้แชร์ลิงก์หรือกดย้อนกลับได้อย่างแม่นยำ
+* **Context-Aware Persistence:** แยกการเก็บรายการโปรด (ผูกกับบัญชีผู้ใช้ผ่าน API) ออกจากรายการเปรียบเทียบรถ (เก็บใน Browser LocalStorage หรือ Cookie สำหรับใช้งานต่อเนื่องโดยไม่ต้องล็อกอิน)
+* **Route & Status Guard:** แยกพื้นที่สาธารณะออกจากพื้นที่สมาชิก พร้อมตรวจสอบ Session และสถานะ KYC ก่อนอนุญาตให้เข้าถึงขั้นตอนการลงประกาศขาย
+* **Data Normalization & SEO:** โหลดข้อมูลประกาศฝั่ง Server และแปลงโครงสร้าง Response ให้พร้อมใช้งานทั้งในส่วน UI และการสร้าง Metadata / Structured Data
+
+### ข้อกำหนดด้านคุณภาพ (Non-Functional Requirements)
+
+* **Security & Token Isolation:** ห้ามจัดเก็บ Cognito Token ในพื้นที่ที่ JavaScript เข้าถึงได้ (`localStorage`/`sessionStorage`) โดยให้ Browser ติดต่อผ่าน `HttpOnly` Session Cookie เท่านั้น
+* **Multi-Viewport Responsiveness:** รองรับการแสดงผลและ Interaction อย่างสมบูรณ์ครอบคลุมหน้าจอ Desktop, Tablet และ Mobile
+* **Resilient UI States:** แยกการจัดการสถานะ Loading, Network Error และ Unauthenticated State ออกจากกันอย่างชัดเจนในทุกหน้า
+* **Container-Ready Build:** รองรับการ Build แบบ Standalone Output เพื่อลดขนาดและแยกขอบเขต Dependency สำหรับการ Deploy บน Docker
+
+## สถาปัตยกรรมฝั่งผู้ใช้ (Frontend Architecture)
+
+### โครงสร้างข้อมูลและผังเว็บไซต์ (Information Architecture)
+
+การออกแบบโครงสร้างข้อมูลของระบบเริ่มจากการจัดกลุ่มความต้องการของผู้ใช้งานทั้ง 3 บทบาทหลัก ได้แก่ **ผู้ซื้อ ผู้ขาย และผู้ดูแลระบบ** เพื่อกำหนดขอบเขตการเข้าถึงข้อมูลและแบ่งสัดส่วนพื้นที่การใช้งานบนแพลตฟอร์มให้ชัดเจน ไม่ซ้ำซ้อน และค้นหาข้อมูลได้ง่าย
+
+#### บทบาทผู้ใช้งานและขอบเขตการใช้งาน (User Roles & Use Cases)
+
+* **ผู้ซื้อ (Buyer):** ค้นหาและกรองรถตามสเปคที่ต้องการ ดูรายละเอียดรถและโปรไฟล์ผู้ขาย รวมถึงเปรียบเทียบตัวเลือกและคำนวณค่าใช้จ่ายเบื้องต้น
+* **ผู้ขาย (Seller):** จัดการโปรไฟล์ร้านค้าหรือผู้ขาย ลงประกาศขายรถ จัดการรายการรถในคลัง และอัปเดตสถานะการขาย
+* **ผู้ดูแลระบบ (Admin):** ตรวจสอบการยืนยันตัวตนของผู้ใช้งาน (KYC) และคัดกรองความถูกต้องของประกาศก่อนเผยแพร่สู่หน้าเว็บหลัก
+
+![Use Case](/images/projects/aesthetic-car/information-architecture/fullscreen/use-case.webp)
+
+#### ผังโครงสร้างเว็บไซต์ (Application Sitemap)
+
+จากขอบเขตการใช้งานข้างต้น นำมาจัดเรียงเป็นโครงสร้างหน้าเว็บหลักภายใต้ระบบสองภาษา (`/[locale]`) โดยแบ่งออกเป็น 4 พื้นที่หลัก ได้แก่ **หน้าตลาดซื้อขายสาธารณะ (Marketplace)**, **ระบบยืนยันตัวตน (Authentication)**, **พื้นที่จัดการบัญชีผู้ซื้อ (Buyer Account)** และ **พื้นที่จัดการของผู้ขาย (Seller Workspace)**
+
+![Sitemap](/images/projects/aesthetic-car/information-architecture/fullscreen/sitemap.webp)
+
+### โครงสร้าง Route (Route Architecture)
+
+โครงสร้างแอปพลิเคชันใช้ **Locale Layout** เป็น Boundary หลักเพื่อครอบคลุมการตั้งค่าภาษา (`next-intl`) และ Providers กลาง ก่อนแยกกลุ่มเส้นทาง (Route Groups) ตามบริบทการใช้งาน ได้แก่ **Marketplace**, **Authentication** และ **Account & Seller** ทำให้ทุก Journey ใช้ API Client และ Shared Contracts ชุดเดียวกันได้โดยไม่ปะปนกัน
+
+![Route Architecture](/images/projects/aesthetic-car/frontend-architecture/fullscreen/route-architecture.webp)
+
+### การจัดการ State (State Management)
+
+ระบบเลือกใช้กลไกจัดเก็บ State ที่เหมาะสมกับลักษณะและอายุของข้อมูลแต่ละประเภท แทนการนำทุกอย่างมารวมไว้ในที่เดียว:
+
+* **URL Query State (Search & Filters):** เก็บพารามิเตอร์การค้นหาและตัวกรองบน URL เพื่อให้สามารถแชร์ลิงก์ คั่นหน้า (Bookmark) และกดย้อนกลับได้ทันที
+* **Server-Fetched Data (Listing Detail & SEO):** ดึงข้อมูลประกาศเริ่มต้นจากฝั่ง Server เพื่อใช้สร้าง Metadata และส่งต่อให้ Client Component ลดการยิง Request ซ้ำซ้อน
+* **Redux Store & LocalStorage (Shared Client & Persisted State):** ใช้ **Redux** เป็นศูนย์กลางจัดการ State ที่แชร์ข้ามหลายหน้าและมีปฏิสัมพันธ์ต่อเนื่อง (เช่น รายการโปรดที่ซิงก์กับ API, รายการเปรียบเทียบรถยนต์ที่ Persist ลง Browser LocalStorage และสถานะของ Global UI Modals/Drawers)
+* **Session Hook & Context (Identity & App Shell):** ควบคุมสถานะการยืนยันตัวตนและการต่ออายุ Session ผ่าน Custom Hook ที่เชื่อมต่อกับ Auth Boundary ควบคู่กับการจัดการ Theme และ Localization ระดับ Layout
+
+![State Ownership](/images/projects/aesthetic-car/frontend-architecture/fullscreen/state-ownership.webp)
+
+## การพัฒนาระบบหลัก (Core Implementation)
+
+### กลไกการประมวลผลและตรรกะฝั่งไคลเอนต์ (Client Business Logic)
+
+* **Debounced Search & Data Mapping:** หน้าแสดงรายการรถแปลง URL Query Parameters เป็นสถานะตัวกรอง โดยใช้กลไก Debounce ก่อนอัปเดตกลับไปยัง URL เพื่อลดการยิง API เกินจำเป็น จากนั้นจึงแปลง Response เป็น View Model สำหรับ Card UI
+* **Server-Side Detail & Metadata:** หน้ารายละเอียดประกาศดึงข้อมูลบน Server รวมรูปภาพปกเข้ากับแกลเลอรีโดยคัดกรองรายการซ้ำ และสร้าง Structured Product Data สำหรับ SEO จากชุดข้อมูลเดียวกัน
+* **Multi-Step Listing & KYC Guard:** ขั้นตอนการลงประกาศขายตรวจสอบสถานะ Session และผลการอนุมัติ KYC ก่อนเข้าสู่ฟอร์ม หากยังไม่ผ่านเงื่อนไขจะนำทางไปยังขั้นตอนที่เกี่ยวข้องอัตโนมัติ โดยรวบรวมข้อมูลแคตตาล็อก สเปครถ ราคา และไฟล์รูปภาพไว้ใน Workflow เดียว
+* **Session Lifecycle & Token Refresh:** ออกแบบกลไกต่ออายุ Access Token อัตโนมัติหลัง API Boundary เมื่อ Token หมดอายุ เพื่อให้ผู้ใช้งานสามารถใช้งานต่อเนื่องได้โดยไม่ถูกตัดกลับไปหน้า Login ทันที
+
+> ดูรายละเอียดการจัดการ Cognito Tokens, การเข้ารหัส Cookie และโครงสร้าง Middleware ฝั่งเซิร์ฟเวอร์ได้ที่ Backend Development
+
+![Session & Token Sequence](/images/projects/aesthetic-car/identity-authentication/fullscreen/session-token-sequence.webp)
+
+### การออกแบบโมดูลและคอมโพเนนต์กลาง (Custom Modules & Components)
+
+* **Shared Monorepo Contracts:** นำเข้า Type Definitions (`@aesthetic-car/types`) และข้อมูล Lookup มาตรฐาน (`@aesthetic-car/data`) จาก Workspace กลาง ทำให้โครงสร้างข้อมูลของ Form, Search และ API Response ตรงกันทั้งระบบ
+* **Centralized Layout Providers & Redux Store:** รวม Redux Provider, Theme (`next-themes`), Localization (`next-intl`) และ Global UI Shell (Login Dialog, Comparison Bar, Cookie Consent) ไว้ที่ระดับ Locale Layout
+* **Hybrid UI & Motion Components:** พัฒนาชุดคอมโพเนนต์มาตรฐานด้วย **Chakra UI v3** ร่วมกับ **Tailwind CSS v4** และเสริม Micro-interactions ด้วย **Framer Motion** และ **Lottie** โดยแยกส่วนแสดงผลออกจากตรรกะการดึงข้อมูล
+* **Unified API Client Layer:** รวมศูนย์การส่ง Request, การแนบ Session Credentials และการแปลงโครงสร้าง Error ของโดเมน Auth, Account, Profile และ Seller ไว้ในชั้น API Client เดียว
+
+## การปรับแต่งประสิทธิภาพและการทดสอบ (Performance & Testing)
+
+* **การลดภาระการโหลดข้อมูล (Render & Network Optimization):** หน้ารายละเอียดรถดึงข้อมูลเริ่มต้นจากฝั่ง Server แล้วส่งต่อให้ Client ช่วยลดการยิง Request ซ้ำซ้อน ส่วนหน้าค้นหาใช้ Debounce หน่วงการอัปเดต URL โหลดข้อมูลตัวเลือก (ยี่ห้อ/รุ่นรถ) เพียงครั้งเดียวตอนเปิดหน้า และจำกัดโดเมนรูปภาพภายนอกผ่าน Next.js `remotePatterns`
+* **การทดสอบข้ามขนาดหน้าจอ (Multi-Viewport E2E Testing):** ใช้ Playwright จำลองการใช้งานจริงบน Chrome ทั้งขนาดหน้าจอ **Desktop, Tablet และ Mobile** ครอบคลุมตั้งแต่การค้นหารถ การเปิดดูรายละเอียด การเปรียบเทียบสเปค ไปจนถึงการตรวจสิทธิ์เข้าใช้งาน
+
+## การสร้างและส่งมอบระบบ (Build & Deployment)
+
+* **Standalone Production Build:** ตั้งค่า Next.js แบบ `standalone` เพื่อรวมเฉพาะโค้ดและ Dependencies ที่จำเป็นต้องใช้จริง ทำให้ไฟล์พร้อมรันมีขนาดเล็กและคลีน
+* **Multi-Stage Dockerfile:** แยกขั้นตอนการสร้าง Container ออกเป็น 3 ขั้นตอน (**Dependencies**, **Builder** และ **Production Runner**) เพื่อแยกส่วนประกอบตอน Build ออกจากระบบจริง
+* **Environment Image Hosts:** แยกการตั้งค่าโดเมนรูปภาพตามสภาพแวดล้อม ระหว่าง Local Object Storage สำหรับการพัฒนา และ Public S3 Endpoint สำหรับ Production
+
+> สำหรับโครงสร้างพื้นฐานระดับ Infrastructure (NGINX Reverse Proxy, GitLab CI/CD, Terraform และ AWS Lightsail) สามารถดูเพิ่มเติมได้ที่ Backend Development
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+เว็บแอปพลิเคชัน **Aesthetic Car** เชื่อมโยงการใช้งานทั้งหมดตั้งแต่การค้นหารถ เปรียบเทียบสเปค จัดการบัญชี ไปจนถึงการยืนยันตัวตนและการลงประกาศขายไว้บนโครงสร้าง Route และ API ชุดเดียวกันอย่างเป็นระบบ
+
+* **แยกส่วนใช้งานชัดเจนบนโครงสร้างเดียว:** แบ่งพื้นที่ของฝั่งผู้ซื้อและฝั่งผู้ขายออกจากกันอย่างเป็นสัดส่วนภายใต้ `[locale]` Layout เดียว ทำให้แชร์คอมโพเนนต์และสถานะบัญชีร่วมกันได้โดยไม่ซับซ้อน
+* **จัดการ State และ Session ได้ตรงตามพฤติกรรมผู้ใช้:** การเลือกวิธีเก็บข้อมูลให้เหมาะกับอายุการใช้งานและการต่ออายุ Session หลัง API Boundary ช่วยให้แอปทำงานลื่นไหลและปลอดภัยในทุกหน้าจอ
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+* **URL คือตัวเก็บ State ที่ดีที่สุดสำหรับหน้าค้นหา:** การเก็บค่าตัวกรองไว้บน URL ช่วยให้ผู้ใช้แชร์ลิงก์และกดปุ่มย้อนกลับได้ทันทีโดยไม่ต้องเขียน Logic จัดการเพิ่ม
+* **ผสมผสาน Server Fetch และ Client State ให้ถูกจุด:** การดึงข้อมูลบน Server เหมาะกับหน้าที่ต้องการ SEO อย่างหน้ารายละเอียดรถ ส่วน Client State เหมาะกับส่วนที่มีการโต้ตอบต่อเนื่อง
+* **แยกที่เก็บข้อมูลตามอายุการใช้งาน:** แม้ปุ่มรายการโปรด (Favorite) และเปรียบเทียบรถ (Comparison) จะดูคล้ายกันในหน้า UI แต่เงื่อนไขการผูกบัญชีต่างกัน จึงควรแยกเก็บคนละที่ตั้งแต่ต้น
+* **รวมศูนย์การจัดการ Session ไว้จุดเดียว:** การจัดการ Token Refresh ไว้หลัง API Boundary ช่วยป้องกันไม่ให้แต่ละหน้าเขียนโค้ดเช็กสิทธิ์ซ้ำซ้อน
+* **เทสต์ข้ามขนาดหน้าจอสำคัญกว่าการเช็กภาพนิ่ง:** การรัน E2E Test บนทั้ง Desktop, Tablet และ Mobile ช่วยดักจับบั๊กด้าน Interaction และ Layout ได้แม่นยำกว่าการตรวจดูแค่หน้าจอเดียว
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- Project Overview: ภาพรวมโปรเจกต์ โจทย์ทางธุรกิจ และตัวอย่างหน้าจอการใช้งานจริง (UI Mockups)
+- Backend Development: สถาปัตยกรรมระบบหลังบ้าน การออกแบบฐานข้อมูล และโครงสร้างพื้นฐาน (Infrastructure)
+- **Live Demo:** สามารถติดต่อขอเข้าชมตัวอย่างระบบหรือทดสอบการใช้งานจริงได้ที่ [khanixon@gmail.com](mailto:khanixon@gmail.com)

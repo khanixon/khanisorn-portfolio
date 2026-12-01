@@ -1,0 +1,152 @@
+---
+title: Backend Development
+subtitle: Marketplace Platform
+publishedAt: '2026-03-01'
+summary: กรณีศึกษาการออกแบบและพัฒนาระบบหลังบ้านสำหรับแพลตฟอร์มซื้อขายรถยนต์ Aesthetic
+  Car โดยรวมศูนย์ระบบจัดการข้อมูลหลัก การค้นหาความเร็วสูง และการยืนยันตัวตนผู้ขายไว้ภายใต้โครงสร้าง
+  Modular Monolith เพื่อให้ระบบทำงานได้อย่างปลอดภัย มีประสิทธิภาพ และรองรับการขยายตัวในอนาคต
+tag: Full-Stack
+featured: false
+thumbnail: /images/projects/aesthetic-car/cover/thumbnail.webp
+cover: /images/projects/aesthetic-car/cover/display.webp
+coverFullscreen: /images/projects/aesthetic-car/cover/fullscreen.webp
+images: []
+order: 3
+parent: aesthetic-car
+---
+
+# ภาพรวมทางเทคนิค (Technical Overview)
+
+โครงสร้างฝั่ง Backend ของแพลตฟอร์ม **Aesthetic Car** พัฒนาขึ้นด้วย Express และ TypeScript ภายใต้สถาปัตยกรรมแบบ **Modular Monolith** เพื่อรวบรวมโดเมนธุรกิจทั้งหมดไว้ภายใต้ศูนย์กลางการประมวลผลเดียว ครอบคลุมงานวิศวกรรมระบบหลังบ้านครบทุกมิติ ตั้งแต่การออกแบบฐานข้อมูลเชิงสัมพันธ์บน **PostgreSQL** การแยกระบบค้นหาและทำแคชด้วย **Elasticsearch** กับ **Redis** ไปจนถึงการเชื่อมต่อบริการคลาวด์และโครงสร้างพื้นฐานด้านความปลอดภัยและการติดตั้งระบบอย่างครบวงจร
+
+### ขอบเขตงานและฟีเจอร์หลัก (Scope & Core Features)
+
+* **Listing Management:** รองรับการสร้าง แก้ไข และลบประกาศขายรถยนต์ (CRUD) พร้อมระบบอัปโหลดจัดการรูปภาพ และกระบวนการตรวจสอบคัดกรองคุณภาพประกาศก่อนเผยแพร่
+* **Search & Discovery:** ซิงก์ข้อมูลประกาศที่ผ่านการอนุมัติเข้าสู่ดัชนีค้นหาอัตโนมัติ เพื่อให้ผู้ซื้อสามารถค้นหาและกรองสเปครถยนต์ตามเงื่อนไขต่างๆ ได้อย่างแม่นยำและรวดเร็ว
+* **Seller KYC Verification:** ยกระดับความน่าเชื่อถือด้วยการตรวจสอบเอกสารยืนยันตัวตน (OCR), ตรวจจับความมีชีวิต (Liveness Detection) และเปรียบเทียบใบหน้าก่อนเปิดสิทธิ์ให้ลงขายรถ
+* **Account & Favorites:** จัดการระบบเข้าสู่ระบบผ่าน Session และ Token, การบริหารข้อมูลโปรไฟล์ผู้ซื้อ-ผู้ขาย รวมถึงระบบบันทึกรายการรถยนต์ที่สนใจไว้ดูภายหลัง
+* **Admin & System Health:** เครื่องมือสำหรับผู้ดูแลระบบในการพิจารณาอนุมัติรายการประกาศและคำขอ KYC พร้อมจุดตรวจสอบสถานะความพร้อมในการเชื่อมต่อของบริการหลัก
+
+### เครื่องมือและเทคโนโลยีที่ใช้ (Tools & Tech Stack)
+
+| หมวดหมู่ (Category)         | เทคโนโลยี (Technology)                          |
+| :-------------------------- | :---------------------------------------------- |
+| **Runtime & Framework**     | Node.js, Express 5, TypeScript                  |
+| **Database & ORM**          | PostgreSQL, TypeORM                             |
+| **Search & Caching**        | Elasticsearch, Redis                            |
+| **Validation & Security**   | Zod, HTML Sanitizer, Cookie-based Session / JWT |
+| **Cloud & Identity**        | AWS Cognito, Amazon S3, Amazon SES              |
+| **DevOps & Infrastructure** | Docker, GitLab CI, Terraform, AWS Lightsail     |
+
+## โจทย์และความต้องการทางเทคนิค (Technical Requirements)
+
+### ข้อกำหนดด้านการทำงาน (Functional Requirements)
+
+* **Standardized API Access:** เปิดให้ฝั่ง Client สามารถเรียกดูแคตตาล็อกรถ ค้นหารายการ และเปิดดูรายละเอียดประกาศได้ผ่าน API Contract ที่เป็นมาตรฐานเดียวกันทั้งระบบ
+* **Normalized Vehicle Data:** แยกจัดเก็บข้อมูลหลักของรถยนต์ สเปคทางเทคนิค ฟีเจอร์เสริม ตำแหน่งที่ตั้ง และเงื่อนไขทางการเงินออกเป็นสัดส่วนตามหน้าที่เพื่อความยืดหยุ่น
+* **Strict Publishing Gate:** ควบคุมการแสดงผลบนหน้าสาธารณะและการนำเข้าสู่ดัชนีค้นหา โดยอนุญาตเฉพาะรายการประกาศที่ผ่านการอนุมัติ (Approved) แล้วเท่านั้น
+* **Hybrid KYC Workflow:** ผสานระบบตรวจสอบเอกสารและใบหน้าแบบอัตโนมัติเข้ากับขั้นตอนการพิจารณาอนุมัติซ้ำโดยผู้ดูแลระบบ (Admin Review) เพื่อความแม่นยำสูงสุด
+
+### ข้อกำหนดด้านคุณภาพ (Non-Functional Requirements)
+
+* **Access & Input Security:** ยืนยันตัวตนและตรวจสอบสิทธิ์ความเป็นเจ้าของข้อมูลทุกครั้งก่อนแก้ไขรายการ พร้อมตรวจสอบความถูกต้องและคัดกรองข้อมูลขาเข้าอย่างรัดกุม
+* **Data & Schema Integrity:** ควบคุมการเปลี่ยนแปลงโครงสร้างฐานข้อมูลและธุรกรรมสำคัญด้วยระบบ Migration และ ACID Transaction เพื่อให้ข้อมูลถูกต้องสมบูรณ์เสมอ
+* **Fault Isolation:** ออกแบบให้ระบบค้นหาทำงานแยกออกจากแกนหลัก เพื่อให้ API ยังสามารถเริ่มต้นและให้บริการพื้นฐานได้แม้บริการ Elasticsearch จะขัดข้อง
+* **Observability & Config:** กำหนดรูปแบบการตอบกลับ (Response) และรหัสติดตามคำขอ (Request ID) เป็นมาตรฐานเดียวกัน พร้อมแยกการตั้งค่าตามแต่ละ Environment อย่างชัดเจน
+
+## สถาปัตยกรรมระบบ (System Architecture)
+
+สถาปัตยกรรมฝั่ง Backend ของแพลตฟอร์มได้รับการออกแบบในรูปแบบ **Modular Monolith** บนพื้นฐานของ **Express API Server** ทำหน้าที่เป็นแกนกลางในการประมวลผลและเชื่อมต่อระหว่างฝั่งผู้ใช้งาน (**Web Marketplace** และ **Admin Backoffice**) กับโครงสร้างพื้นฐานเบื้องหลัง โครงสร้างดังกล่าวช่วยให้สามารถรักษามาตรฐานความถูกต้องของข้อมูลภายใต้ **Database Transaction (ACID)** บนฐานข้อมูลหลัก **PostgreSQL** ได้อย่างสมบูรณ์ ควบคู่ไปกับการแยกส่วนประมวลผลเฉพาะทางออกจากแกนหลักอย่างชัดเจน ทั้งระบบค้นหาความเร็วสูง (**Elasticsearch**), ระบบหน่วยความจำแคช (**Redis**) และบริการคลาวด์ภายนอก (**AWS**) เพื่อรองรับการขยายตัวและรักษาประสิทธิภาพการตอบสนองของระบบในระยะยาว
+
+![High-Level System Architecture](/images/projects/aesthetic-car/backend-architecture/fullscreen/high-level-system-architecture.webp)
+
+### การเชื่อมต่อระบบ (System Integration)
+
+เพื่อป้องกันการเปิดเผย Credentials ของบริการ Cloud สู่สาธารณะและลดความซับซ้อนในการจัดการ Endpoint ฝั่งผู้ใช้งาน ระบบจึงออกแบบให้ **Backend Server** ทำหน้าที่เป็นตัวกลางตามแนวคิด **Backend for Frontend (BFF)** โดยกำหนดให้ **Web App** เชื่อมต่อผ่าน **API Gateway** เพียงจุดเดียว (Single Entry Point) เพื่อคัดกรองคำขอและกระจายงานไปยังโมดูลภายในในการประสานบริการเบื้องหลังทั้งหมด
+
+> ดูรายละเอียดการรับส่งข้อมูลฝั่ง Client การจัดการ State และกลไกต่ออายุ Session อัตโนมัติหลัง API Boundary ได้ที่ Frontend Development
+
+![System Integration Architecture](/images/projects/aesthetic-car/backend-architecture/fullscreen/system-integration-architecture.webp)
+
+## สถาปัตยกรรมข้อมูล (Data Architecture)
+
+### การออกแบบฐานข้อมูล (Database Modeling)
+
+โครงสร้างฐานข้อมูลเชิงสัมพันธ์บน **PostgreSQL** ถูกออกแบบในรูปแบบ Normalized Schema โดยแบ่งขอบเขตข้อมูลออกเป็น 2 โดเมนหลัก เพื่อแยกความรับผิดชอบของข้อมูลผู้ใช้งานออกจากข้อมูลรถยนต์และกลไกการประกาศขายอย่างชัดเจน
+
+* **โดเมนบัญชีและการยืนยันตัวตน (Identity & Verification):** ใช้ `USER_ACCOUNT` เป็นศูนย์กลางเชื่อมโยงตัวตนจาก AWS Cognito (`cognito_sub`) โดยแยกข้อมูลโปรไฟล์ผู้ใช้งานทั่วไป (`USER_PROFILE`) ออกจากโปรไฟล์ผู้ขาย (`SELLER_PROFILE`) แบบ 1:1 และบันทึกประวัติการตรวจสอบตัวตน (`KYC_SUBMISSION`) รวมถึงรายการโปรด (`FAVORITE`) แยกเป็นสัดส่วน
+
+![Identity & Verification ERD](/images/projects/aesthetic-car/data-architecture/fullscreen/identity-verification-erd.webp)
+
+* **โดเมนรถยนต์และประกาศขาย (Car & Listing):** แยกข้อมูลตัวตนหลักของรถ (`CAR`) ออกจากรายละเอียดตัวถัง (`CAR_DETAIL`), สเปคเครื่องยนต์ (`CAR_SPEC`) และรายการฟีเจอร์แบบ `JSONB` (`CAR_FEATURE`) ในรูปแบบ 1:1 รวมถึงผลตรวจสภาพรถ (`CAR_INSPECTION`) ส่วนฝั่งประกาศขาย (`LISTING`) จะเชื่อมโยงรถเข้ากับผู้ขาย พร้อมรองรับระบบจัดอันดับคะแนนคุณภาพ (`LISTING_SCORE`) และการโปรโมตประกาศ (`LISTING_PROMOTION`)
+
+![Car Listing ERD](/images/projects/aesthetic-car/data-architecture/fullscreen/car-listing-erd.webp)
+
+## ความปลอดภัยและการจัดการสิทธิ์ (Security & Authentication)
+
+### กระบวนการยืนยันตัวตนผู้ใช้งาน (Identity Verification Pipeline)
+
+ระบบออกแบบการยืนยันตัวตนผู้ขายเป็น **Asynchronous Pipeline** เพื่อลดภาระของ API หลักและคุมความถูกต้องของข้อมูลข้ามระบบ:
+
+- **Direct-to-Storage Upload:** Backend สร้าง Pre-signed URL ให้ Client อัปโหลดเอกสารยืนยันตัวตน รูปถ่ายใบหน้า และเฟรมวิดีโอตรงเข้า Private Bucket บน Storage (S3)
+- **Async Processing & Signed Webhook:** หลังอัปโหลดเสร็จ ระบบบันทึกสถานะ `processing` และส่งงานให้บริการภายนอกตรวจสอบ OCR และเทียบใบหน้าแบบ Non-blocking ก่อนรับผลกลับผ่าน Signed Webhook พร้อมทำ Idempotency Check กันข้อมูลซ้ำ
+- **Atomic Approval & Audit Trail:** เมื่อผู้ดูแลระบบกดอนุมัติผ่าน Back Office ระบบรันคำสั่งภายใต้ Database Transaction เดียวกันเพื่ออัปเดตสถานะ `approved`, เปิดสิทธิ์ `verified`, สร้าง `SELLER_PROFILE` และบันทึกประวัติลง `ADMIN_AUDIT_LOG`
+
+![Identity Verification Sequence](/images/projects/aesthetic-car/identity-authentication/fullscreen/identity-verification-sequence.webp)
+
+## การพัฒนาระบบหลัก (Core Implementation)
+
+### กลไกการประมวลผลและตรรกะทางธุรกิจ (Core Business Logic)
+
+ตรรกะหลักของระบบมุ่งเน้นการรักษาความถูกต้องของข้อมูลข้ามหลายตารางและหลายแหล่งจัดเก็บ (Transactional & Dual-Store Consistency) ตลอดวงจรชีวิตของประกาศขายรถยนต์:
+
+* **Atomic Listing Creation:** เมื่อผู้ขายส่งข้อมูลประกาศผ่าน `multipart/form-data` ระบบจะตรวจสอบสถานะการยืนยันตัวตน (KYC) อัปโหลดไฟล์รูปภาพขึ้น Object Storage และแยกบันทึกข้อมูลลงในตาราง `CAR`, `CAR_DETAIL`, `CAR_SPEC`, `CAR_FEATURE` และ `LISTING` ภายใต้ Database Transaction เดียวกัน เพื่อป้องกันข้อมูลตกหล่นหากเกิดข้อผิดพลาดระหว่างทาง
+* **Listing Lifecycle & Dual-Store Sync:** ควบคุมการแสดงผลตามสถานะประกาศ โดยผู้ขายสามารถติดตามประกาศของตนได้ทุกสถานะ (`Pending`, `Approved`, `Rejected`) ขณะที่หน้าสาธารณะจะแสดงเฉพาะรายการที่ผ่านการอนุมัติแล้ว เมื่อผู้ดูแลระบบอนุมัติ แก้ไข หรือลบประกาศ ระบบจะซิงก์การเพิ่ม อัปเดต หรือถอดเอกสารออกจาก **Elasticsearch** ทันทีเพื่อให้สถานะบนฐานข้อมูลหลักและระบบค้นหาตรงกันเสมอ
+
+### การเชื่อมต่อบริการภายนอก (Third-Party Integrations)
+
+ระบบแยกส่วนการเชื่อมต่อบริการภายนอกออกเป็น Service Adapter เฉพาะทาง เพื่อให้ง่ายต่อการดูแลรักษาและควบคุมข้อผิดพลาดในระดับ API Request:
+
+* **KYC Verification Pipeline:** เชื่อมต่อบริการตรวจสอบตัวตนภายนอกเพื่อประมวลผลเอกสารบัตรประชาชน (OCR), ตรวจสอบการมีอยู่จริง (Liveness Detection) และเปรียบเทียบใบหน้า (Face Matching) ก่อนส่งต่อผลลัพธ์เข้าสู่ขั้นตอนการพิจารณาอนุมัติของผู้ดูแลระบบ
+* **Media, Identity & Notification Services:** ผสานการทำงานร่วมกับ **AWS Cognito** สำหรับจัดการข้อมูลยืนยันตัวตน, **Object Storage (S3)** สำหรับจัดเก็บและจัดการสิทธิ์เข้าถึงรูปภาพรถยนต์และเอกสาร KYC และ **Amazon SES** สำหรับส่งอีเมลแจ้งเตือนสถานะบัญชีและประกาศขาย
+
+## โครงสร้างพื้นฐานและส่งมอบระบบ (Infrastructure & Deployment)
+
+โครงสร้างพื้นฐานและการส่งมอบระบบของแพลตฟอร์มถูกออกแบบให้ทำงานสอดคล้องกันทั้งการจัดสรรทรัพยากรบนโฮสต์ กระบวนการส่งมอบโค้ดอัตโนมัติ (CI/CD) และการเฝ้าระวังสถานะระบบ (Observability) โดยแยกการตั้งค่า Environment และ Secrets ออกจากซอร์สโค้ดอย่างชัดเจน
+
+![Deployment & Infra Architecture](/images/projects/aesthetic-car/backend-architecture/fullscreen/deployment-infra-architecture.webp)
+
+### โครงสร้างพื้นฐานและการติดตั้งระบบ (Infrastructure & Hosting)
+
+ใช้ **Terraform** บริหารจัดการทรัพยากรคลาวด์ควบคู่กับการรันบริการทั้งหมดผ่าน **Docker Compose** บน Production Host โดยใช้ **NGINX Reverse Proxy** เป็นด่านหน้ากระจายทราฟฟิกไปยังกลุ่ม Application Containers (Web, Admin, API Server, KYC Service, Worker) และเชื่อมต่อกับ Stateful Services (PostgreSQL, Redis, Elasticsearch, Object Storage) รวมถึงบริการภายนอก (AWS Cognito และ SES)
+
+### กระบวนการส่งมอบอัตโนมัติ (CI/CD & Release Pipeline)
+
+กำหนด Workflow บน **GitLab CI/CD** แบ่งเป็นลำดับขั้นตั้งแต่ **Verify** (Lint, Typecheck, Unit Tests), **Infrastructure** (Terraform Provisioning), **Build** (Container Image Build & Registry) ไปจนถึง **Deploy** (Docker Compose Rollout, Secrets Injection และ Database Migration) ทำให้ทุกการเปลี่ยนแปลงมีจุดตรวจสอบและควบคุมได้เป็นสัดส่วน
+
+### การเฝ้าระวังและตรวจสอบสถานะระบบ (Observability & Telemetry)
+
+ติดตั้งชุดเครื่องมือ **Prometheus**, **Grafana** และ **Service Exporters** เพื่อจัดเก็บและแสดงผลค่า Metrics ของ Container และฐานข้อมูล ควบคู่กับการทำ Health Check และ Request ID Tracing ในระดับ Runtime สำหรับติดตามความพร้อมใช้งานและตรวจสอบการทำงานของระบบ
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+ระบบ Backend ของแพลตฟอร์ม **Aesthetic Car** ส่งมอบโครงสร้างพื้นฐานทางข้อมูลและ REST API ที่ครอบคลุมทุกโดเมนธุรกิจ ตั้งแต่การยืนยันตัวตน, การจัดการโปรไฟล์ผู้ขายและกระบวนการ KYC, แคตตาล็อกรถยนต์, ระบบประกาศขาย ไปจนถึงการค้นหาความเร็วสูงและการจัดเก็บไฟล์สื่อ
+
+* **End-to-End Listing Governance:** เชื่อมโยงวงจรชีวิตของประกาศ (`Pending`, `Approved`, `Rejected`) เข้ากับสิทธิ์การมองเห็นสาธารณะและดัชนีการค้นหาบน **Elasticsearch** อย่างสอดประสาน ทำให้ข้อมูลบนหน้าแพลตฟอร์มถูกต้องตรงกับฐานข้อมูลหลักเสมอ
+* **Transparent Verification Workflow:** ผสานการตรวจสอบตัวตนอัตโนมัติ (OCR, Liveness, Face Match) เข้ากับระบบพิจารณาอนุมัติของผู้ดูแลระบบ (Admin Review) โดยเปิดเผยสถานะความคืบหน้าให้ผู้ใช้งานตรวจสอบได้อย่างโปร่งใส
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+* **Dual-Store Synchronization Discipline:** การแยกเก็บข้อมูลระหว่างฐานข้อมูลหลัก (**PostgreSQL**) และระบบค้นหา (**Elasticsearch**) จำเป็นต้องกำหนดเจ้าของข้อมูล (Source of Truth) และจุดซิงก์สถานะที่ชัดเจนเพื่อป้องกันปัญหาข้อมูลไม่ตรงกัน (Stale Index)
+* **Server-Derived Identity Enforcement:** การบังคับใช้ตัวตนที่ยืนยันจากฝั่ง Server (Server-derived Identity) สำหรับตรวจสอบสิทธิ์ความเป็นเจ้าของทรัพยากรในทุกโดเมน ช่วยปิดช่องโหว่การปลอมแปลงสิทธิ์จากฝั่ง Client ได้อย่างเด็ดขาด
+* **Resilient Third-Party Integration:** การเชื่อมต่อบริการภายนอกอย่างระบบ KYC ต้องออกแบบรองรับทั้งกรณีสำเร็จ ล้มเหลวบางส่วน (Partial Failure) และส่งต่อให้ผู้ดูแลตรวจสอบซ้ำ (Manual Review) แทนการพึ่งพาผลลัพธ์อัตโนมัติเพียงทางเดียว
+* **Pragmatic Modular Monolith:** สถาปัตยกรรมแบบ Modular Monolith ช่วยรักษาความถูกต้องของข้อมูลภายใต้ Transaction และความสม่ำเสมอของ Contract กลางได้ดีในช่วงที่โดเมนธุรกิจยังมีการปรับเปลี่ยนร่วมกันสูง
+* **Intentional Async Boundaries:** การแยก Queue และ Background Worker ควรถูกนำมาใช้เมื่อระบบมีความพร้อมด้านการจัดการ Job Ownership, กลไก Retry และ Failure Handling อย่างสมบูรณ์ เพื่อหลีกเลี่ยงความซับซ้อนเกินความจำเป็นในระยะเริ่มต้น
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- Project Overview: ภาพรวมโปรเจกต์ โจทย์ทางธุรกิจ และตัวอย่างหน้าจอการใช้งานจริง (UI Mockups)
+- Frontend Development: โครงสร้างข้อมูล (IA) สถาปัตยกรรมเว็บแอปพลิเคชัน การจัดการ State และระบบ Session
+- **Live Demo:** สามารถติดต่อขอเข้าชมตัวอย่างระบบหรือทดสอบการใช้งานจริงได้ที่ [khanixon@gmail.com](mailto:khanixon@gmail.com)

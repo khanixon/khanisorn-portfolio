@@ -1,0 +1,44 @@
+---
+title: Frontend Development
+subtitle: Marketplace Platform
+publishedAt: '2026-03-01'
+summary: Frontend architecture for Aesthetic Car built with Next.js App Router, clear route boundaries, state ownership separation, and secure session handling.
+tag: Full-Stack
+featured: false
+thumbnail: /images/projects/aesthetic-car/cover/thumbnail.webp
+cover: /images/projects/aesthetic-car/cover/display.webp
+coverFullscreen: /images/projects/aesthetic-car/cover/fullscreen.webp
+images: []
+order: 2
+parent: aesthetic-car
+---
+
+## Frontend Architecture Overview
+
+The frontend is built with **Next.js (App Router)** and **TypeScript**, separating public discovery routes, authenticated seller workspaces, and admin operations while maintaining predictable state ownership and responsive performance.
+
+### Information Architecture & Use Cases
+
+Mapped core buyer, seller, and admin capabilities into clear functional boundaries before designing the route hierarchy.
+
+![Use Case](/images/projects/aesthetic-car/information-architecture/fullscreen/use-case.webp)
+
+![Sitemap](/images/projects/aesthetic-car/information-architecture/fullscreen/sitemap.webp)
+
+### Route Architecture
+
+Routes are organized using Next.js App Router route groups to isolate public marketplace pages, authentication flows, seller dashboard routes, and admin moderation views.
+
+![Route Architecture](/images/projects/aesthetic-car/frontend-architecture/fullscreen/route-architecture.webp)
+
+### State Ownership
+
+State is strictly partitioned between server-fetched data, URL query state (for shareable search filters and pagination), and lightweight client UI state.
+
+![State Ownership](/images/projects/aesthetic-car/frontend-architecture/fullscreen/state-ownership.webp)
+
+### Session & Token Handling
+
+Authentication integrates with AWS Cognito via structured session and token refresh flows so protected seller and admin actions remain seamless and secure.
+
+![Session & Token Sequence](/images/projects/aesthetic-car/identity-authentication/fullscreen/session-token-sequence.webp)

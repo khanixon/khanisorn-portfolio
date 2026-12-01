@@ -1,0 +1,99 @@
+---
+title: School Transport
+subtitle: Mobile Application
+publishedAt: '2024-12-01'
+summary: แอปรับส่งนักเรียนสองมุมมองสำหรับผู้ปกครองและเจ้าหน้าที่บนรถ ช่วยติดตามสถานะการเดินทาง
+  จัดการแผนงาน และบันทึกการขึ้นลงรถบน iOS และ Android
+tag: Mobile & UX/UI
+featured: true
+thumbnail: /images/projects/school-transport/cover/cover.webp
+cover: /images/projects/school-transport/cover/cover.webp
+coverFullscreen: /images/projects/school-transport/cover/cover.webp
+images:
+- /images/projects/school-transport/cover/cover.webp
+order: 1
+googlePlay: https://play.google.com/store/apps/details?id=com.mappointasia.schoolTransport
+appStore: https://apps.apple.com/th/app/school-transport/id6473154971
+---
+
+## ภาพรวมโปรเจกต์ (Project Overview)
+
+School Transport เป็นบริการรับส่งนักเรียนของ Bangkok Patana School ที่เชื่อมการทำงานของผู้ปกครอง เจ้าหน้าที่บนรถ และข้อมูลการเดินทางไว้ในระบบเดียว ผู้ปกครองใช้ตรวจสอบสถานะและลำดับการเดินทางของนักเรียน ส่วนเจ้าหน้าที่ใช้ดูแผนงาน รายชื่อนักเรียน และบันทึกการขึ้นลงรถระหว่างปฏิบัติงาน
+
+### ที่มาและความสำคัญ (Background & Context)
+
+หลังนักเรียนขึ้นรถ ผู้ปกครองต้องทราบความคืบหน้าของการเดินทางโดยไม่ต้องติดต่อโรงเรียนทุกครั้ง ขณะเดียวกัน เจ้าหน้าที่บนรถต้องตรวจรายชื่อและบันทึกสถานะภายใต้เวลาจำกัด รวมถึงรองรับกรณีที่บัตร RFID ไม่พร้อมใช้งาน ทั้งสองมุมมองจึงต้องอ้างอิงข้อมูลการเดินทางชุดเดียวกัน แต่แสดงรายละเอียดและการดำเนินการให้เหมาะกับหน้าที่ของแต่ละฝ่าย
+
+ภาพรวมผลิตภัณฑ์ครอบคลุมตั้งแต่การเลือกบทบาท การติดตามสถานะนักเรียน การจัดการรายชื่อ ไปจนถึง Timeline ของการเดินทาง
+
+![01 - Overview](/images/projects/school-transport/00-cover/01-overview.webp)
+
+### ขอบเขตและบทบาทในโปรเจกต์ (Scope & Contribution)
+
+รับผิดชอบงาน UX/UI และการพัฒนาส่วนหน้าบน iOS กับ Android ตั้งแต่การวิเคราะห์ Student Journey และ RFID Events ไปจนถึง Parent Flow, Monitor Flow, Design System, การเชื่อมต่อ API และการจัดการสถานะด้วย BLoC
+
+#### ขอบเขตที่รับผิดชอบ (In Scope)
+
+- ออกแบบ UX/UI และ Design System สำหรับ Parent App กับ Bus Monitor App
+- พัฒนาแอปทั้งสองมุมมองจาก Flutter codebase เดียว
+- เชื่อมต่อ REST API และระบบยืนยันตัวตนของผู้ใช้แต่ละกลุ่ม
+- พัฒนา Timeline, HTTP Polling, Manual Attendance และการจัดการข้อผิดพลาดบน UI
+
+#### นอกขอบเขตที่รับผิดชอบ (Out of Scope)
+
+- Backend API และฐานข้อมูล
+- GPS Tracking และ RFID Hardware
+- Azure AD และโครงสร้างพื้นฐาน SSO
+
+## โจทย์และเป้าหมาย (Problem & Objectives)
+
+### ปัญหาและความท้าทาย (The Challenge)
+
+ผู้ปกครองต้องการเห็นสถานะของนักเรียนและความคืบหน้าของการเดินทางจากข้อมูลล่าสุด ส่วนเจ้าหน้าที่ต้องจัดการแผนงานและสถานะของนักเรียนระหว่างเดินทางโดยไม่ให้ข้อมูลตกหล่น ความท้าทายคือการทำให้สอง Workflow ใช้ข้อมูลร่วมกันได้อย่างสอดคล้อง พร้อมรองรับข้อจำกัดของ Backend ที่อัปเดตผ่าน REST API และผู้ใช้สองกลุ่มที่มีขั้นตอนยืนยันตัวตนต่างกัน
+
+### เป้าหมายและวัตถุประสงค์ (Goal & Objectives)
+
+เป้าหมายของโปรเจกต์คือสร้างประสบการณ์รับส่งนักเรียนที่ทำให้ผู้ปกครองตรวจสอบความคืบหน้าได้ด้วยตนเอง และช่วยให้เจ้าหน้าที่บันทึกสถานะระหว่างปฏิบัติงานได้ครบถ้วนจากแอปบน iOS และ Android
+
+- ให้ผู้ปกครองตรวจสอบสถานะ ตำแหน่งล่าสุด และลำดับการเดินทางของนักเรียนได้
+- ให้เจ้าหน้าที่ดูแผนงาน รายชื่อนักเรียน และบันทึก Check-in หรือ Check-out แทน RFID ได้เมื่อจำเป็น
+- นำข้อมูลจาก RFID, การบันทึกของเจ้าหน้าที่ และ Backend API มาแสดงด้วยสถานะที่สอดคล้องกัน
+- ส่งมอบ Parent App และ Bus Monitor App จาก Flutter codebase เดียว
+
+## แนวทางและการแก้ปัญหา (Approach & Solution)
+
+ออกแบบและพัฒนาแอปสองมุมมองบนพื้นฐานร่วมกัน ทั้ง Design Foundation, Domain Models และโครงสร้างการเชื่อมต่อข้อมูล แต่แยก Information Hierarchy, Workflow และ Business Logic ตามบทบาทผู้ใช้ แนวทางนี้ทำให้ผลิตภัณฑ์มีภาษาภาพและสถานะที่สอดคล้องกัน โดยไม่บังคับให้ผู้ปกครองกับเจ้าหน้าที่ใช้ลำดับงานแบบเดียวกัน
+
+### ประสบการณ์สำหรับผู้ปกครอง (Parent Experience)
+
+Parent App เริ่มจากรายชื่อนักเรียนและสถานะล่าสุด เพื่อให้ผู้ปกครองเข้าใจสถานการณ์ก่อนเปิด Timeline หรือแผนที่ รองรับนักเรียนหลายคนในบัญชีเดียว และแยกข้อมูลของแต่ละคนด้วยการ์ดกับแท็บที่ชัดเจน
+
+![03 - Parent App](/images/projects/school-transport/05-mockups/03-parent-app.webp)
+
+### ประสบการณ์สำหรับเจ้าหน้าที่บนรถ (Bus Monitor Experience)
+
+Bus Monitor App เริ่มจากบริบทของรอบการเดินทาง รถ คนขับ ผู้ดูแล และจุดจอด ก่อนเข้าสู่รายชื่อนักเรียน ตัวกรองสถานะและปุ่ม Check-in, Check-out หรือ Cancel อยู่ใกล้ข้อมูลนักเรียน พร้อมขั้นตอนยืนยันและช่องหมายเหตุสำหรับกรณีที่ต้องบันทึกแทน RFID
+
+![02 - Monitor App](/images/projects/school-transport/05-mockups/02-monitor-app.webp)
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+ส่งมอบ Parent App และ Bus Monitor App บน Flutter codebase เดียวสำหรับ iOS และ Android พร้อม Workflow สำหรับติดตามการเดินทาง จัดการรายชื่อนักเรียน บันทึกสถานะแทน RFID และเชื่อมต่อระบบยืนยันตัวตนตามบทบาท แอปเผยแพร่ผ่าน App Store และ Google Play
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+- การใช้ข้อมูลชุดเดียวกันไม่ได้หมายความว่าผู้ใช้ทุกกลุ่มควรเห็นโครงสร้างหน้าจอแบบเดียวกัน แต่ควรจัดลำดับข้อมูลตามงานที่แต่ละบทบาทต้องทำ
+- การแยก UI, Business Logic และ Data Layer ช่วยให้สองแอปแชร์ Domain Models และ Error Handling ได้ โดยยังรักษา Workflow เฉพาะของแต่ละกลุ่ม
+- เมื่อระบบหลังบ้านส่งข้อมูลเป็นช่วง การออกแบบสถานะ เวลาอัปเดต และการเปลี่ยนผ่านบน UI มีบทบาทสำคัญต่อความต่อเนื่องของประสบการณ์
+
+## เจาะลึกรายละเอียดงาน (Deep Dives)
+
+- UX/UI Design: การจัดโครงสร้างข้อมูล เส้นทางใช้งาน Design System, Wireframes และหน้าจอของผู้ปกครองกับเจ้าหน้าที่
+- Development: สถาปัตยกรรม Flutter, BLoC, การยืนยันตัวตน, HTTP Polling และการจัดการข้อผิดพลาด
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- [App Store](https://apps.apple.com/th/app/school-transport/id6473154971): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ iOS และ iPadOS
+- [Google Play](https://play.google.com/store/apps/details?id=com.mappointasia.schoolTransport): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ Android

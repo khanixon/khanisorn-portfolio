@@ -1,0 +1,147 @@
+---
+title: Frontend Development
+subtitle: Mobile Application
+publishedAt: '2026-02-01'
+summary: การพัฒนา Flutter client สำหรับ activation งานซ่อม ใบเสร็จ และการทำงานต่อเนื่องผ่าน
+  local data และ synchronization boundary
+tag: Mobile & Backend
+featured: false
+thumbnail: /images/projects/trongwela-rsms/cover/cover.webp
+cover: /images/projects/trongwela-rsms/cover/cover.webp
+coverFullscreen: /images/projects/trongwela-rsms/cover/cover.webp
+images: []
+order: 2
+parent: trongwela-rsms
+---
+
+## ภาพรวมทางเทคนิค (Technical Overview)
+
+Trongwela RSMS เปลี่ยนขั้นตอนรับงานซ่อมที่เคยผูกกับคอมพิวเตอร์เครื่องเดียวให้เป็น Flutter client ที่ใช้งานบนอุปกรณ์พกพาและ Windows ได้ งานฝั่งผู้ใช้จึงไม่ได้มีเพียงการวางหน้าจอ แต่ต้องประสาน activation, รายการงานซ่อม, รายละเอียดงาน, ใบเสร็จ, เอกสาร PDF และข้อมูลในเครื่องกับ API และระบบซิงก์โดยไม่ทำให้ workflow หน้าร้านซับซ้อนขึ้น
+
+![Cover](/images/projects/trongwela-rsms/cover/cover.webp)
+
+### ขอบเขตงานและฟีเจอร์หลัก (Scope & Core Features)
+
+- เปิดใช้งานแอปด้วย activation code และเก็บบริบทอุปกรณ์สำหรับการใช้งานครั้งถัดไป
+- ดู ค้นหา กรอง สร้าง และแก้ไขงานซ่อม พร้อมรูปภาพประกอบ
+- เชื่อมรายละเอียดงานซ่อมกับการออกใบสั่งซ่อมและใบเสร็จ PDF
+- รองรับการพิมพ์/แชร์เอกสาร การนำเข้าและส่งออก Excel รวมถึงการเลือกไฟล์และรูปภาพ
+- จัดการ local data และ synchronization boundary เพื่อให้สถานะแอปไม่ผูกกับการตอบสนองของเครือข่ายเพียงจุดเดียว
+
+### เครื่องมือและเทคโนโลยีที่ใช้ (Tools & Tech Stack)
+
+Flutter/Dart เป็นฐานของ client ข้ามแพลตฟอร์ม โดยใช้ GoRouter สำหรับ navigation, Riverpod/Provider สำหรับ state และ dependency boundaries, Freezed/json annotation สำหรับโมเดล, และชุด local storage ที่ครอบคลุม SQLite/PowerSync-related storage, Hive, shared preferences และ secure storage ส่วน PDF/printing, Excel, Google integrations และ file/image picker รองรับงานเอกสารและการแลกเปลี่ยนข้อมูลที่เกิดขึ้นใน workflow หน้าร้าน
+
+## โจทย์และความต้องการทางเทคนิค (Technical Requirements)
+
+### ข้อกำหนดด้านการทำงาน (Functional Requirements)
+
+client ต้องพาผู้ใช้จาก activation ไปยังการจัดการงานซ่อมและใบเสร็จได้ในเส้นทางที่สั้นและติดตามง่าย ข้อมูลลูกค้า นาฬิกา บริการ รูปภาพ สถานะ และเอกสารต้องคงความสัมพันธ์กับใบงานเดียวกัน ขณะเดียวกันผู้ใช้ต้องค้นหา กรอง เปิด PDF แชร์ และนำเข้า/ส่งออกข้อมูลจากหน้าจอที่เหมาะกับมือถือได้
+
+![01 - Activation & Overview](/images/projects/trongwela-rsms/screen-mockups/01-activation-overview.webp)
+
+*Activation, รายการงานซ่อม, รายการใบเสร็จ และการตั้งค่าถูกจัดเป็นเส้นทางหลักที่ผู้ใช้เข้าถึงได้โดยตรง*
+
+### ข้อกำหนดด้านคุณภาพ (Non-Functional Requirements)
+
+การออกแบบต้องรองรับ iOS, Android และ Windows, แยก credential ออกจากข้อมูล UI ทั่วไป, และจัดการความไม่แน่นอนของเครือข่ายโดยไม่ทำให้ผู้ใช้เข้าใจผิดว่าข้อมูลซิงก์สำเร็จแล้ว หลักฐานภายในยืนยัน local persistence, REST sync push และ PowerSync-related boundary แต่ไม่มีผล benchmark, coverage threshold หรือ release acceptance record จึงไม่อ้างตัวเลขด้านประสิทธิภาพหรือความครอบคลุมของการทดสอบ
+
+## สถาปัตยกรรมฝั่งผู้ใช้ (Frontend Architecture)
+
+โครงสร้างแอปแยก application shell, feature workflows, state/dependency boundary และ data/API services ออกจากกัน หน้าจอ activation, repair, inventory, customer, staff และ POS จึงสามารถใช้บริการกลางร่วมกันได้โดยไม่ต้องรวม network, local storage และ document generation ไว้ใน widget เดียว
+
+```mermaid
+flowchart LR
+    Operator["Operator"] --> Screens["Flutter screens<br/>activation, repair jobs, receipts, settings"]
+
+    subgraph Client["Flutter client"]
+        Screens --> Shell["Application shell & routing<br/>Flutter / GoRouter"]
+        Shell --> State["Feature state & dependencies<br/>Riverpod / Provider"]
+        State --> Data["Data and API boundary<br/>lib/data + core services"]
+        Data --> Local["Local data boundary<br/>SQLite / PowerSync-related storage"]
+        Screens --> Output["Document and file boundary<br/>PDF, printing, Excel, image/file picker"]
+    end
+
+    Data -->|"REST requests"| API["NestJS API"]
+    Local <--> |"synchronization boundary"| Sync["PowerSync boundary"]
+    Output --> Share["Print / share / import-export"]
+
+    classDef client fill:#FFF8E7,stroke:#B88920,color:#2F2A20,stroke-width:1.5px;
+    classDef external fill:#F5F6F8,stroke:#667085,color:#20242B,stroke-width:1.2px;
+    class Screens,Shell,State,Data,Local,Output client;
+    class Operator,API,Sync,Share external;
+```
+
+*Frontend architecture แสดงเฉพาะ boundaries ที่หลักฐานภายในรองรับ ไม่ลงรายละเอียด provider-to-screen ที่ยังตรวจสอบไม่ได้*
+
+GoRouter ดูแลเส้นทางระดับแอป ขณะที่ Riverpod/Provider ทำหน้าที่เชื่อม state กับบริการข้อมูล ฝั่ง data layer ติดต่อ NestJS API และ local data boundary; PowerSync เป็น synchronization boundary แยกจากเส้นทางเอกสาร PDF/printing และ import/export การแบ่งเช่นนี้ทำให้ความรับผิดชอบของ UI, state, persistence และ integration อ่านออกจากกันชัดเจน
+
+## การพัฒนาระบบหลัก (Core Implementation)
+
+activation flow เริ่มจากการ normalize code ก่อนส่ง device context ไปยัง `/api/activation/validate` แล้วเก็บ `deviceToken`, `storeId`, `storeName` และวันหมดอายุจากผลลัพธ์สำหรับ runtime ถัดไป ส่วน repair workflow ใช้ repository/service boundary เป็นจุดประสานการสร้างหรืออัปเดตงานกับ server และรักษา state ในเครื่อง
+
+สำหรับสถานการณ์เครือข่ายไม่ต่อเนื่อง การออกแบบแยก “ข้อมูลที่ผู้ใช้กำลังทำงานด้วย” ออกจาก “สถานะที่ server ยืนยันแล้ว” โดยมี local/sync boundary คั่นกลาง หลักฐานที่มีระบุ REST sync push แบบส่ง operations และ `clientTime` รวมถึง server conflict boundary แต่ไม่เพียงพอจะระบุตาราง retry หรือกติกา conflict ของทุก entity จึงสื่อสารข้อจำกัดนี้ไว้ตรงไปตรงมา
+
+```mermaid
+flowchart TB
+    Action["Operator creates or updates a repair job"] --> Controller["Flutter repair workflow"]
+    Controller --> Local["Local data boundary keeps app state available"]
+    Controller --> Network["Connection available?"]
+    Network -->|"Yes"| Push["REST sync push<br/>operations + clientTime"]
+    Network -->|"No"| Pending["Change remains in the local/sync boundary"]
+    Pending --> Retry["Connectivity returns"]
+    Retry --> Push
+    Push --> API["NestJS sync API"]
+    API --> Result["Accepted or rejected"]
+    Result -->|"Accepted"| Refresh["Refresh synchronized state"]
+    Result -->|"Rejected / conflict"| Feedback["Keep explicit error/conflict feedback"]
+    Refresh --> UI["Repair list and detail reflect current data"]
+    Feedback --> UI
+
+    Note["Bounded claim: local storage, sync push and server conflict boundaries are evidenced; exact retry schedule and per-entity conflict policy are not asserted."]
+    Note -.-> Pending
+
+    classDef action fill:#FFF8E7,stroke:#B88920,color:#2F2A20,stroke-width:1.5px;
+    classDef boundary fill:#EEF4FF,stroke:#4E6BA6,color:#1D2B4F,stroke-width:1.2px;
+    classDef note fill:#FAFAFA,stroke:#98A2B3,color:#475467,stroke-dasharray:4 3;
+    class Action,Controller,Local,Push,Refresh,UI action;
+    class Network,Pending,Retry,API,Result,Feedback boundary;
+    class Note note;
+```
+
+*Runtime flow เน้นจุดที่ต้องแสดงผลสำเร็จ ข้อผิดพลาด หรือ conflict อย่างชัดเจน โดยไม่สมมตินโยบาย retry ที่หลักฐานไม่ได้ระบุ*
+
+### การออกแบบโมดูลและคอมโพเนนต์กลาง (Custom Modules & Components)
+
+หลักฐานภายในยืนยัน application shell, responsive layer, shared core/data services และ reusable widgets แต่ source snapshot ไม่พร้อมให้ตรวจสอบในรอบนี้ จึงไม่ตั้งชื่อ custom component หรืออ้าง API ภายในที่เกินจากเอกสาร local การตัดสินใจที่ยืนยันได้คือรวม concern ที่ใช้ข้าม feature—navigation, storage, API, export และ document output—ไว้ที่ shared boundaries แทนการทำซ้ำในแต่ละหน้าจอ
+
+![02 - Job & Receipt Management](/images/projects/trongwela-rsms/screen-mockups/02-job-receipt-management.webp)
+
+*รายละเอียดงานซ่อม การสร้างงาน และการออกใบเสร็จถูกเชื่อมเป็น workflow เดียว แทนการให้ผู้ใช้กรอกข้อมูลชุดเดิมซ้ำ*
+
+## การปรับแต่งประสิทธิภาพและการทดสอบ (Performance & Testing)
+
+จุดเสี่ยงหลักคือรายการงานจำนวนมาก, รูปภาพ, การสร้างเอกสาร และการเปลี่ยนสถานะระหว่าง local กับ server แอปจึงใช้ feature/data boundaries เพื่อลดการผูก UI กับ I/O โดยตรง และต้องแสดงสถานะ pending/error/conflict ให้แยกจากสถานะสำเร็จ
+
+repository evidence notes ระบุ `test/`, `integration_test/`, coverage directory, generated-code tooling และ GitLab CI จึงยืนยันได้ว่ามีพื้นที่สำหรับ automated และ integration testing อย่างไรก็ตามไม่มี test run ล่าสุด, coverage threshold, device matrix หรือผล acceptance ให้ตรวจสอบ จึงบันทึกเฉพาะ test/deployment readiness ที่มีหลักฐาน ไม่สรุปว่าครอบคลุมทุก edge case
+
+## การสร้างและส่งมอบระบบ (Build & Deployment)
+
+หลักฐานโปรเจกต์ระบุการส่งมอบบน iOS, Android และ Windows พร้อม platform configuration และ CI boundary ฝั่ง Flutter การส่งมอบต้องประสานเวอร์ชันแอปกับ activation response, repair contract และ sync schema ของ server ส่วนรายละเอียด signing, store credential, build command และผล release ล่าสุดไม่ได้อยู่ใน local evidence notes จึงไม่เปิดเผยหรือคาดเดา
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+Frontend รวม activation, งานซ่อม, ใบเสร็จ, PDF/printing และข้อมูลในเครื่องไว้ใน client เดียวที่รองรับหลายแพลตฟอร์ม หน้าจอจริงที่มีอยู่แสดงเส้นทางตั้งแต่เปิดใช้งาน ดูคิวงาน สร้างงาน ไปจนถึงออกใบเสร็จและตั้งค่า โดยสถาปัตยกรรมแยก UI, state, data/API และ sync boundaries เพื่อรองรับการพัฒนาต่ออย่างเป็นระบบ
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+สิ่งสำคัญของแอปที่ต้องทำงานกับข้อมูลในเครื่องและ server คือไม่ควรใช้คำว่า “offline-first” แทนรายละเอียดการรับประกันข้อมูลทั้งหมด แต่ควรระบุให้ชัดว่าอะไรเก็บในเครื่อง อะไรส่งผ่าน REST อะไรผ่าน PowerSync และผู้ใช้จะเห็นสถานะใดเมื่อเกิด conflict งานรอบถัดไปควรเสริม contract/integration tests และ test matrix สำหรับ offline, retry และ conflict เพื่อเปลี่ยน boundary ที่มีอยู่ให้เป็นพฤติกรรมที่ตรวจสอบซ้ำได้
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- Project Overview
+- Backend Development
+- Local Flutter evidence note (Flutter App; archived after documentation)
+- Local integration evidence note (App Server Integration & Data Flow; archived after documentation)

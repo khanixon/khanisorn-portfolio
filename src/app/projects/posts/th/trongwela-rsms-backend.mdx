@@ -1,0 +1,200 @@
+---
+title: Backend Development
+subtitle: Mobile Application
+publishedAt: '2026-02-01'
+summary: การพัฒนาระบบหลังบ้านสำหรับ activation งานซ่อม สื่อประกอบ และการประสานข้อมูลระหว่าง
+  Flutter client กับฐานข้อมูลกลาง
+tag: Mobile & Backend
+featured: false
+thumbnail: /images/projects/trongwela-rsms/cover/cover.webp
+cover: /images/projects/trongwela-rsms/cover/cover.webp
+coverFullscreen: /images/projects/trongwela-rsms/cover/cover.webp
+images: []
+order: 3
+parent: trongwela-rsms
+---
+
+## ภาพรวมทางเทคนิค (Technical Overview)
+
+backend ของ Trongwela RSMS ทำหน้าที่เป็นศูนย์กลางระหว่าง Flutter client กับข้อมูลร้าน โดยรวม activation, device access, repair jobs, synchronization และ administration ไว้ใน NestJS application เดียว ระบบต้องรองรับการเปิดใช้งานอุปกรณ์ การสร้างและติดตามใบงาน การเก็บรูปภาพ และการแลกเปลี่ยนข้อมูลกับ client ที่มี local/sync boundary โดยไม่ทำให้ข้อมูลของแต่ละร้านปะปนกัน
+
+### ขอบเขตงานและฟีเจอร์หลัก (Scope & Core Features)
+
+- ตรวจสอบ activation code และผูก device context กับร้าน
+- ให้บริการ repair-job operations และเก็บความสัมพันธ์ระหว่างงาน ร้าน อุปกรณ์ บริการ รูปภาพ และสถานะ
+- รองรับ sync push และ server-side conflict boundary
+- ใช้ PostgreSQL/TypeORM เป็น persistence หลัก และ MinIO สำหรับสื่อใน repair workflow
+- เตรียม PowerSync boundary สำหรับการประสานข้อมูลกับ client
+- มี administration, validation, logging/error และ API documentation boundaries ตามหลักฐาน local
+
+### เครื่องมือและเทคโนโลยีที่ใช้ (Tools & Tech Stack)
+
+NestJS/TypeScript และ Express adapter เป็น application runtime, TypeORM เชื่อม PostgreSQL, MinIO รองรับไฟล์จาก repair workflow, และ PowerSync configuration เชื่อมกับ PostgreSQL replication พร้อม configured storage อีกส่วนหนึ่ง Redis ปรากฏเป็น dependency/runtime boundary ในหลักฐาน แต่ไม่มีรายละเอียดการใช้ cache key หรือ policy ที่ตรวจสอบได้ จึงไม่ขยายความเกินกว่านั้น
+
+## โจทย์และความต้องการทางเทคนิค (Technical Requirements)
+
+### ข้อกำหนดด้านการทำงาน (Functional Requirements)
+
+API ต้องยืนยันอุปกรณ์ก่อนให้ client เข้าถึงบริบทของร้าน สร้างและอัปเดตงานซ่อมโดยรักษา identity ของใบงานเดิม เก็บไฟล์ประกอบ และรองรับการส่ง operation batch จาก client เพื่อซิงก์ข้อมูล ระบบต้องคืนผลลัพธ์ที่ Flutter client ใช้ต่อได้โดยมี validation และ error boundary กลาง
+
+### ข้อกำหนดด้านคุณภาพ (Non-Functional Requirements)
+
+โครงสร้างต้องแยก capability เป็น module, ไม่ใช้ automatic schema synchronization ใน production-oriented configuration, และรองรับ migrations เพื่อควบคุมการเปลี่ยน schema ข้อมูลที่เข้ามาต้องผ่าน global validation ส่วน throttling, logging/response interceptors และ exception filter เป็น cross-cutting boundaries ที่พบใน local evidence notes ทั้งนี้ไม่มี production metrics, uptime report, load-test result หรือ SLO ให้ตรวจสอบ จึงไม่อ้าง latency, throughput หรือ availability เป็นตัวเลข
+
+## สถาปัตยกรรมระบบ (System Architecture)
+
+ระบบใช้ NestJS application เป็น entry point ภายใต้ global prefix `/api` แล้วส่งคำขอผ่าน validation/protection boundary ไปยัง activation, devices, repair jobs, sync, admin และ PowerSync modules การแยก module ตาม capability ทำให้เส้นทางของ activation กับ repair workflow อ่านออกจากกัน ขณะที่ยังใช้ persistence และ operational concerns ร่วมกัน
+
+```mermaid
+flowchart LR
+    Client["Flutter client"] -->|"REST API"| Entry["NestJS API entry<br/>global /api prefix"]
+
+    subgraph Server["NestJS application"]
+        Entry --> Guard["Validation, throttling,<br/>logging and error boundary"]
+        Guard --> Activation["Activation module"]
+        Guard --> Devices["Devices module"]
+        Guard --> Repair["Repair jobs module"]
+        Guard --> Sync["Sync module"]
+        Guard --> Admin["Admin module"]
+        Guard --> PS["PowerSync module"]
+    end
+
+    Activation --> DB[("PostgreSQL / TypeORM")]
+    Devices --> DB
+    Repair --> DB
+    Sync --> DB
+    Admin --> DB
+    PS --> DB
+    Repair --> Media["MinIO media storage"]
+    PS --> PSStore["PowerSync configured storage"]
+    Entry -. "configured dependency" .-> Cache["Redis"]
+
+    classDef service fill:#EEF4FF,stroke:#4E6BA6,color:#1D2B4F,stroke-width:1.3px;
+    classDef data fill:#FFF8E7,stroke:#B88920,color:#2F2A20,stroke-width:1.3px;
+    classDef external fill:#F5F6F8,stroke:#667085,color:#20242B,stroke-width:1.2px;
+    class Entry,Guard,Activation,Devices,Repair,Sync,Admin,PS service;
+    class DB,Media,PSStore,Cache data;
+    class Client external;
+```
+
+*Service architecture แสดง module และ storage boundaries ที่หลักฐาน local รองรับ; เส้นประไป Redis หมายถึง configured dependency ไม่ใช่คำยืนยันเรื่อง cache policy*
+
+### สถาปัตยกรรมแอปพลิเคชัน (Application Architecture)
+
+local notes ยืนยัน controller/service/entity/DTO boundaries ภายใน modules สำคัญ และ database area ที่แยก data source, migrations, seed และ SSL configuration โครงสร้างนี้สอดคล้องกับ layered NestJS application: controller รับ transport contract, service ดูแล business flow และ repository/TypeORM ดูแล persistence อย่างไรก็ตาม source snapshot ไม่พร้อมในรอบนี้ จึงไม่ระบุ class หรือ method เพิ่มจากที่บันทึกไว้ในหลักฐาน local
+
+### การเชื่อมต่อระบบและการไหลของข้อมูล (System Integration & Data Flow)
+
+Flutter client ติดต่อ REST API สำหรับ activation และงานซ่อม ขณะที่ local/PowerSync boundary เป็นอีกเส้นทางของข้อมูล การสร้างงานซ่อมที่มีหลักฐานเริ่มจากตรวจ job เดิมด้วย `id` และ `storeId`; ถ้ายังไม่มีจึงสร้างเลขที่งาน อัปโหลดไฟล์ สร้าง entity และบันทึก PostgreSQL วิธีนี้รองรับ retry ของ create request โดยไม่สร้างงานซ้ำในเส้นทางที่เอกสาร local อธิบาย
+
+```mermaid
+flowchart TB
+    subgraph ActivationFlow["Device activation"]
+        A1["POST /api/activation/validate"] --> A2["Validate code and device context"]
+        A2 --> A3["Activation and device data<br/>PostgreSQL"]
+        A3 --> A4["Return device token and store context"]
+    end
+
+    subgraph RepairFlow["Repair-job creation"]
+        R1["Create request with job DTO and files"] --> R2["Find job by id + storeId"]
+        R2 --> Existing["Existing non-deleted job?"]
+        Existing -->|"Yes: idempotent retry"| Return["Reuse job"]
+        Existing -->|"No: create"| Number["New number"]
+        Number --> Upload["Upload files to MinIO"]
+        Upload --> Build["Build repair entity<br/>store, device, services, image URLs, status"]
+        Build --> Save["Save through TypeORM<br/>PostgreSQL"]
+        Save --> Created["Return persisted repair job"]
+    end
+
+    Client["Flutter client"] --> A1
+    Client --> R1
+    A4 --> Client
+    Return --> Client
+    Created --> Client
+
+    Note["Only the activation route is named here; the exact repair controller route is not asserted by the local evidence notes."]
+    Note -.-> R1
+
+    classDef api fill:#EEF4FF,stroke:#4E6BA6,color:#1D2B4F,stroke-width:1.3px;
+    classDef data fill:#FFF8E7,stroke:#B88920,color:#2F2A20,stroke-width:1.3px;
+    classDef note fill:#FAFAFA,stroke:#98A2B3,color:#475467,stroke-dasharray:4 3;
+    class A1,A2,A4,R1,R2,Return,Number,Build,Created,Client api;
+    class A3,Existing,Upload,Save data;
+    class Note note;
+```
+
+*ภาพรวม activation และ repair-job data flow ระบุ route เฉพาะจุดที่มีหลักฐาน และไม่ตั้งชื่อ repair endpoint ที่ยังยืนยันไม่ได้จาก source snapshot*
+
+## การออกแบบฐานข้อมูลและ API (Database & API Design)
+
+### การออกแบบฐานข้อมูล (Database Modeling)
+
+schema evidence แบ่ง stores, activation codes, devices, device tokens, repair jobs, store sequences และ sync checkpoints ออกจากกัน โดย `storeId` เป็นขอบเขตสำคัญของ activation และ repair data ส่วนลำดับเลขงาน/ใบเสร็จแยกไว้ใน store sequence และ sync checkpoint ผูกกับ device หลักฐาน local ระบุ migrations และ TypeORM entities แต่ source repository ไม่พร้อมให้ตรวจสอบซ้ำ จึงไม่ตีความ index, transaction isolation หรือ cardinality เพิ่มจากเอกสารที่มี
+
+### ข้อกำหนดและมาตรฐาน API (API Specification)
+
+API ใช้ global `/api` prefix, Swagger ที่ `/api/docs`, DTOs และ global `ValidationPipe` ที่เปิด whitelist, ปฏิเสธ field นอก schema และแปลงข้อมูลตาม contract activation route ที่ยืนยันได้คือ `POST /api/activation/validate`; สำหรับ repair และ sync หลักฐานยืนยัน module/service boundaries และ sync push payload แต่ไม่ครบพอจะทำ endpoint catalog จึงไม่แต่ง method, path, pagination หรือ response schema เพิ่ม
+
+## ความปลอดภัยและการจัดการสิทธิ์ (Security & Authentication)
+
+### กระบวนการยืนยันตัวตน (Authentication Flow)
+
+activation request ส่ง code พร้อม device fingerprint, platform และ device name ไปตรวจสอบ เมื่อสำเร็จ client อ่าน device token กับ store context และเก็บ credential สำหรับ runtime ถัดไป ฝั่ง server มี JWT/passport/bcrypt dependencies และ Swagger bearer-auth boundary แต่หลักฐาน local ไม่ยืนยัน token issuer, refresh lifecycle หรือ auth requirement ของทุก endpoint จึงไม่สรุป flow เหล่านั้นเป็น implementation ที่เสร็จแล้ว
+
+### การควบคุมสิทธิ์และการป้องกันช่องโหว่ (Access Control & Protection)
+
+การค้นหา repair job ด้วยทั้ง `id` และ `storeId` แสดงการคง store boundary ใน create flow ขณะที่ global validation และ throttling ช่วยลด request ที่ผิด contract และการเรียกใช้งานมากเกินค่าที่ตั้งไว้ อย่างไรก็ตาม role matrix, ownership guard ครบทุก route, CORS policy และ encryption-at-rest configuration ไม่มีรายละเอียดเพียงพอใน local evidence จึงยังเป็นข้อจำกัดของเอกสารนี้
+
+## การพัฒนาระบบหลัก (Core Implementation)
+
+### กลไกการประมวลผลและตรรกะทางธุรกิจ (Core Business Logic)
+
+repair create flow เริ่มจาก idempotency check ด้วย job identity และร้าน หากพบงานที่ยังไม่ถูกลบจะคืน entity เดิม หากเป็นงานใหม่จึงสร้างเลขที่ตามร้าน อัปโหลดไฟล์ แปลง services เป็นโครงสร้างที่บันทึกได้ ผูก `storeId` และ `deviceId` ตั้งสถานะเริ่มต้น แล้วบันทึกผ่าน repository การแยกขั้นตอนนี้ทำให้ identity ของใบงานยังเป็นแกนกลางสำหรับสถานะ รูปภาพ และเอกสารที่ตามมา
+
+sync module มี controller, DTOs, entities และ conflict resolver ส่วน client มี operation batch กับ `clientTime` หลักฐานนี้ยืนยันว่ามี conflict boundary แต่ไม่ยืนยัน algorithm ของทุก entity หรือ guarantee เรื่อง ordering จึงไม่อ้าง last-write-wins, merge strategy หรือ exactly-once semantics
+
+### การเชื่อมต่อบริการภายนอกและงานเบื้องหลัง (Third-Party Integrations & Background Jobs)
+
+MinIO integration ใช้ใน repair service สำหรับอัปโหลดไฟล์และคืน image URLs ก่อนบันทึกงาน ส่วน PowerSync configuration เชื่อมกับ PostgreSQL replication และ configured storage ตาม local evidence notes ไม่มีหลักฐานเพียงพอสำหรับ queue worker, cron, webhook หรือ notification gateway จึงไม่เพิ่มบริการเหล่านั้นใน narrative หรือ diagram
+
+## การปรับแต่งประสิทธิภาพและการทดสอบ (Performance & Testing)
+
+### การปรับแต่งฐานข้อมูลและแคช (Query Optimization & Caching)
+
+PostgreSQL เป็น primary data store และ migrations เป็นกลไกควบคุม schema ส่วน Redis มีอยู่ใน dependency/runtime boundary แต่ local notes ไม่ยืนยัน cache strategy, TTL, key design, query plan หรือ connection-pool tuning จึงไม่กล่าวอ้างผลการปรับแต่งที่ไม่มีหลักฐาน จุดที่ตรวจสอบได้คือ create flow จำกัด lookup ด้วย job identity และ store scope ก่อนเขียนข้อมูลใหม่
+
+### แนวทางการทดสอบและประกันคุณภาพ (Testing & QA Strategy)
+
+server evidence notes ระบุ Jest scripts, `test:cov`, lint, Swagger, migrations และ GitLab CI stages สำหรับ verify, build และ deploy โดย lint/test เป็น gate ก่อนสร้าง image ตาม configuration ที่เคยตรวจสอบ อย่างไรก็ตามไม่มีผล test ล่าสุด, coverage report, Postman collection, load test หรือ production acceptance record จึงสรุปได้เพียงว่ามี testing/delivery scaffolding ไม่ใช่หลักฐานว่าทุก edge case ผ่านแล้ว
+
+## การสร้างและส่งมอบระบบ (Build & Deployment)
+
+### โครงสร้างพื้นฐานและการติดตั้งระบบ (Infrastructure & Hosting)
+
+local evidence ระบุ Dockerfile, Docker Compose, reverse-proxy configuration, Terraform และ deployment notes; Overview ระบุ AWS เป็น hosting scope ข้อมูลชุดนี้ยืนยัน deployment-oriented artifacts แต่ source snapshot และ environment ปัจจุบันไม่พร้อมให้ตรวจสอบ จึงไม่เปิดเผย topology, private address, secret handling หรือสรุปว่าทุก configuration เป็น production state ล่าสุด
+
+### กระบวนการส่งมอบอัตโนมัติ (CI/CD & Release Pipeline)
+
+GitLab CI ที่บันทึกไว้มี verify, build และ deploy stages โดย lint/test ทำหน้าที่เป็น gate ก่อนการสร้าง image การใช้ migration แทน `synchronize: true` ช่วยให้การเปลี่ยน schema เป็นขั้นตอนที่ควบคุมได้ แต่ไม่มี pipeline run, artifact digest, deployment log หรือ rollback record ใน local evidence จึงไม่อ้างสถานะ release ล่าสุดหรือ zero-downtime behavior
+
+### การเฝ้าระวังและสำรองข้อมูล (Observability & Backup)
+
+พบ logging/response interceptors และ exception filter ใน application boundary แต่ไม่พบหลักฐาน local ที่เพียงพอสำหรับ uptime monitoring, alerting, log retention หรือ automated backup policy ส่วนนี้จึงบันทึกเป็นข้อจำกัดที่ต้องยืนยันจาก environment และ operational records ก่อนเผยแพร่ claim เชิง production
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+backend จัด activation, device, repair, sync, admin และ PowerSync capabilities เป็น module ที่ติดตามได้ และเชื่อม Flutter client กับ PostgreSQL, MinIO และ synchronization boundary ผ่าน API contract กลาง ผลลัพธ์ที่ยืนยันได้คือมีโครงสร้างรองรับเส้นทางหลักของผลิตภัณฑ์และ deployment-oriented artifacts โดยไม่แต่งตัวเลขด้าน performance หรือ uptime ที่ไม่มีหลักฐาน
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+การทำระบบหลายอุปกรณ์ไม่ได้จบที่การเพิ่มฐานข้อมูลกลาง แต่ต้องกำหนด identity, store scope, idempotency, sync acknowledgement และ conflict semantics ให้ตรวจสอบได้ร่วมกัน จุดที่วางไว้ดีคือ module boundaries, migration-based schema และ idempotent repair-create path ส่วนงานที่ควรเสริมคือ endpoint contract tests, offline/conflict matrix, release evidence และ operational monitoring/backup records เพื่อเชื่อม code configuration กับพฤติกรรมจริงใน production
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+- Project Overview
+- Frontend Development
+- Local backend evidence note (App Server; archived after documentation)
+- Local integration evidence note (App Server Integration & Data Flow; archived after documentation)
+- Local QA evidence note (Development, API Testing & QA Process; archived after documentation)

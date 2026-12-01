@@ -1,0 +1,44 @@
+---
+title: Backend Development
+subtitle: Marketplace Platform
+publishedAt: '2026-03-01'
+summary: Backend architecture for Aesthetic Car with Express, PostgreSQL, Redis, Elasticsearch, AWS Cognito, and S3 media storage.
+tag: Full-Stack
+featured: false
+thumbnail: /images/projects/aesthetic-car/cover/thumbnail.webp
+cover: /images/projects/aesthetic-car/cover/display.webp
+coverFullscreen: /images/projects/aesthetic-car/cover/fullscreen.webp
+images: []
+order: 3
+parent: aesthetic-car
+---
+
+## Backend & Infrastructure Architecture
+
+Designed a modular backend service layer powered by **Express**, **PostgreSQL**, **Redis**, **Elasticsearch**, **AWS Cognito**, and **Amazon S3** to support fast vehicle search, reliable transactional data, and verified seller workflows.
+
+### High-Level System & Integration Architecture
+
+![High-Level System Architecture](/images/projects/aesthetic-car/backend-architecture/fullscreen/high-level-system-architecture.webp)
+
+![System Integration Architecture](/images/projects/aesthetic-car/backend-architecture/fullscreen/system-integration-architecture.webp)
+
+### Data Architecture (ERD)
+
+Normalized relational schema separating identity/KYC verification records from vehicle listings, media assets, and status transitions.
+
+![Identity & Verification ERD](/images/projects/aesthetic-car/data-architecture/fullscreen/identity-verification-erd.webp)
+
+![Car Listing ERD](/images/projects/aesthetic-car/data-architecture/fullscreen/car-listing-erd.webp)
+
+### Identity Verification Flow
+
+End-to-end KYC verification sequence coordinating document uploads to S3, validation state updates in PostgreSQL, and admin review.
+
+![Identity Verification Sequence](/images/projects/aesthetic-car/identity-authentication/fullscreen/identity-verification-sequence.webp)
+
+### Deployment & Infrastructure
+
+Containerized services and cloud infrastructure layout separating web frontend, API server, search/cache layers, and object storage.
+
+![Deployment & Infra Architecture](/images/projects/aesthetic-car/backend-architecture/fullscreen/deployment-infra-architecture.webp)

@@ -1,0 +1,571 @@
+---
+title: App Development
+subtitle: Mobile Application
+publishedAt: '2025-06-01'
+summary: พัฒนาแอปพลิเคชัน eZView LITE ขึ้นใหม่ทั้งหมดเพื่อทดแทนระบบเดิมบน Ionic โดยเลือกใช้
+  React Native ร่วมกับ Expo พร้อมวางโครงสร้างโปรเจกต์และมาตรฐานโค้ดให้เป็นระเบียบ
+  ช่วยให้ดูแลรักษาง่าย พัฒนาต่อยอดฟีเจอร์ใหม่ได้รวดเร็ว และพร้อมส่งมอบขึ้นทั้ง App
+  Store และ Google Play อย่างเป็นระบบ
+tag: Mobile & UX/UI
+featured: false
+thumbnail: /images/projects/ezview-lite/cover/cover-development.webp
+cover: /images/projects/ezview-lite/cover/cover-development.webp
+coverFullscreen: /images/projects/ezview-lite/cover/cover-development.webp
+images: []
+order: 3
+parent: ezview-lite
+---
+
+## ภาพรวมทางเทคนิค (Technical Overview)
+
+พัฒนาแอปพลิเคชัน eZView LITE ขึ้นใหม่ทั้งหมดเพื่อทดแทนระบบเดิมบน Ionic โดยเลือกใช้ React Native ร่วมกับ Expo พร้อมวางโครงสร้างโปรเจกต์และมาตรฐานโค้ดให้เป็นระเบียบ ช่วยให้ดูแลรักษาง่าย พัฒนาต่อยอดฟีเจอร์ใหม่ได้รวดเร็ว และพร้อมส่งมอบขึ้นทั้ง App Store และ Google Play อย่างเป็นระบบ
+
+### ขอบเขตงานและฟีเจอร์หลัก (Scope & Core Features)
+
+พัฒนาแอปพลิเคชันขึ้นมาใหม่ทั้งหมดบน Ecosystem ของ React Native และ Expo เพื่อทดแทนระบบเดิม (Legacy App) พร้อมขยายขีดความสามารถให้รองรับฐานผู้ใช้งานกลุ่มใหม่และประสบการณ์การใช้งานที่สมบูรณ์ยิ่งขึ้น โดยมีขอบเขตงานและฟีเจอร์หลักดังนี้:
+
+- **การพัฒนาแอปพลิเคชันใหม่ทั้งระบบ:** ออกแบบและวางโครงสร้างโปรเจกต์ใหม่ทั้งหมดบน React Native ร่วมกับ Expo ครอบคลุมทั้ง iOS และ Android พร้อมสร้างระบบ UI Foundation และ Custom Components กลางที่ยืดหยุ่นเพื่อใช้ร่วมกันทั้งแอป
+- **ระบบที่รองรับผู้ใช้ใหม่:** ขยายขอบเขตจากเดิมที่รองรับเฉพาะลูกค้าปัจจุบัน ให้ครอบคลุมกลุ่มลูกค้าใหม่ตั้งแต่ขั้นตอนการลงทะเบียน ยืนยันตัวตน ไปจนถึงการอัปโหลดและยื่นเอกสารผ่านแอปพลิเคชันอย่างครบวงจร
+- **ระบบติดตามพิกัดและสถานะรถแบบเรียลไทม์:** พัฒนาระบบติดตามตำแหน่งและสถานะรถต่อเนื่องแบบเรียลไทม์ พร้อมฟีเจอร์สลับดูข้อมูลแยกตามคันรถและช่วงเวลาได้อย่างลื่นไหล
+
+### เครื่องมือและเทคโนโลยีที่ใช้ (Tools & Tech Stack)
+
+| หมวดหมู่ (Category)            | เทคโนโลยี (Technologies)           |
+| :----------------------------- | :--------------------------------- |
+| **Core & Language**            | React Native, Expo, TypeScript     |
+| **Navigation & Routing**       | Expo Router                        |
+| **UI & Styling**               | Gluestack UI, NativeWind           |
+| **Animation & Interaction**    | Reanimated, Gorhom Bottom Sheet    |
+| **Maps & Location**            | React Native Maps, Google Maps SDK |
+| **Networking & Security**      | Axios, Expo SecureStore            |
+| **Build & Deployment**         | EAS Build                          |
+| **Development & Design Tools** | VS Code, Draw.io                   |
+
+## โจทย์และความต้องการทางเทคนิค (Technical Requirements)
+
+เป้าหมายหลักของโครงการนี้คือการวางรากฐานสถาปัตยกรรมโมบายล์แอปพลิเคชันใหม่ให้มีโครงสร้างที่ยืดหยุ่นและพร้อมขยายต่อในระยะยาว เพื่อยกระดับประสบการณ์การติดตามรถให้ลื่นไหล รองรับการเติบโตของกลุ่มลูกค้าใหม่ และยังคงทำงานร่วมกับระบบหลังบ้านเดิมได้อย่างมีเสถียรภาพ โดยมีข้อกำหนดทางเทคนิคหลักดังนี้:
+
+### ข้อกำหนดด้านการทำงาน (Functional Requirements)
+
+- **Authentication & Onboarding:** รองรับระบบเข้าสู่ระบบและการลงทะเบียนสำหรับกลุ่มลูกค้าใหม่ รวมถึงการแยกขอบเขตของ App Entry, Authentication Boundary และ App Shell เพื่อควบคุมสิทธิ์การเข้าถึงและเส้นทางหน้าจอได้อย่างแม่นยำ
+- **Vehicle Management & Filtering:** รองรับการจัดการรายการรถและการกรองข้อมูลเพื่อสลับดูสถานะของรถแต่ละคันได้อย่างสะดวก
+- **Real-Time GPS Tracking & Trip History:** แสดงพิกัดปัจจุบัน เส้นทางการเดินทางย้อนหลัง และตำแหน่งตัวแทนจำหน่ายผ่าน Google Maps SDK เป็นมาตรฐานหลักทั้งบน iOS และ Android
+
+### ข้อกำหนดด้านคุณภาพ (Non-Functional Requirements)
+
+- **Performance** แอปพลิเคชันต้องทำงานได้ลื่นไหลไม่หน่วงระหว่างการอัปเดตพิกัดอย่างต่อเนื่อง และบริหารจัดการทรัพยากรเครื่องอย่างเหมาะสม
+- **Platform & API Compatibility:** รองรับสมาร์ตโฟนหลากหลายรุ่นบน iOS และ Android รวมถึงเชื่อมต่อกับ REST API และโครงสร้างข้อมูลเดิมได้โดยไม่กระทบผู้ใช้งานปัจจุบัน
+- **Build & Delivery Readiness:** โครงสร้างโปรเจกต์ต้องรองรับการตั้งค่าและสร้างไฟล์ติดตั้ง (Build Artifacts) ที่พร้อมสำหรับการ Deploy และเผยแพร่ทั้งบน Apple App Store และ Google Play Store
+
+## สถาปัตยกรรมฝั่งผู้ใช้ (Frontend Architecture)
+
+แอปพลิเคชัน **eZView LITE** พัฒนาบนพื้นฐานของ React Native และ Expo โดยวางโครงสร้างแบบแบ่งชั้น (Layered Architecture) ออกเป็น 3 ส่วนหลัก เพื่อให้ส่วนหน้าตาของแอป การทำงานเบื้องหลัง และการเชื่อมต่อข้อมูลแยกออกจากกันอย่างเป็นสัดส่วน แก้ไขได้โดยไม่กระทบส่วนอื่น
+
+![Mobile Client Architecture](/images/projects/ezview-lite/diagrams/mobile-client-architecture.webp)
+
+### Presentation Layer
+
+  - **UI System:** สร้างหน้าจอและ UI Component ด้วย `gluestack-ui` ร่วมกับ `NativeWind` ที่นำแนวคิดการเขียน Utility-first CSS แบบ `Tailwind CSS` มาใช้จัดสไตล์บน React Native ทำให้พัฒนา UI ได้รวดเร็วและเป็นมาตรฐานเดียวกับฝั่งเว็บ
+  - **Interaction & Animation:** ใช้ `Reanimated` สำหรับจัดการแอนิเมชันและการโต้ตอบที่รันบน UI Thread ทำให้การเคลื่อนไหวของ UI ลื่นไหลและอิสระ
+
+### Application Layer
+
+  - **Feature Modules:** แบ่งโครงสร้างโค้ดตามกลุ่มฟีเจอร์หลักอย่างชัดเจน ได้แก่ Authentication, Vehicles, Vehicle Location, Documents และ Notifications เพื่อให้ง่ายต่อการดูแลและแก้ไขเฉพาะส่วน
+  - **Application State:** ศูนย์กลางควบคุมสถานะสำคัญของระบบ ได้แก่ Auth Session, รถที่กำลังเลือก (Selected Vehicle) และสถานะย่อยของแต่ละฟีเจอร์ให้ข้อมูลตรงกันทั้งแอป
+  - **Application Services:** ทำหน้าที่เป็นตัวกลางประสานงานและควบคุมลำดับการทำงาน (Workflow) ระหว่างหน้าจอกับข้อมูลเบื้องหลังให้เชื่อมต่อกันอย่างเป็นระบบ
+
+### Data & Platform Layer
+
+  - **API Client:** ใช้ `Axios` เป็นตัวกลางจัดการคำขอ (HTTP Request/Response) ผ่าน Token สำหรับยืนยันตัวตน เพื่อสื่อสารกับ eZView Backend API
+  - **Local Storage:** ใช้ `Expo SecureStore` จัดเก็บข้อมูลสำคัญอย่าง Token และ Session โดยเข้ารหัสลงในพื้นที่ปลอดภัยของระบบปฏิบัติการ (Keychain บน iOS และ Keystore บน Android)
+  - **Maps & Location:** ใช้ `React Native Maps` เป็นสะพานเชื่อมต่อกับ Google Maps Platform เพื่อแสดงแผนที่ และ Service ต่างๆ
+
+## การพัฒนาระบบหลัก (Core Implementation)
+
+### โครงสร้างหน้าจอและการนำทาง (App Navigation & Routing)
+
+จัดระเบียบโครงสร้างหน้าจอทั้งหมดด้วย **Expo Router (File-based Routing)** โดยใช้ **Route Groups** (โฟลเดอร์ในวงเล็บ) เพื่อแยกขอบเขตของแต่ละฟีเจอร์ออกจากกันอย่างชัดเจนโดยไม่กระทบ URL Path ทำให้ดูแลโค้ดง่ายและควบคุมการเปลี่ยนหน้าจอได้อย่างเป็นระบบ
+
+```shell
+app/
+├── _layout.tsx             # Root stack
+├── +not-found.tsx          # Fallback
+├── (auth)/                 # Auth flow (login, register)
+├── (app)/                  # Main tab shell
+│   ├── _layout.tsx         # Tab layout
+│   ├── index.tsx           # Home & vehicles
+│   ├── notifications.tsx   # Notifications
+│   └── settings.tsx        # Settings
+├── (location)/             # GPS tracking & trip history
+├── (documents)/            # Document uploads
+├── (manage)/               # Vehicle management
+└── (notifications)/        # Alert details
+```
+
+- **Root Stack Layout:** แยกกลุ่มหน้าจอเข้าสู่ระบบ `(auth)` ออกจากพื้นที่ใช้งานหลัก `(app)` และกลุ่มฟีเจอร์เฉพาะทาง โดยตั้งค่า `initialRouteName="(app)"` เพื่อนำผู้ใช้เข้าสู่หน้าหลักทันทีเมื่อมี Session ที่ยืนยันตัวตนแล้ว
+
+```tsx
+<Stack initialRouteName="(app)">
+  <Stack.Screen name="(auth)/login" />
+  <Stack.Screen name="(auth)/register" />
+  <Stack.Screen name="(app)" />
+  <Stack.Screen name="(location)" />
+  <Stack.Screen name="(documents)" />
+  <Stack.Screen name="(manage)" />
+  <Stack.Screen name="(notifications)" />
+  <Stack.Screen name="+not-found" />
+</Stack>
+```
+
+- **Bottom Tab Navigation:** ภายในกลุ่ม `(app)` ทำหน้าที่เป็นโครงสร้างนำทางหลักของแอป (Primary App Shell) โดยแบ่งพื้นที่ใช้งานออกเป็น 3 ส่วนสำคัญ ได้แก่ **หน้าหลัก (`index`)**, **แจ้งเตือน (`notifications`)** และ **ตั้งค่า (`settings`)** ทำให้ผู้ใช้สามารถสลับดูเนื้อหาหลักได้ทันที
+
+```tsx
+<Tabs>
+  <Tabs.Screen name="index" />
+  <Tabs.Screen name="notifications" />
+  <Tabs.Screen name="settings" />
+</Tabs>
+```
+
+### รากฐาน UI และระบบธีม (UI Foundation & Theming)
+
+วางรากฐานส่วนแสดงผลด้วย `gluestack-ui` และ `NativeWind` ตามมาตรฐานของไลบรารี เพื่อนำแนวคิด Utility-first CSS มาใช้จัดสไตล์บน React Native โดยเน้นการจัดโครงสร้าง Component ภายในโปรเจกต์และการกำหนดชุดสีให้สอดคล้องกับอัตลักษณ์ของระบบ
+
+- **UI & Animation Compiler:** ตั้งค่าตัวแปลงโค้ดให้ประมวลผลสไตล์จาก NativeWind ร่วมกับ Expo และเปิดใช้งานปลั๊กอินแอนิเมชันจาก Reanimated ผ่านไฟล์ `babel.config.js`
+
+```js
+module.exports = {
+  presets: [
+    ["babel-preset-expo", { jsxImportSource: "nativewind" }],
+    "nativewind/babel",
+  ],
+  plugins: [
+    "react-native-reanimated/plugin",
+  ],
+};
+```
+
+- **Semantic Theme & Color Tokens:** ออกแบบระบบชุดสีของธีมด้วย CSS Variables แยกค่าสีตามบทบาทการใช้งานหลัก (เช่น Primary, Success, Error และ Background) เพื่อรองรับการสลับธีม Light และ Dark Mode อย่างเป็นระบบ
+
+```ts
+export const config = {
+  light: vars({
+    "--color-primary-500": "51, 96, 141",
+    "--color-success-500": "0, 106, 104",
+    "--color-error-500": "239, 68, 68",
+    "--color-background-0": "255 255 255",
+  }),
+  dark: vars({
+    "--color-primary-500": "230 230 230",
+    "--color-success-500": "72 151 102",
+    "--color-error-500": "239 68 68",
+    "--color-background-0": "26 23 23",
+  }),
+};
+```
+
+- **Tailwind Token Mapping:** แปลง CSS Variables จาก `config.ts` ให้กลายเป็น Utility Class ของ Tailwind ผ่านไฟล์ `tailwind.config.js` ทำให้เรียกใช้ชุดสีของระบบได้ทันทีและรองรับการสลับธีมอัตโนมัติ
+
+```js
+module.exports = {
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {
+      colors: {
+        primary: { 500: "rgb(var(--color-primary-500))" },
+        success: { 500: "rgb(var(--color-success-500))" },
+        error: { 500: "rgb(var(--color-error-500))" },
+        background: { 0: "rgb(var(--color-background-0))" },
+      },
+    },
+  },
+};
+```
+
+- **Global UI Provider:** กำหนด Provider หลักที่ระดับบนสุดของแอปพลิเคชันเพื่อซิงค์สถานะ `colorScheme` และกระจายค่าตัวแปรธีมจากการ Config ไปทั่วทั้งระบบ
+
+```tsx
+export function GluestackUIProvider({ mode = "light", children }: Props) {
+  const { colorScheme, setColorScheme } = useColorScheme();
+  useEffect(() => setColorScheme(mode), [mode]);
+
+  return (
+    <View style={config[colorScheme]}>{children}</View>
+  );
+}
+```
+
+### ระบบยืนยันตัวตนและสิทธิ์การเข้าใช้งาน (Authentication & Session)
+
+ออกแบบระบบจัดการสิทธิ์การเข้าใช้งานบนอุปกรณ์ที่ปลอดภัย ครอบคลุมตั้งแต่ขั้นตอนการล็อกอิน การบันทึก Token ลงพื้นที่เข้ารหัส การตรวจสอบและต่ออายุสิทธิ์ ไปจนถึงการเรียกใช้งานจริงบนหน้าจอ
+
+- **User Authentication:** ส่งข้อมูล `username` และ `password` ไปยัง Endpoint `/login` เพื่อขอรับ `token` และข้อมูลวันหมดอายุ พร้อมจัดการข้อผิดพลาดที่ส่งกลับจากเซิร์ฟเวอร์
+
+```ts
+export async function login({ id, password }: { id: string; password: string }) {
+  const res = await fetch(`${API_URL}/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, password }),
+  });
+
+  if (res.status !== 200) {
+    throw new Error(`Authentication failed (Status ${res.status})`);
+  }
+  return (await res.json()).data;
+}
+```
+
+- **Secure Token Storage:** บันทึก `AUTH_TOKEN` และเวลาหมดอายุ (`AUTH_EXPIRES`) ลงใน `Expo SecureStore` ที่เข้ารหัสระดับระบบปฏิบัติการ เพื่อรองรับการเข้าใช้งานต่อเนื่อง (Auto-Login) และล้างข้อมูลออกทันทีเมื่อออกจากระบบ
+
+```ts
+export const saveToken = async (token: string, expiresSec: number) => {
+  const expiresAt = Date.now() + expiresSec * 1000;
+  await SecureStore.setItemAsync("AUTH_TOKEN", token);
+  await SecureStore.setItemAsync("AUTH_EXPIRES", expiresAt.toString());
+};
+
+export const removeToken = async () => {
+  await SecureStore.deleteItemAsync("AUTH_TOKEN");
+  await SecureStore.deleteItemAsync("AUTH_EXPIRES");
+};
+```
+
+- **Token Verification:** แนบ `Bearer Token` ที่ดึงจาก SecureStore ใน Header ทุกครั้งที่เรียก API หากได้รับสถานะ `401 Unauthorized` ระบบจะแจ้งเตือนสิทธิ์หมดอายุเพื่อให้ผู้ใช้เข้าสู่ระบบใหม่
+
+```ts
+export async function checkAndRefreshToken() {
+  const token = await getAuthToken();
+  if (!token) throw new Error("Token not found");
+
+  const res = await fetch(`${API_URL}/refresh-token`, { 
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (res.status === 401) throw new Error("Session expired");
+  return (await res.json()).data;
+}
+```
+
+- **Login Screen Integration:** เรียกใช้งานฟังก์ชัน `login` เมื่อผู้ใช้กดเข้าสู่ระบบ และบันทึก Token ลง SecureStore แล้วจึงนำทางเข้าสู่กลุ่มหน้าจอหลัก `/(app)`
+
+```tsx
+const data = await login({ id, password });
+
+if (data.token) {
+  const normalizedToken = data.token.replace(/^Bearer\s+/i, "");
+  await saveAuthToken(normalizedToken);
+}
+
+router.replace("/(app)");
+```
+
+### ระบบแผนที่และการแสดงผลข้อมูลพิกัด (Interactive Map & Location Tracking)
+
+วางโครงสร้างพื้นฐานสำหรับการแสดงผลแผนที่ด้วย `react-native-maps` ร่วมกับ `@gorhom/bottom-sheet` โดยแยกการจัดการตัวแผนที่ หมุดพิกัด มุมมองกล้อง และแผ่นแสดงข้อมูลออกจากกันอย่างชัดเจน
+
+- **Map Configuration:** ตั้งค่าแผนที่หลักผ่าน `MapView` โดยใช้ `PROVIDER_GOOGLE` กำหนดขอบเขตเริ่มต้น (`initialRegion`) และเชื่อม `mapViewRef` เพื่อใช้สั่งควบคุมมุมมองกล้อง
+
+```tsx
+<MapView
+  ref={mapViewRef}
+  provider={PROVIDER_GOOGLE}
+  initialRegion={initialRegion}
+  ...
+```
+
+- **Data Normalization:** สร้าง Custom Generic Type `MapItem` เพื่อเป็นโครงสร้างที่แปลงข้อมูลดิบให้เป็น Item ที่พร้อมใช้แสดงบนแผนที่ และรายละเอียดใน Bottom Sheet
+
+```ts
+export interface MapItem<T = unknown> {
+  id: string;
+  title: string;
+  latitude: number;
+  longitude: number;
+  rotation?: number;
+  markerImage?: ImageURISource;
+  data?: T;
+}
+
+const items = useMemo(() => data.map(mapItems), [data]);
+```
+
+- **Marker Rendering:** นำรายการ `items` (`MapItem`) มาสร้างเป็น Marker บนแผนที่ โดยแคชผลลัพธ์ไว้ใน `useMemo` เพื่อป้องกันการสร้าง Marker ใหม่โดยไม่จำเป็น และปิด `tracksViewChanges` เพื่อลดภาระการวาด Marker ซ้ำจำนวนมากบนแผนที่
+
+```tsx
+const ItemMarkers = useMemo(
+  () =>
+    items.map((item) => (
+      <Marker
+        key={item.id}
+        tracksViewChanges={false}
+        coordinate={{
+          latitude: item.latitude,
+          longitude: item.longitude,
+        }}
+        rotation={item.rotation}
+        image={item.markerImage}
+        onPress={() => selectItem(item)}
+      />
+    )),
+  [items]
+);
+```
+
+- **Interactive Detail Sheet:** ใช้ไลบรารี `@gorhom/bottom-sheet` แสดงผลข้อมูลของรายการที่เลือก (`selectedItem`) โดยกำหนด `snapPoints` ไว้ 2 ระดับ (`35%` และ `60%`) เพื่อให้ผู้ใช้ปัดขึ้น-ลงเพื่อดูข้อมูลย่อหรือรายละเอียดแบบเต็มได้
+
+```tsx
+const renderItemContent = (item: MapItem<VehicleData>) => (
+  <VStack>
+    <Text bold>{item.title}</Text>
+    <Text>{item.data?.speed} km/h</Text>
+  </VStack>
+);
+
+<BottomSheetModal
+  ref={sheetRef}
+  index={0}
+  snapPoints={["35%", "60%"]}
+  enableDynamicSizing={false}
+>
+  {selectedItem && renderItemContent(selectedItem)}
+</BottomSheetModal>
+```
+
+### โมดูลและคอมโพเนนต์ที่พัฒนาขึ้นเอง (Custom Modules & Components)
+
+ออกแบบและพัฒนาชุดโมดูลหลักขึ้นใช้เองภายในโปรเจกต์โดยวางโครงสร้างด้วย **Compound Component Pattern** ร่วมกับ **TypeScript Generics (`<T>`)** เพื่อแยกส่วนจัดการสถานะ (State & Logic) ออกจากส่วนแสดงผล (UI Presentation) ทำให้ได้โมดูลที่ยืดหยุ่น ปลอดภัยทางด้าน Type และสามารถนำไปประกอบใช้งานซ้ำได้ในทุกบริบทของแอปพลิเคชัน
+
+- **List Component**: โมดูลแสดงผลรายการข้อมูลขนาดใหญ่ที่รองรับการค้นหาแบบ Real-time (`List.Search`) การคัดกรองรายการตามเงื่อนไขที่ซับซ้อนผ่าน Bottom Sheet (`List.FilterButton`) และระบบเลือกรายการแบบกลุ่ม (`selectable`) ที่สามารถส่งค่าที่เลือกออกไปประมวลผลต่อผ่าน Callback ภายนอกได้ทันที โดยใช้ Generic Type `<T>` เพื่อรองรับโครงสร้างข้อมูลทุกรูปแบบในแอป
+
+```tsx
+const sampleFilters: FilterCriteria<Item>[] = [
+  {
+    name: "Status",
+    field: "status",
+    type: "text",
+    operator: "equals",
+    options: [
+      { name: "Active", value: "active" },
+      { name: "Inactive", value: "inactive" },
+    ],
+  },
+];
+
+<List data={data} mapItems={mapToListItem} filters={sampleFilters}>
+  <List.Search placeholder="Search..." searchKeys={["title"]} />
+  <List.FilterButton />
+  <List.StatusBar selectable />
+  <List.Items selectable renderItem={renderItem} />
+</List>
+```
+
+- **Timeline Component**: โมดูลแสดงผลข้อมูลตามลำดับเวลาพร้อมส่วนควบคุม (`Timeline.Selector`) ที่มีแถบเลือกช่วงเวลาสำหรับกระโดดไปยังจุดที่ต้องการได้ทันที และปุ่มเปิดปฏิทินสำหรับระบุวันเวลาที่ต้องการดูแบบเฉพาะเจาะจง เหมาะสำหรับการแสดงประวัติเส้นทางการเดินรถและบันทึกเหตุการณ์ย้อนหลัง
+
+```tsx
+const renderTime = (item: TimelineItem) => (
+  <Text>{formatTime(item.datetime)}</Text>
+);
+
+const renderContent = (item: TimelineItem) => (
+  <Text>{item.content}</Text>
+);
+
+<Timeline data={data} items={items}>
+  <Timeline.Selector 
+    initialDate={selectedDate}
+    onSelect={handleSelectDate} 
+  />
+  <Timeline.Items
+    initialDate={selectedDate}
+    renderLeftContent={renderTime}
+    renderRightContent={renderContent}
+    onItemPress={handleItemPress}
+  />
+</Timeline>
+```
+
+- **Multi-Step Component**: โมดูลจัดการขั้นตอนการกรอกข้อมูลที่ซับซ้อน (เช่น การลงทะเบียนและการเพิ่มข้อมูลรถ) โดยแยกแถบแสดงสถานะ (`MultiStep.Indicator`) เนื้อหาแต่ละขั้น (`MultiStep.Step`) และปุ่มควบคุม (`MultiStep.BackButton`, `MultiStep.NextButton`) ออกจากกันอย่างเป็นอิสระ ทำให้สามารถแทรกเงื่อนไขการตรวจสอบความถูกต้อง (Validation) หรือการยืนยัน OTP ก่อนเปลี่ยนไปยังขั้นตอนถัดไปได้
+
+```tsx
+<MultiStep defaultStep="step1" onStepChange={handleStepChange}>
+  <MultiStep.Indicator configs={stepConfigs} />
+  
+  <MultiStep.Content>
+    <MultiStep.Step id="step1">{renderStep1}</MultiStep.Step>
+    <MultiStep.Step id="step2">{renderStep2}</MultiStep.Step>
+  </MultiStep.Content>
+  
+  <MultiStep.BackButton label="Back" onPress={handleBackStep} />
+  <MultiStep.NextButton label="Next" onPress={handleNextStep} />
+</MultiStep>
+```
+
+- **OTP Modal Component**: โมดูลหน้าต่างยืนยันตัวตนผ่านรหัส OTP ที่สามารถกำหนดจำนวนหลัก (`digits`) เวลานับถอยหลังสำหรับขอรหัสใหม่ (`resendInterval`) และเชื่อมต่อ Logic การส่งหรือตรวจสอบรหัสผ่าน `onResend` และ `onSubmit` เพื่อนำไปใช้ซ้ำในกระบวนการสำคัญอย่างการสมัครสมาชิกและการแก้ไขข้อมูลความปลอดภัย
+
+```tsx
+<OtpModal 
+  isOpen={showOtpModal}
+  digits={6}
+  resendInterval={60}
+  onSubmit={handleSubmitOtp}
+  onResend={handleRequestOtp}
+/>
+```
+
+- **Custom Map Component**: โมดูลแผนที่สำเร็จรูปที่ห่อหุ้ม `react-native-maps` เพื่อจัดการการสร้าง Marker และการโต้ตอบทั้งหมดให้อัตโนมัติ ตั้งแต่การกดเลือก Marker เพื่อเปิดดูรายละเอียด (`renderItemContent`) การสลับดูรายการทั้งหมด (`renderListItem`) โหมดติดตามตำแหน่ง (`enableTracking`) ไปจนถึงตัวควบคุมชั้นข้อมูลแผนที่ (`Map.SatelliteButton`, `Map.TrafficButton`) พร้อมรองรับการซ้อน Overlay ได้อย่างอิสระ
+
+```tsx
+<Map
+  data={data}
+  enableTracking
+  initialRegion={{
+    latitude: data[0].lat,
+    longitude: data[0].lng,
+  }}
+  mapItems={(data) => mapDataToItems(data)}
+  renderItemContent={renderItemContent}
+  renderListItem={renderListItem}
+>
+  {renderMapOverlay}
+  <Map.SatelliteButton />
+  <Map.TrafficButton />
+</Map>
+```
+
+## การสร้างและส่งมอบระบบ (Build & Deployment)
+
+### กระบวนการสร้างและเผยแพร่ (Build & Deployment Pipeline)
+
+วางกระบวนการแปลงโค้ดให้เป็นชุดไฟล์ติดตั้งและเผยแพร่ขึ้น Store อย่างเป็นระบบผ่านเครื่องมือของ **Expo Application Services (EAS)** เพื่อควบคุมคุณภาพตั้งแต่การตรวจสอบโค้ด การทดสอบภายใน ไปจนถึงการส่งมอบสู่ผู้ใช้งานจริงทั้งบน **Apple App Store** และ **Google Play Store**:
+
+- **Code Quality & Config:** ตรวจสอบความถูกต้องของ Source Code ผ่าน **Lint & Testing** และเตรียมค่าตั้งค่าแพลตฟอร์มผ่าน **Expo Config**
+- **Platform Build:** ใช้ **EAS Build** แปลงโค้ดเป็นไฟล์ติดตั้งแยกตามระบบปฏิบัติการ ได้แก่ **APK / AAB** (Android) และ **IPA** (iOS)
+- **Testing & Approval:** นำไฟล์ติดตั้งเข้าสู่ **Internal Testing** เพื่อทดสอบบนอุปกรณ์จริงและผ่านการอนุมัติ (**Release Approval**)
+- **Store Deployment:** ใช้ **EAS Submit** อัปโหลดไฟล์ที่ผ่านการอนุมัติขึ้นสู่ **Google Play** และ **App Store** เป็น **Product Release**
+
+![Build & Deployment Pipeline](/images/projects/ezview-lite/diagrams/build-deployment-pipeline.webp)
+
+### การตรวจสอบคุณภาพและทดสอบบนเครื่อง (Quality Checks & Local Testing)
+
+กำหนดสคริปต์มาตรฐานใน `package.json` สำหรับขั้นตอน **Lint & Testing** เพื่อตรวจสอบความถูกต้องของ TypeScript, มาตรฐานโค้ด ESLint และการรันทดสอบบน Emulator หรืออุปกรณ์จริงก่อนนำโค้ดเข้าสู่กระบวนการ Build:
+
+```json
+{
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit"
+  }
+}
+```
+
+```shell
+# Run static type-checking and ESLint
+npm run typecheck
+npm run lint
+
+# Start Expo dev server or build for testing
+npx expo start --dev-client
+npx expo run:android
+npx expo run:ios
+```
+
+### การตั้งค่าแพลตฟอร์มและสิทธิ์การเข้าถึง (Platform Configuration)
+
+กำหนดชื่อแพ็กเกจ (Bundle ID / Package Name) และระบุคำอธิบายการขอสิทธิ์เข้าถึงฮาร์ดแวร์และข้อมูลสำหรับทั้ง iOS และ Android ผ่าน `app.json` เพื่อเตรียมความพร้อมในขั้น **Expo Config**:
+
+```json
+{
+  "expo": {
+    "ios": {
+      "bundleIdentifier": "com.example.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "",
+        "NSLocationWhenInUseUsageDescription": "",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.example.app",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO",
+        "INTERNET"
+      ]
+    }
+  }
+}
+```
+
+### โปรไฟล์การ Build แยกตามสภาพแวดล้อม (Environment Build Profiles)
+
+ตั้งค่า `eas.json` เพื่อแยกโปรไฟล์การ Build ออกเป็น 3 ระดับตามจุดประสงค์การใช้งาน ได้แก่ `development` สำหรับดีบักบนเครื่อง, `preview` สำหรับสร้างไฟล์ติดตั้งภายใน (`.apk`) เพื่อส่งเข้าขั้น **Internal Testing** และ `production` สำหรับออกไฟล์ Release ที่พร้อมส่งขึ้น Store:
+
+```json
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "autoIncrement": true
+    }
+  }
+}
+```
+
+### คำสั่งสร้างและส่งมอบแอปพลิเคชัน (EAS Build & Submission Workflow)
+
+ใช้ชุดคำสั่งผ่าน **EAS CLI** เพื่อขับเคลื่อน Pipeline ตั้งแต่การสร้างไฟล์ Build ในขั้น **EAS Build** ไปจนถึงการส่งไฟล์ขึ้น Store อัตโนมัติในขั้น **EAS Submit**:
+
+```shell
+# Build development client for local debugging
+eas build --profile development --platform all
+
+# Build internal preview artifacts (APK) for QA testing
+eas build --profile preview --platform android
+eas build --profile preview --platform ios
+
+# Build production release (AAB / IPA)
+eas build --profile production --platform all
+
+# Submit production builds to App Store & Google Play
+eas submit --platform ios --latest
+eas submit --platform android --latest
+```
+
+## บทสรุป (Conclusion)
+
+### ผลลัพธ์ (Outcomes)
+
+- **สถาปัตยกรรมข้ามแพลตฟอร์มที่ยืดหยุ่น (Cross-Platform Client Architecture):** ส่งมอบแอปพลิเคชันสำหรับทั้ง iOS และ Android ที่แยกขอบเขตการทำงาน (Feature Boundaries) อย่างชัดเจน ครอบคลุมตั้งแต่ระบบยืนยันตัวตน การลงทะเบียนผู้ใช้ การคัดกรองข้อมูลรถ การติดตามพิกัด GPS แบบ Real-time และแบบประวัติเส้นทาง
+- **โมดูลมาตรฐานที่นำกลับมาใช้ซ้ำได้ (Reusable Custom Modules):** ส่งมอบชุดโมดูลเฉพาะทาง (`<Map>`, `<List>`, `<Timeline>`, `<MultiStep>`, `<OtpModal>`) ที่ออกแบบด้วย Compound Pattern และ TypeScript Generics ช่วยลดความซ้ำซ้อนของโค้ดและย่นระยะเวลาในการพัฒนาฟีเจอร์ใหม่ในอนาคต
+- **กระบวนการส่งมอบแยกตามสภาพแวดล้อม (Environment-Specific Delivery):** วางมาตรฐานการ Build และ Distribution ผ่าน EAS แยกตามสภาพแวดล้อมการทำงาน ทำให้เวอร์ชัน Preview สำหรับทดสอบและเวอร์ชัน Production ที่ส่งขึ้น App Store และ Google Play มี Artifact และกระบวนการส่งมอบที่ชัดเจน
+
+### สิ่งที่ได้เรียนรู้ (Key Takeaways)
+
+- **ข้อจำกัดของ Native Map Marker และป้ายกำกับ:** `react-native-maps` จำกัดขนาดพื้นที่ของ `Marker` ทำให้ใส่ข้อความยาวอย่างป้ายทะเบียนรถไม่ได้ (ข้อความจะถูกตัดทิ้ง) และหากสร้างป้ายลอย (Overlay) แยกต่างหากเพื่อขยับตามตำแหน่งรถ ป้ายจะเคลื่อนที่กระตุกเป็นจังหวะไม่ลื่นไหลตามการเลื่อนแผนที่ สุดท้ายจึงตัดสินใจนำป้ายทะเบียนออกจาก `Marker` เพื่อแก้ปัญหาด้านประสิทธิภาพและความลื่นไหล
+- **การเพิ่มประสิทธิภาพแผนที่และข้อมูลเชิงพื้นที่:** บนอุปกรณ์รุ่นเก่า การเลื่อนแผนที่ที่มี `Marker` จำนวนมาก (เช่น ในหน้า Trip History) อาจเกิดอาการหน่วง จึงแก้ปัญหาด้วยการทำ Viewport Bounding เพื่อเรนเดอร์เฉพาะ `Marker` ที่อยู่ในกรอบหน้าจอ ควบคู่กับการทำ Marker Clustering เพื่อลดภาระการประมวลผล
+- **การปรับแต่งประสิทธิภาพรายการข้อมูลขนาดใหญ่ (Virtualized List Tuning):** การแสดงผลรายการข้อมูลขนาดใหญ่จำเป็นต้องใช้ `VirtualizedList` แต่การพึ่งพาค่าเริ่มต้นเพียงอย่างเดียวยังไม่เพียงพอเมื่อข้อมูลมีจำนวนมาก จึงต้องปรับแต่งการเรนเดอร์ (เช่น `windowSize`, `initialNumToRender`, `removeClippedSubviews`) เพื่อลดอาการกระตุกระหว่างเลื่อนดูข้อมูล
+- **ความสม่ำเสมอของการแสดงผลข้ามอุปกรณ์:** การแสดงผล Gradient และสีบนหน้าจอ iOS และ Android มีความคลาดเคลื่อนต่างกัน รวมถึงบางอุปกรณ์ไม่รองรับการไล่สี ทำให้ตัวอักษรจมกลืนไปกับพื้นหลัง ซึ่งปัญหาเหล่านี้ไม่ปรากฏบน Emulator จึงจำเป็นต้องทดสอบบน Physical Devices หลากหลายรุ่นควบคู่กับการกำหนดสีสำรอง (Fallback) และปรับจุด Stop ของ Gradient ให้ลงตัวที่สุด
+- **การประยุกต์ใช้ Recursive UI Patterns:** การพัฒนาโมดูลที่มีโครงสร้างซ้อนกันหลายระดับอย่าง Tree View ทำให้เห็นว่าแนวคิดแบบ Recursive Function สามารถนำมาประยุกต์ใช้กับงานออกแบบ UI ได้อย่างลงตัว ช่วยให้โมดูลรองรับข้อมูลที่มีลำดับชั้นซับซ้อนและยืดหยุ่นได้ไม่จำกัด
+
+## ลิงก์และข้อมูลที่เกี่ยวข้อง (Links & Resources)
+
+  - [App Store](https://apps.apple.com/th/app/ezview-lite/id6739530695): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ iOS และ iPadOS
+  - [Google Play](https://play.google.com/store/apps/details?id=asia.ezviewlite.mobile): แอปพลิเคชันเวอร์ชันใช้งานจริงสำหรับระบบปฏิบัติการ Android
