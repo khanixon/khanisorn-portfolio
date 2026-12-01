@@ -13,7 +13,7 @@ const person: Person = {
     "AI Workflow Builder",
   ],
   avatar: "/images/avatar.jpg", // Make sure this image exists
-  email: "leo.knitz@gmail.com",
+  email: "khanixon@gmail.com",
   phone: "063-516-7320",
   website: "https://khanisorn.me",
   address: "อ.เมือง จ.หนองคาย",
@@ -29,15 +29,27 @@ const newsletter: Newsletter = {
 
 const social: Social = [
   {
+    name: "LINE",
+    icon: "line",
+    link: "https://line.me/ti/p/~leobeer003",
+    essential: true,
+  },
+  {
+    name: "Facebook",
+    icon: "facebook",
+    link: "https://web.facebook.com/khanisorn2104/",
+    essential: true,
+  },
+  {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/khanixon", // Ensure this is correct
+    link: "https://github.com/khanixon",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://linkedin.com/in/khanisorn", // Update to actual linkedin if different
+    link: "https://linkedin.com/in/khanisorn-chanprom-6407271a2",
     essential: true,
   },
   {
@@ -51,7 +63,7 @@ const social: Social = [
 const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
-  label: "About Me",
+  label: "เกี่ยวกับฉัน",
   title: `${person.name}'s Portfolio`,
   description: `Full-stack Developer with 3+ years experience in Backend, DevOps & Cross-platform Development`,
 
@@ -69,7 +81,7 @@ const home: Home = {
 
   intro: {
     display: true,
-    title: "Introduction",
+    title: "แนะนำตัว",
     description: (
       <>
         Full-stack Developer ประสบการณ์กว่า 3 ปี ในอุตสาหกรรม Logistics และ Automotive
@@ -89,7 +101,7 @@ const home: Home = {
 
   work: {
     display: true,
-    title: "Work Experience",
+    title: "ประสบการณ์ทำงาน",
     experiences: [
       {
         company: "Freelance",
@@ -149,7 +161,7 @@ const home: Home = {
 
   studies: {
     display: true,
-    title: "Education",
+    title: "การศึกษา",
     institutions: [
       {
         name: "มหาวิทยาลัยราชภัฏอุดรธานี",
@@ -164,12 +176,12 @@ const home: Home = {
 
   projects: {
     display: true,
-    title: "Projects",
+    title: "โปรเจกต์",
   },
 
   technical: {
     display: true,
-    title: "Skills",
+    title: "ทักษะ",
     skills: [
       {
         title: "Programming",
@@ -248,7 +260,7 @@ const home: Home = {
 
   softSkills: {
     display: true,
-    title: "Soft Skills",
+    title: "ทักษะการทำงาน",
     skills: [
       {
         title: "Self-Directed",
@@ -280,41 +292,41 @@ const home: Home = {
 
 const projects: Projects = {
   path: "/projects",
-  label: "Projects",
-  title: `Khanisorn's Projects`,
+  label: "โปรเจกต์",
+  title: `โปรเจกต์ทั้งหมด`,
   description: `Projects and case studies by ${person.name}`,
 };
 
 const blog: Blog = {
   path: "/blog",
-  label: "Blog",
+  label: "บทความ",
   title: "Tech Notes & Blog",
   description: `Articles and notes by ${person.name}`,
 };
 
 const contact = {
   path: "/contact",
-  label: "Contact",
+  label: "ติดต่อ",
   title: `Connect with ${person.name}`,
   description: `Links and contact info for ${person.name}`,
   links: [
     {
       name: "Email Me",
-      description: "leo.knitz@gmail.com",
-      link: "mailto:leo.knitz@gmail.com",
+      description: "khanixon@gmail.com",
+      link: "mailto:khanixon@gmail.com",
       icon: "email",
     },
     {
-      name: "LinkedIn",
-      description: "Connect professionally",
-      link: "https://linkedin.com/in/khanisorn",
-      icon: "linkedin",
+      name: "LINE",
+      description: "@leobeer003",
+      link: "https://line.me/ti/p/~leobeer003",
+      icon: "line",
     },
     {
-      name: "GitHub",
-      description: "View my open-source work",
-      link: "https://github.com/khanixon",
-      icon: "github",
+      name: "Facebook",
+      description: "Khanisorn Chanprom",
+      link: "https://web.facebook.com/khanisorn2104/",
+      icon: "facebook",
     },
   ],
 };

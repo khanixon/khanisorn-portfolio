@@ -21,6 +21,7 @@ interface ProjectCardProps {
   link: string;
   googlePlay?: string;
   appStore?: string;
+  links?: { label: string; url: string }[];
   subpages?: { title: string; href: string }[];
   readCaseStudyLabel?: string;
   viewProjectLabel?: string;
@@ -36,6 +37,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   link,
   googlePlay,
   appStore,
+  links = [],
   subpages,
   readCaseStudyLabel = "Read case study",
   viewProjectLabel = "View project",
@@ -82,32 +84,47 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   <Text variant="body-default-s">{readCaseStudyLabel}</Text>
                 </SmartLink>
               )}
-              {link && (
-                <SmartLink
-                  suffixIcon="arrowUpRightFromSquare"
-                  style={{ margin: "0", width: "fit-content" }}
-                  href={link}
-                >
-                  <Text variant="body-default-s">{viewProjectLabel}</Text>
-                </SmartLink>
-              )}
-              {googlePlay && (
-                <SmartLink
-                  suffixIcon="arrowUpRightFromSquare"
-                  style={{ margin: "0", width: "fit-content" }}
-                  href={googlePlay}
-                >
-                  <Text variant="body-default-s">Google Play</Text>
-                </SmartLink>
-              )}
-              {appStore && (
-                <SmartLink
-                  suffixIcon="arrowUpRightFromSquare"
-                  style={{ margin: "0", width: "fit-content" }}
-                  href={appStore}
-                >
-                  <Text variant="body-default-s">App Store</Text>
-                </SmartLink>
+              {links.length > 0 ? (
+                links.map((item, idx) => (
+                  <SmartLink
+                    key={idx}
+                    suffixIcon="arrowUpRightFromSquare"
+                    style={{ margin: "0", width: "fit-content" }}
+                    href={item.url}
+                  >
+                    <Text variant="body-default-s">{item.label}</Text>
+                  </SmartLink>
+                ))
+              ) : (
+                <>
+                  {link && (
+                    <SmartLink
+                      suffixIcon="arrowUpRightFromSquare"
+                      style={{ margin: "0", width: "fit-content" }}
+                      href={link}
+                    >
+                      <Text variant="body-default-s">{viewProjectLabel}</Text>
+                    </SmartLink>
+                  )}
+                  {googlePlay && (
+                    <SmartLink
+                      suffixIcon="arrowUpRightFromSquare"
+                      style={{ margin: "0", width: "fit-content" }}
+                      href={googlePlay}
+                    >
+                      <Text variant="body-default-s">Google Play</Text>
+                    </SmartLink>
+                  )}
+                  {appStore && (
+                    <SmartLink
+                      suffixIcon="arrowUpRightFromSquare"
+                      style={{ margin: "0", width: "fit-content" }}
+                      href={appStore}
+                    >
+                      <Text variant="body-default-s">App Store</Text>
+                    </SmartLink>
+                  )}
+                </>
               )}
             </Flex>
           </Column>

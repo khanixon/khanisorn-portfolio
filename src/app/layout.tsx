@@ -68,6 +68,11 @@ export default async function RootLayout({
                     "viz-style": dataStyle.variant,
                   })};
                   
+                  // Clear stale style overrides in localStorage so config.ts stays authoritative
+                  Object.keys(config).forEach(function(key) {
+                    localStorage.removeItem('data-' + key);
+                  });
+
                   // Apply default values from config (only theme dark/light is persisted in localStorage)
                   Object.entries(config).forEach(([key, value]) => {
                     root.setAttribute('data-' + key, value);
@@ -111,12 +116,12 @@ export default async function RootLayout({
               top: 0,
               left: 0,
               right: 0,
-              height: "560px",
+              height: "480px",
               overflow: "hidden",
               maskImage:
-                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 20%, rgba(0, 0, 0, 0.2) 44%, rgba(0, 0, 0, 0) 68%)",
+                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 20%, rgba(0, 0, 0, 0.2) 44%, rgba(0, 0, 0, 0) 68%)",
+                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
               pointerEvents: "none",
               zIndex: 0,
             }}
@@ -125,10 +130,70 @@ export default async function RootLayout({
               style={{
                 width: "100%",
                 height: "100%",
-                backgroundImage: "url('/images/banner/home-banner.jpeg')",
+                backgroundImage: "var(--hero-bg-image)",
                 backgroundSize: "cover",
-                backgroundPosition: "center center",
-                opacity: 0.9,
+                backgroundPosition: "center top",
+                opacity: 0.85,
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: "var(--hero-bg-image)",
+                backgroundSize: "cover",
+                backgroundPosition: "center top",
+                filter: "blur(18px)",
+                transform: "scale(1.08)",
+                opacity: 0.8,
+                maskImage:
+                  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
+              }}
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: "480px",
+              overflow: "hidden",
+              maskImage:
+                "linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
+              WebkitMaskImage:
+                "linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
+              pointerEvents: "none",
+              zIndex: 0,
+            }}
+          >
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                backgroundImage: "var(--hero-bg-image)",
+                backgroundSize: "cover",
+                backgroundPosition: "center bottom",
+                opacity: 0.85,
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: "var(--hero-bg-image)",
+                backgroundSize: "cover",
+                backgroundPosition: "center bottom",
+                filter: "blur(18px)",
+                transform: "scale(1.08)",
+                opacity: 0.8,
+                maskImage:
+                  "linear-gradient(to top, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
+                WebkitMaskImage:
+                  "linear-gradient(to top, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
               }}
             />
           </div>
@@ -182,7 +247,7 @@ export default async function RootLayout({
             padding="l"
             horizontal="center"
             flex={1}
-            style={{ paddingTop: "260px" }}
+            className="main-content-shell"
           >
             <Flex horizontal="center" fillWidth minHeight="0">
               <RouteGuard>{children}</RouteGuard>

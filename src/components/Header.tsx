@@ -1,6 +1,6 @@
 "use client";
 
-import { Fade, Line, Row, ToggleButton } from "@once-ui-system/core";
+import { Icon, Line, Row, Text, ToggleButton } from "@once-ui-system/core";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -65,21 +65,11 @@ export const Header = () => {
 
   return (
     <>
-      <Fade s={{ hide: true }} fillWidth position="fixed" height="80" zIndex={9} />
-      <Fade
-        hide
-        s={{ hide: false }}
-        fillWidth
-        position="fixed"
-        bottom="0"
-        to="top"
-        height="80"
-        zIndex={9}
-      />
       <Row
         fitHeight
         className={styles.position}
         position="sticky"
+        top="16"
         as="header"
         zIndex={9}
         fillWidth
@@ -88,30 +78,36 @@ export const Header = () => {
         data-border="rounded"
         s={{
           position: "fixed",
+          style: { top: "auto" },
         }}
       >
         <Row fillWidth horizontal="center">
           <Row
-            background="page"
-            border="neutral-alpha-weak"
+            background="surface"
+            border="neutral-alpha-medium"
             radius="m-4"
-            shadow="l"
             padding="4"
             horizontal="center"
             zIndex={1}
+            className="nav-pill"
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
-                      fillWidth
                       size="l"
-                      prefixIcon="home"
                       href="/"
-                      label={navLabels.home}
                       selected={pathname === "/"}
-                    />
+                      className={`nav-item ${pathname === "/" ? "nav-item-selected" : ""}`}
+                    >
+                      <Row gap="8" vertical="center">
+                        <Icon name="home" size="s" onBackground="neutral-weak" />
+                        <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
+                          {navLabels.home}
+                        </Text>
+                      </Row>
+                    </ToggleButton>
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton prefixIcon="home" href="/" size="l" selected={pathname === "/"} />
@@ -123,13 +119,18 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
-                      fillWidth
                       size="l"
-                      prefixIcon="grid"
                       href="/projects"
-                      label={navLabels.projects}
                       selected={pathname.startsWith("/projects")}
-                    />
+                      className={`nav-item ${pathname.startsWith("/projects") ? "nav-item-selected" : ""}`}
+                    >
+                      <Row gap="8" vertical="center">
+                        <Icon name="grid" size="s" onBackground="neutral-weak" />
+                        <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
+                          {navLabels.projects}
+                        </Text>
+                      </Row>
+                    </ToggleButton>
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
@@ -145,13 +146,18 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
-                      fillWidth
                       size="l"
-                      prefixIcon="book"
                       href="/blog"
-                      label={navLabels.blog}
                       selected={pathname.startsWith("/blog")}
-                    />
+                      className={`nav-item ${pathname.startsWith("/blog") ? "nav-item-selected" : ""}`}
+                    >
+                      <Row gap="8" vertical="center">
+                        <Icon name="book" size="s" onBackground="neutral-weak" />
+                        <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
+                          {navLabels.blog}
+                        </Text>
+                      </Row>
+                    </ToggleButton>
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
@@ -167,13 +173,18 @@ export const Header = () => {
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
-                      fillWidth
                       size="l"
-                      prefixIcon="person"
                       href="/contact"
-                      label={navLabels.contact}
                       selected={pathname.startsWith("/contact")}
-                    />
+                      className={`nav-item ${pathname.startsWith("/contact") ? "nav-item-selected" : ""}`}
+                    >
+                      <Row gap="8" vertical="center">
+                        <Icon name="person" size="s" onBackground="neutral-weak" />
+                        <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
+                          {navLabels.contact}
+                        </Text>
+                      </Row>
+                    </ToggleButton>
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton

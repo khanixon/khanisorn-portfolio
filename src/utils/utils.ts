@@ -12,6 +12,7 @@ type Team = {
 type Metadata = {
   title: string;
   subtitle?: string;
+  project_type?: string;
   publishedAt: string;
   summary: string;
   thumbnail?: string;
@@ -24,6 +25,12 @@ type Metadata = {
   link?: string;
   googlePlay?: string;
   appStore?: string;
+  links?: { label: string; url: string }[];
+  internal_links?: { label: string; url: string }[];
+  external_links?: { label: string; url: string }[];
+  platforms?: string[];
+  tools?: string[];
+  roles?: string[];
   featured?: boolean;
   parent?: string;
   order?: number;
@@ -40,6 +47,24 @@ function getMDXFiles(dir: string) {
   return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
 }
 
+function parseLinks(rawLinks: unknown): { label: string; url: string }[] {
+  if (!Array.isArray(rawLinks)) return [];
+  return rawLinks
+    .map((item) => {
+      if (typeof item === "string") {
+        const match = item.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (match) return { label: match[1].trim(), url: match[2].trim() };
+      } else if (item && typeof item === "object" && "label" in item && "url" in item) {
+        return {
+          label: String((item as { label: unknown }).label),
+          url: String((item as { url: unknown }).url),
+        };
+      }
+      return null;
+    })
+    .filter((x): x is { label: string; url: string } => Boolean(x));
+}
+
 function readMDXFile(filePath: string) {
   if (!fs.existsSync(filePath)) {
     notFound();
@@ -48,9 +73,20 @@ function readMDXFile(filePath: string) {
   const rawContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(rawContent);
 
+  const parsedLinks = parseLinks(data.links);
+  const parsedExternalLinks = parseLinks(data.external_links);
+  const externalLinks = parsedExternalLinks.length > 0 ? parsedExternalLinks : [...parsedLinks];
+  if (externalLinks.length === 0) {
+    if (data.link) externalLinks.push({ label: "View project", url: data.link });
+    if (data.googlePlay) externalLinks.push({ label: "Google Play", url: data.googlePlay });
+    if (data.appStore) externalLinks.push({ label: "App Store", url: data.appStore });
+  }
+  const internalLinks = parseLinks(data.internal_links);
+
   const metadata: Metadata = {
     title: data.title || "",
     subtitle: data.subtitle || "",
+    project_type: data.project_type || "",
     publishedAt: data.publishedAt,
     summary: data.summary || "",
     thumbnail: data.thumbnail || "",
@@ -63,6 +99,12 @@ function readMDXFile(filePath: string) {
     link: data.link || "",
     googlePlay: data.googlePlay || "",
     appStore: data.appStore || "",
+    links: externalLinks,
+    internal_links: internalLinks,
+    external_links: externalLinks,
+    platforms: Array.isArray(data.platforms) ? data.platforms : [],
+    tools: Array.isArray(data.tools) ? data.tools : [],
+    roles: Array.isArray(data.roles) ? data.roles : [],
     featured: data.featured === true,
     parent: data.parent,
     order: data.order,

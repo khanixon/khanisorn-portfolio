@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Column, Flex, Text, Icon } from "@once-ui-system/core";
 import styles from "./home.module.scss";
 
@@ -25,12 +25,41 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
   about,
   label = "On this page",
 }) => {
+  const visibleSections = structure.filter((section) => section.display);
+  const [activeId, setActiveId] = useState<string>(visibleSections[0]?.title || "");
+
+  useEffect(() => {
+    const ids = structure.filter((s) => s.display).map((s) => s.title);
+    if (ids.length === 0) return;
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 140;
+      let current = ids[0];
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= scrollY) {
+            current = id;
+          }
+        }
+      }
+      setActiveId(current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [structure]);
+
   const scrollTo = (id: string, offset: number) => {
     const element = document.getElementById(id);
     if (element) {
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - offset;
 
+      setActiveId(id);
       window.scrollTo({
         top: offsetPosition,
         behavior: "smooth",
@@ -41,7 +70,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
   if (!about.tableOfContent.display) return null;
 
   return (
-    <Column gap="16" fillWidth paddingTop="4">
+    <Column gap="12" fillWidth paddingTop="4">
       <Text
         variant="label-default-xs"
         onBackground="neutral-weak"
@@ -49,19 +78,26 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
       >
         {label}
       </Text>
-      {structure
-        .filter((section) => section.display)
-        .map((section, sectionIndex) => (
+      {visibleSections.map((section, sectionIndex) => {
+        const isActive = activeId === section.title;
+        return (
           <Column key={sectionIndex} gap="12">
             <Flex
-              className={styles.hover}
+              className={`${styles.hover} ${isActive ? styles.active : ""}`}
               gap="12"
               vertical="center"
               style={{ cursor: "pointer" }}
               onClick={() => scrollTo(section.title, 80)}
             >
-              <Icon name={(section.icon as any) || "document"} size="s" onBackground="neutral-weak" />
-              <Text variant="body-strong-s" style={{ color: "var(--link-color)" }}>
+              <Icon
+                name={(section.icon as any) || "document"}
+                size="s"
+                onBackground={isActive ? "brand-weak" : "neutral-weak"}
+              />
+              <Text
+                variant="label-strong-s"
+                onBackground={isActive ? "brand-weak" : "neutral-medium"}
+              >
                 {section.title}
               </Text>
             </Flex>
@@ -83,7 +119,8 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
               </Column>
             )}
           </Column>
-        ))}
+        );
+      })}
     </Column>
   );
 };

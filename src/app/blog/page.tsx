@@ -1,7 +1,6 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
-import { Mailchimp } from "@/components";
-import { Posts } from "@/components/blog/Posts";
-import { baseURL, blog, person, newsletter } from "@/resources";
+import { Column, Heading, Icon, Meta, Row, Schema, SmartLink, Text } from "@once-ui-system/core";
+import { baseURL, blog, getLocalizedContent, person } from "@/resources";
+import { getLocale } from "@/utils/i18n";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -13,33 +12,85 @@ export async function generateMetadata() {
   });
 }
 
-export default function Blog() {
+export default async function Blog() {
+  const locale = await getLocale();
+  const { blog: localizedBlog, ui } = getLocalizedContent(locale);
+
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <Column maxWidth="m" paddingX="m" fillWidth gap="32">
       <Schema
-        as="blogPosting"
+        as="webPage"
         baseURL={baseURL}
-        title={blog.title}
-        description={blog.description}
-        path={blog.path}
-        image={`/api/og/generate?title=${encodeURIComponent(blog.title)}`}
+        title={localizedBlog.title}
+        description={localizedBlog.description}
+        path={localizedBlog.path}
+        image={`/api/og/generate?title=${encodeURIComponent(localizedBlog.title)}`}
         author={{
           name: person.name,
           url: `${baseURL}/blog`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" marginLeft="24">
-        {blog.title}
-      </Heading>
-      <Column fillWidth flex={1} gap="40">
-        <Posts range={[1, 1]} thumbnail />
-        <Posts range={[2, 3]} columns="2" thumbnail direction="column" />
-        <Mailchimp marginBottom="l" />
-        <Heading as="h2" variant="heading-strong-xl" marginLeft="l">
-          Earlier posts
+      <Column fillWidth gap="12">
+        <Heading variant="display-strong-m" onBackground="neutral-strong">
+          {ui.blogPageTitle}
         </Heading>
-        <Posts range={[4]} columns="2" />
+        <Text variant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "42rem" }}>
+          {ui.blogPageSubtitle}
+        </Text>
+        <div
+          style={{
+            width: "100%",
+            height: "1px",
+            background: "var(--neutral-alpha-medium)",
+            marginTop: "8px",
+          }}
+        />
+      </Column>
+
+      <Column
+        fillWidth
+        paddingBottom="16"
+        horizontal="center"
+        align="center"
+        gap="20"
+      >
+        <div style={{ width: "240px", maxWidth: "100%" }}>
+          <img
+            src="/images/illustrations/maintenance-status.jpeg"
+            alt={ui.blogComingSoonTitle}
+            style={{
+              width: "100%",
+              height: "auto",
+              display: "block",
+              borderRadius: "var(--radius-m)",
+            }}
+          />
+        </div>
+
+        <Column gap="8" horizontal="center" align="center" style={{ maxWidth: "34rem" }}>
+          <Heading variant="display-strong-xs" onBackground="neutral-strong" align="center">
+            {ui.blogComingSoonTitle}
+          </Heading>
+          <Text
+            variant="body-default-m"
+            onBackground="neutral-medium"
+            align="center"
+            style={{ lineHeight: "1.65" }}
+          >
+            {ui.blogComingSoonDescription}
+          </Text>
+        </Column>
+
+        <Row gap="12" wrap horizontal="center" paddingTop="4">
+          <SmartLink href="/" unstyled className="card-link-btn">
+            <Text variant="label-strong-s">{ui.backToHomeCta}</Text>
+          </SmartLink>
+          <SmartLink href="/projects" unstyled className="card-link-btn">
+            <Text variant="label-strong-s">{ui.viewAllProjects}</Text>
+            <Icon name="arrowRight" size="xs" />
+          </SmartLink>
+        </Row>
       </Column>
     </Column>
   );

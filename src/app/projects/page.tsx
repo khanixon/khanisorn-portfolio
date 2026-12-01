@@ -1,4 +1,4 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
 import { ProjectsExplorer } from "@/components";
 import { getLocalizedProjects } from "@/utils/utils";
 import { getLocale } from "@/utils/i18n";
@@ -24,7 +24,7 @@ export default async function Projects() {
   });
 
   return (
-    <Column maxWidth="m" paddingTop="24" fillWidth>
+    <Column maxWidth="m" paddingX="m" fillWidth gap="32">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -38,9 +38,22 @@ export default async function Projects() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        {localizedProjects.title}
-      </Heading>
+      <Column fillWidth gap="12">
+        <Heading variant="display-strong-m" onBackground="neutral-strong">
+          {localizedProjects.title}
+        </Heading>
+        <Text variant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "42rem" }}>
+          {ui.projectsPageSubtitle}
+        </Text>
+        <div
+          style={{
+            width: "100%",
+            height: "1px",
+            background: "var(--neutral-alpha-medium)",
+            marginTop: "8px",
+          }}
+        />
+      </Column>
       <ProjectsExplorer allProjects={sortedProjects} ui={ui} />
     </Column>
   );

@@ -136,7 +136,9 @@ export default async function Project({
               </SmartLink>
               <Text>/</Text>
               <SmartLink href="/projects">
-                <Text variant="label-strong-m">Mobile Application</Text>
+                <Text variant="label-strong-m">
+                  {post.metadata.project_type || post.metadata.subtitle || "Mobile App"}
+                </Text>
               </SmartLink>
               <Text>/</Text>
               <Text variant="label-strong-m">Overview</Text>

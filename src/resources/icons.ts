@@ -21,6 +21,8 @@ import {
   HiOutlineCodeBracket,
   HiOutlineBriefcase,
   HiOutlineAcademicCap,
+  HiOutlineCheckCircle,
+  HiMagnifyingGlass,
 } from "react-icons/hi2";
 
 import {
@@ -44,7 +46,7 @@ import {
   SiSupabase,
 } from "react-icons/si";
 
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
+import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, FaLine } from "react-icons/fa6";
 
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
@@ -77,6 +79,8 @@ export const iconLibrary: Record<string, IconType> = {
   phone: HiOutlinePhone,
   mapPin: HiOutlineMapPin,
   sparkles: HiOutlineSparkles,
+  checkCircle: HiOutlineCheckCircle,
+  search: HiMagnifyingGlass,
   javascript: SiJavascript,
   typescript: SiTypescript,
   nextjs: SiNextdotjs,
@@ -93,6 +97,7 @@ export const iconLibrary: Record<string, IconType> = {
   reddit: FaReddit,
   telegram: FaTelegram,
   instagram: FaInstagram,
+  line: FaLine,
 };
 
 export type IconLibrary = typeof iconLibrary;

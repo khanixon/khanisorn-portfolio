@@ -46,6 +46,7 @@ export function ProjectList({ range, exclude, locale = "th" }: ProjectListProps)
           link={post.metadata.link || ""}
           googlePlay={post.metadata.googlePlay || ""}
           appStore={post.metadata.appStore || ""}
+          links={post.metadata.links || []}
         />
       ))}
     </Column>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleButton, useTheme } from "@once-ui-system/core";
+import { IconButton, useTheme } from "@once-ui-system/core";
 
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -24,11 +24,13 @@ export const ThemeToggle: React.FC = () => {
   const nextTheme = currentTheme === "light" ? "dark" : "light";
 
   return (
-    <ToggleButton
+    <IconButton
       size="l"
-      prefixIcon={icon}
+      variant="ghost"
+      icon={icon}
       onClick={() => setTheme(nextTheme)}
       aria-label={`Switch to ${nextTheme} mode`}
+      style={{ borderRadius: "999px" }}
     />
   );
 };

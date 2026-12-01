@@ -1,5 +1,8 @@
-import { Column, Flex, Heading, Text, Button, IconButton, Meta, Schema, Row } from "@once-ui-system/core";
-import { baseURL, contact, person } from "@/resources";
+import fs from "node:fs";
+import path from "node:path";
+import { Column, Heading, Icon, Meta, Row, Schema, SmartLink, Text } from "@once-ui-system/core";
+import { baseURL, contact, getLocalizedContent, person } from "@/resources";
+import { getLocale } from "@/utils/i18n";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -11,46 +14,169 @@ export async function generateMetadata() {
   });
 }
 
-export default function Contact() {
+function getContactIllustrationSrc(): string {
+  const candidates = [
+    "/images/illustrations/contact-phone.jpeg",
+    "/images/illustrations/contact-phone.jpg",
+    "/images/illustrations/contact-phone.png",
+    "/images/illustrations/contact-phone.webp",
+  ];
+  for (const relPath of candidates) {
+    const absPath = path.join(process.cwd(), "public", relPath);
+    if (fs.existsSync(absPath)) {
+      return relPath;
+    }
+  }
+  return "/images/illustrations/processing-status.jpeg";
+}
+
+export default async function Contact() {
+  const locale = await getLocale();
+  const { contact: localizedContact, ui } = getLocalizedContent(locale);
+  const illustrationSrc = getContactIllustrationSrc();
+
+  const phoneDigits = (person.phone ?? "").replace(/-/g, "");
+
+  const channels = [
+    ...(person.phone
+      ? [
+          {
+            name: ui.contactPhoneLabel,
+            description: person.phone,
+            link: `tel:${phoneDigits}`,
+            icon: "phone" as const,
+          },
+        ]
+      : []),
+    ...localizedContact.links,
+  ];
+
   return (
-    <Column maxWidth="m" paddingTop="24" fillWidth>
+    <Column maxWidth="m" paddingX="m" fillWidth gap="32">
       <Schema
         as="webPage"
         baseURL={baseURL}
-        title={contact.title}
-        description={contact.description}
-        path={contact.path}
-        image={`/api/og/generate?title=${encodeURIComponent(contact.title)}`}
+        title={localizedContact.title}
+        description={localizedContact.description}
+        path={localizedContact.path}
+        image={`/api/og/generate?title=${encodeURIComponent(localizedContact.title)}`}
         author={{
           name: person.name,
-          url: `${baseURL}${contact.path}`,
+          url: `${baseURL}${localizedContact.path}`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        {contact.title}
-      </Heading>
-      
-      <Flex direction="column" gap="24" paddingX="l" fillWidth>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center" marginBottom="32">
-          Feel free to reach out for collaborations or just a friendly hello.
+
+      {/* Page Header */}
+      <Column fillWidth gap="12">
+        <Heading variant="display-strong-m" onBackground="neutral-strong">
+          {ui.contactPageTitle}
+        </Heading>
+
+        <Text
+          variant="body-default-m"
+          onBackground="neutral-medium"
+          style={{ lineHeight: "1.6", maxWidth: "42rem" }}
+        >
+          {ui.contactPageSubtitle}
         </Text>
 
-        <Flex gap="16" wrap horizontal="center">
-          {contact.links.map((link) => (
-            <Button
-              key={link.name}
-              href={link.link}
-              prefixIcon={link.icon}
-              label={link.name}
-              size="l"
-              variant="secondary"
-            />
-          ))}
-        </Flex>
+        <Row gap="16" wrap vertical="center" paddingTop="4">
+          <Row gap="8" vertical="center">
+            <Icon name="mapPin" size="xs" onBackground="neutral-weak" />
+            <Text variant="label-default-s" onBackground="neutral-weak">
+              {ui.contactLocationValue}
+            </Text>
+          </Row>
+          <Row gap="8" vertical="center">
+            <Icon name="globe" size="xs" onBackground="neutral-weak" />
+            <Text variant="label-default-s" onBackground="neutral-weak">
+              {person.location} (GMT+7)
+            </Text>
+          </Row>
+        </Row>
 
-      </Flex>
+        <div
+          style={{
+            width: "100%",
+            height: "1px",
+            background: "var(--neutral-alpha-medium)",
+            marginTop: "8px",
+          }}
+        />
+      </Column>
+
+      {/* Minimal Channel List + Right Illustration Slot */}
+      <Row fillWidth gap="32" wrap vertical="center">
+        <Column fillWidth gap="0" style={{ flex: "1 1 320px" }}>
+          {channels.map((item, index) => (
+            <SmartLink
+              key={item.name}
+              href={item.link}
+              unstyled
+              className="contact-row-link"
+              style={{
+                width: "100%",
+                textDecoration: "none",
+                borderBottom:
+                  index < channels.length - 1
+                    ? "1px solid var(--neutral-alpha-weak)"
+                    : "none",
+              }}
+            >
+              <Row
+                fillWidth
+                paddingY="16"
+                paddingX="12"
+                horizontal="between"
+                vertical="center"
+                gap="16"
+                className="contact-row-content"
+              >
+                <Row gap="16" vertical="center">
+                  <span className="contact-row-accent">
+                    <Icon name={item.icon} size="s" onBackground="neutral-strong" />
+                  </span>
+                  <Column gap="2">
+                    <Text
+                      variant="heading-strong-s"
+                      onBackground="neutral-strong"
+                      className="contact-row-accent"
+                    >
+                      {item.name}
+                    </Text>
+                    <Text variant="body-default-s" onBackground="neutral-weak">
+                      {item.description}
+                    </Text>
+                  </Column>
+                </Row>
+                <span className="contact-row-arrow">
+                  <Icon name="arrowUpRight" size="xs" onBackground="neutral-weak" />
+                </span>
+              </Row>
+            </SmartLink>
+          ))}
+        </Column>
+
+        {illustrationSrc && (
+          <Column
+            horizontal="center"
+            align="center"
+            style={{ width: "240px", maxWidth: "100%", flexShrink: 0 }}
+          >
+            <img
+              src={illustrationSrc}
+              alt={ui.contactPageTitle}
+              style={{
+                width: "100%",
+                height: "auto",
+                display: "block",
+                borderRadius: "var(--radius-m)",
+              }}
+            />
+          </Column>
+        )}
+      </Row>
     </Column>
   );
 }
-

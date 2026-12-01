@@ -19,6 +19,7 @@ import TableOfContents from "@/components/home/TableOfContents";
 import styles from "@/components/home/home.module.scss";
 import { getLocalizedProjects } from "@/utils/utils";
 import { getLocale } from "@/utils/i18n";
+import Link from "next/link";
 import React from "react";
 
 export async function generateMetadata() {
@@ -44,7 +45,7 @@ function SectionHeader({
   return (
     <Column fillWidth gap="12" marginBottom="m">
       <Row fillWidth horizontal="between" vertical="center" wrap gap="12">
-        <Heading as="h2" id={id} variant="display-strong-s">
+        <Heading as="h2" id={id} variant="display-strong-xs">
           {title}
         </Heading>
         {rightSlot}
@@ -106,13 +107,17 @@ export default async function Home() {
   const { home, ui } = getLocalizedContent(locale);
   const allProjects = getLocalizedProjects(locale);
   const featuredProjects = allProjects
-    .filter((post) => !post.metadata.parent && post.content.trim().length > 0)
-    .sort((a, b) => {
-      if (a.metadata.featured && !b.metadata.featured) return -1;
-      if (!a.metadata.featured && b.metadata.featured) return 1;
-      return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
-    })
-    .slice(0, 4);
+    .filter(
+      (post) =>
+        !post.metadata.parent &&
+        post.metadata.featured === true &&
+        post.content.trim().length > 0,
+    )
+    .sort(
+      (a, b) =>
+        new Date(b.metadata.publishedAt).getTime() -
+        new Date(a.metadata.publishedAt).getTime(),
+    );
 
   const structure = [
     {
@@ -167,30 +172,26 @@ export default async function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Row fillWidth s={{ direction: "column" }} horizontal="center">
+      <Row fillWidth className="profile-main-row" s={{ direction: "column" }} horizontal="center">
         {home.avatar.display && (
           <Column
-            className={styles.avatar}
-            top="64"
+            className={`${styles.avatar} profile-sidebar-col`}
             position="sticky"
-            s={{ position: "relative", style: { top: "auto" } }}
-            xs={{ style: { top: "auto" } }}
-            style={{ maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}
-            minWidth={14}
+            fitHeight
+            style={{ top: "96px", alignSelf: "flex-start", width: "320px", flexShrink: 0 }}
+            s={{ position: "relative", style: { top: "auto", width: "100%", minWidth: 0 } }}
+            xs={{ style: { top: "auto", width: "100%", minWidth: 0 } }}
             paddingX="m"
             paddingBottom="xl"
             gap="m"
-            flex={3}
             horizontal="center"
           >
             <Column
               fillWidth
               radius="l"
+              background="surface"
               border="neutral-alpha-medium"
-              style={{
-                background: "transparent",
-                overflow: "hidden",
-              }}
+              className="sidebar-window"
             >
               {/* macOS Window Title Bar */}
               <Row
@@ -233,7 +234,7 @@ export default async function Home() {
                   />
                 </Row>
                 <Text variant="label-default-xs" onBackground="neutral-weak">
-                  ~/about
+                  ~/khanisorn-profile
                 </Text>
               </Row>
 
@@ -246,57 +247,142 @@ export default async function Home() {
                     border: "1px solid var(--neutral-alpha-medium)",
                   }}
                 />
-                <Column fillWidth gap="12" paddingTop="4">
-                  {person.email && (
-                    <Row gap="12" vertical="center">
-                      <Icon onBackground="neutral-weak" name="email" size="s" />
-                      <SmartLink
-                        href={`mailto:${person.email}`}
-                        style={{ color: "var(--link-color)", cursor: "pointer" }}
-                      >
-                        <Text variant="body-default-s">{person.email}</Text>
-                      </SmartLink>
+                {/* Mobile-only Name, Role & Role Chips inside Profile Card */}
+                <Column hide s={{ hide: false }} fillWidth horizontal="center" gap="8">
+                  <Heading variant="display-strong-s" align="center">
+                    {person.name}
+                  </Heading>
+                  <Text variant="display-default-xs" onBackground="brand-weak" align="center">
+                    {person.role}
+                  </Text>
+                  {person.roles && person.roles.length > 0 && (
+                    <Row
+                      paddingTop="8"
+                      gap="8"
+                      wrap
+                      horizontal="center"
+                      fillWidth
+                      data-border="rounded"
+                    >
+                      {person.roles.map((role, index) => (
+                        <Tag
+                          key={index}
+                          size="l"
+                          radius="full"
+                          paddingX="16"
+                          paddingY="8"
+                          background="surface"
+                          border="neutral-alpha-medium"
+                        >
+                          {role}
+                        </Tag>
+                      ))}
                     </Row>
                   )}
-                  {person.phone && (
+                </Column>
+                <Row
+                  fillWidth
+                  paddingY="8"
+                  vertical="center"
+                  style={{
+                    borderTop: "1px solid var(--neutral-alpha-medium)",
+                    borderBottom: "1px solid var(--neutral-alpha-medium)",
+                  }}
+                >
+                  <Column flex={1} horizontal="center" gap="2">
+                    <Text variant="heading-strong-s" onBackground="neutral-strong">
+                      4+
+                    </Text>
+                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                      {ui.yearsExpLabel}
+                    </Text>
+                  </Column>
+                  <div
+                    style={{
+                      width: "1px",
+                      height: "28px",
+                      background: "var(--neutral-alpha-medium)",
+                    }}
+                  />
+                  <Column flex={1} horizontal="center" gap="2">
+                    <Text variant="heading-strong-s" onBackground="neutral-strong">
+                      {allProjects.length}
+                    </Text>
+                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                      {ui.projectsCountLabel}
+                    </Text>
+                  </Column>
+                </Row>
+                <div className="profile-contact-layout">
+                  <div className="profile-contact-info">
                     <Row gap="12" vertical="center">
-                      <Icon onBackground="neutral-weak" name="phone" size="s" />
-                      <SmartLink
-                        href={`tel:${person.phone.replace(/-/g, "")}`}
-                        style={{ color: "var(--link-color)", cursor: "pointer" }}
-                      >
-                        <Text variant="body-default-s">{person.phone}</Text>
-                      </SmartLink>
-                    </Row>
-                  )}
-                  {(person.address || person.location) && (
-                    <Row gap="12" vertical="center">
-                      <Icon onBackground="neutral-weak" name="mapPin" size="s" />
-                      <Text variant="body-default-s" onBackground="neutral-weak">
-                        {person.address || person.location}
+                      <Icon onBackground="neutral-weak" name="checkCircle" size="s" />
+                      <Text variant="label-strong-s" style={{ color: "var(--scheme-green-600)" }}>
+                        {ui.openToWork}
                       </Text>
                     </Row>
-                  )}
+                    {person.email && (
+                      <SmartLink
+                        href={`mailto:${person.email}`}
+                        unstyled
+                        className={styles.hover}
+                        style={{ cursor: "pointer", textDecoration: "none" }}
+                      >
+                        <Row gap="12" vertical="center">
+                          <Icon onBackground="neutral-weak" name="email" size="s" />
+                          <Text variant="label-strong-s" onBackground="neutral-medium">
+                            {person.email}
+                          </Text>
+                        </Row>
+                      </SmartLink>
+                    )}
+                    {person.phone && (
+                      <SmartLink
+                        href={`tel:${person.phone.replace(/-/g, "")}`}
+                        unstyled
+                        className={styles.hover}
+                        style={{ cursor: "pointer", textDecoration: "none" }}
+                      >
+                        <Row gap="12" vertical="center">
+                          <Icon onBackground="neutral-weak" name="phone" size="s" />
+                          <Text variant="label-strong-s" onBackground="neutral-medium">
+                            {person.phone}
+                          </Text>
+                        </Row>
+                      </SmartLink>
+                    )}
+                    {(person.address || person.location) && (
+                      <Row gap="12" vertical="center">
+                        <Icon onBackground="neutral-weak" name="mapPin" size="s" />
+                        <Text variant="body-default-s" onBackground="neutral-weak">
+                          {person.address || person.location}
+                        </Text>
+                      </Row>
+                    )}
+                  </div>
                   {social.length > 0 && (
-                    <Row gap="8" vertical="center" paddingTop="4">
+                    <div className="profile-social-chips">
                       {social
                         .filter((item) => item.essential && item.name !== "Email")
                         .map(
                           (item) =>
                             item.link && (
-                              <IconButton
+                              <SmartLink
                                 key={item.name}
                                 href={item.link}
-                                icon={item.icon}
-                                size="m"
-                                variant="secondary"
-                                tooltip={item.name}
-                              />
+                                unstyled
+                                className="card-icon-btn has-tooltip profile-social-chip"
+                                aria-label={item.name}
+                              >
+                                <Icon name={item.icon} size="s" />
+                                <span className="profile-social-label">{item.name}</span>
+                                <span className="tooltip-bubble">{item.name}</span>
+                              </SmartLink>
                             ),
                         )}
-                    </Row>
+                    </div>
                   )}
-                </Column>
+                </div>
 
                 {home.tableOfContent.display && (
                   <Column s={{ hide: true }} fillWidth gap="12">
@@ -314,12 +400,16 @@ export default async function Home() {
             </Column>
           </Column>
         )}
-        <Column className={styles.blockAlign} flex={9} maxWidth={42}>
+        <Column
+          className={styles.blockAlign}
+          flex={9}
+          maxWidth={42}
+          paddingX="m"
+          style={{ minWidth: 0 }}
+        >
           <Column
-            id={home.intro.title}
+            s={{ hide: true }}
             fillWidth
-            minHeight="160"
-            vertical="center"
             marginBottom="32"
           >
             {home.calendar.display && (
@@ -347,13 +437,13 @@ export default async function Home() {
                 />
               </Row>
             )}
-            <Heading className={styles.textAlign} variant="display-strong-l">
+            <Heading className={styles.textAlign} variant="display-strong-m">
               {person.name}
             </Heading>
             <Text
               className={styles.textAlign}
               variant="display-default-xs"
-              onBackground="neutral-weak"
+              onBackground="brand-weak"
             >
               {person.role}
             </Text>
@@ -387,7 +477,13 @@ export default async function Home() {
           </Column>
 
           {home.intro.display && (
-            <Column fillWidth textVariant="body-default-l" marginBottom="40">
+            <Column
+              id={home.intro.title}
+              fillWidth
+              textVariant="body-default-m"
+              onBackground="neutral-medium"
+              marginBottom="40"
+            >
               {home.intro.description}
             </Column>
           )}
@@ -404,10 +500,10 @@ export default async function Home() {
                     <Column fillWidth gap="12">
                       <Row fillWidth horizontal="between" vertical="end" wrap gap="8">
                         <Column gap="2">
-                          <Text id={experience.company} variant="heading-strong-l">
+                          <Text id={experience.company} variant="heading-strong-m">
                             {experience.company}
                           </Text>
-                          <Text variant="body-default-m" onBackground="neutral-weak">
+                          <Text variant="body-default-m" onBackground="brand-weak">
                             {experience.role}
                           </Text>
                         </Column>
@@ -421,6 +517,7 @@ export default async function Home() {
                             <Text
                               as="li"
                               variant="body-default-m"
+                              onBackground="neutral-medium"
                               key={`${experience.company}-${achIndex}`}
                             >
                               {achievement}
@@ -463,13 +560,10 @@ export default async function Home() {
                 title={home.projects.title}
                 icon="squares"
                 rightSlot={
-                  <Button
-                    href="/projects"
-                    variant="secondary"
-                    size="s"
-                    suffixIcon="arrowRight"
-                    label={ui.viewAllProjects}
-                  />
+                  <SmartLink href="/projects" unstyled className="card-link-btn">
+                    <Text variant="label-strong-s">{ui.viewAllProjects}</Text>
+                    <Icon name="arrowRight" size="xs" />
+                  </SmartLink>
                 }
               />
               <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth marginBottom="40">
@@ -480,32 +574,76 @@ export default async function Home() {
                     post.metadata.images?.[0] ||
                     post.metadata.image ||
                     "";
+                  const internalLinks =
+                    post.metadata.internal_links && post.metadata.internal_links.length > 0
+                      ? post.metadata.internal_links
+                      : allProjects
+                        .filter((p) => p.metadata.parent === post.slug)
+                        .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0))
+                        .map((p) => ({
+                          label: p.metadata.title,
+                          url: `/projects/${p.slug}`,
+                        }));
+                  const externalLinks =
+                    post.metadata.external_links && post.metadata.external_links.length > 0
+                      ? post.metadata.external_links
+                      : post.metadata.links || [];
                   return (
-                    <SmartLink
+                    <Column
                       key={post.slug}
-                      href={`/projects/${post.slug}`}
-                      style={{ textDecoration: "none", width: "100%" }}
+                      fillWidth
+                      gap="0"
+                      radius="l"
+                      border="neutral-alpha-medium"
+                      background="surface"
+                      className="project-card"
+                      style={{ height: "100%", position: "relative", overflow: "hidden" }}
                     >
-                      <Column
-                        fillWidth
-                        gap="12"
-                        padding="12"
-                        radius="m"
-                        border="neutral-alpha-medium"
-                        background="surface"
-                        style={{ height: "100%" }}
-                      >
-                        {thumbnail && (
+                      <Link
+                        href={`/projects/${post.slug}`}
+                        className="project-card-link"
+                        aria-label={post.metadata.title}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          zIndex: 1,
+                          display: "block",
+                        }}
+                      />
+                      {thumbnail && (
+                        <div
+                          style={{
+                            width: "100%",
+                            pointerEvents: "none",
+                            borderBottom: "1px solid var(--neutral-alpha-medium)",
+                          }}
+                        >
                           <Media
                             src={thumbnail}
                             alt={post.metadata.title}
                             aspectRatio="16 / 9"
-                            radius="m"
-                            sizes="(max-width: 768px) 100vw, 320px"
+                            radius="none"
+                            sizes="(max-width: 768px) 100vw, 340px"
                           />
-                        )}
-                        <Column gap="4" fillWidth>
-                          <Text variant="heading-strong-m">{post.metadata.title}</Text>
+                        </div>
+                      )}
+
+                      <Column fillWidth gap="12" padding="16" flex={1}>
+                        <Column gap="4" fillWidth style={{ pointerEvents: "none" }}>
+                          <Row gap="8" vertical="center">
+                            <Text
+                              variant="heading-strong-m"
+                              onBackground="neutral-strong"
+                              className="project-card-title"
+                            >
+                              {post.metadata.title}
+                            </Text>
+                            <span className="project-card-arrow">
+                              <Icon name="arrowRight" size="s" />
+                            </span>
+                          </Row>
                           {post.metadata.summary && (
                             <Text
                               variant="body-default-s"
@@ -515,14 +653,59 @@ export default async function Home() {
                                 WebkitLineClamp: 2,
                                 WebkitBoxOrient: "vertical",
                                 overflow: "hidden",
+                                lineHeight: "1.65",
                               }}
                             >
                               {post.metadata.summary}
                             </Text>
                           )}
                         </Column>
+
+                        {(internalLinks.length > 0 || externalLinks.length > 0) && (
+                          <Column
+                            gap="8"
+                            paddingTop="4"
+                            style={{
+                              marginTop: "auto",
+                              position: "relative",
+                              zIndex: 2,
+                              pointerEvents: "none",
+                            }}
+                          >
+                            {internalLinks.length > 0 && (
+                              <Row gap="8" wrap>
+                                {internalLinks.map((item, idx) => (
+                                  <SmartLink
+                                    key={`${post.slug}-int-${idx}`}
+                                    href={item.url}
+                                    unstyled
+                                    className="card-link-btn"
+                                  >
+                                    <Text variant="label-strong-s">{item.label}</Text>
+                                    <Icon name="arrowRight" size="xs" />
+                                  </SmartLink>
+                                ))}
+                              </Row>
+                            )}
+                            {externalLinks.length > 0 && (
+                              <Row gap="8" wrap>
+                                {externalLinks.map((item, idx) => (
+                                  <SmartLink
+                                    key={`${post.slug}-ext-${idx}`}
+                                    href={item.url}
+                                    unstyled
+                                    className="card-link-btn"
+                                  >
+                                    <Text variant="label-strong-s">{item.label}</Text>
+                                    <Icon name="arrowUpRightFromSquare" size="xs" />
+                                  </SmartLink>
+                                ))}
+                              </Row>
+                            )}
+                          </Column>
+                        )}
                       </Column>
-                    </SmartLink>
+                    </Column>
                   );
                 })}
               </Grid>
@@ -539,7 +722,7 @@ export default async function Home() {
                     isLast={index === home.studies.institutions.length - 1}
                   >
                     <Column fillWidth gap="4">
-                      <Text id={institution.name} variant="heading-strong-l">
+                      <Text id={institution.name} variant="heading-strong-m">
                         {institution.name}
                       </Text>
                       <Text variant="body-default-m" onBackground="neutral-weak">
@@ -562,7 +745,7 @@ export default async function Home() {
               <Column fillWidth gap="l" marginBottom="40">
                 {home.technical.skills.map((skill, index) => (
                   <Column key={`${skill.title}-${index}`} fillWidth gap="8">
-                    <Text id={skill.title} variant="heading-strong-l">
+                    <Text id={skill.title} variant="heading-strong-m">
                       {skill.title}
                     </Text>
                     {skill.description && (
@@ -626,7 +809,7 @@ export default async function Home() {
               <Grid columns={2} s={{ columns: 1 }} gap="20" fillWidth>
                 {home.softSkills.skills.map((skill, index) => (
                   <Column key={`${skill.title}-${index}`} fillWidth gap="4">
-                    <Text variant="heading-strong-m">{skill.title}</Text>
+                    <Text variant="heading-strong-s">{skill.title}</Text>
                     <Text variant="body-default-m" onBackground="neutral-weak">
                       {skill.description}
                     </Text>

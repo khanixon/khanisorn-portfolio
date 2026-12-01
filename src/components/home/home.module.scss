@@ -4,7 +4,12 @@
     transition: var(--transition-micro-medium);
 
     &:hover {
+        color: var(--brand-on-background-weak);
         transform: translateX(var(--static-space-4));
+    }
+
+    &:hover * {
+        color: var(--brand-on-background-weak) !important;
     }
 }
 

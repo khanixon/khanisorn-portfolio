@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ToggleButton } from "@once-ui-system/core";
+import { IconButton } from "@once-ui-system/core";
 import type { Locale } from "@/utils/i18n";
 
 function readCookieLocale(): Locale {
@@ -28,13 +28,27 @@ export function LanguageToggle() {
     router.refresh();
   };
 
+  const current: Locale = mounted ? locale : "th";
+
   return (
-    <ToggleButton
+    <IconButton
       size="l"
-      prefixIcon="globe"
+      variant="ghost"
       onClick={toggleLocale}
-      aria-label="Switch language"
-      label={mounted ? (locale === "th" ? "TH" : "EN") : "TH"}
-    />
+      aria-label={current === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}
+      style={{ borderRadius: "999px" }}
+    >
+      <img
+        src={current === "th" ? "/images/flags/th.svg" : "/images/flags/en.svg"}
+        alt={current === "th" ? "Thai" : "English"}
+        width={20}
+        height={20}
+        style={{
+          borderRadius: "999px",
+          objectFit: "cover",
+          display: "block",
+        }}
+      />
+    </IconButton>
   );
 }
