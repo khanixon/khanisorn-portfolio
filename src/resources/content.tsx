@@ -7,8 +7,10 @@ const person: Person = {
   role: "Full-stack Developer",
   avatar: "/images/avatar.jpg", // Make sure this image exists
   email: "leo.knitz@gmail.com",
+  phone: "063-516-7320",
+  website: "https://khanisorn.me",
+  address: "อ.เมือง จ.หนองคาย",
   location: "Asia/Bangkok", // Valid IANA time zone
-  languages: ["Thai", "English"],
   locale: "en",
 };
 
@@ -144,7 +146,7 @@ const home: Home = {
     institutions: [
       {
         name: "มหาวิทยาลัยราชภัฏอุดรธานี",
-        description: <>ปริญญาตรี วิศวกรรมคอมพิวเตอร์และการสื่อสาร (2562 - 2566)</>,
+        description: <>วิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมคอมพิวเตอร์และการสื่อสาร (2562 - 2566)</>,
       },
       {
         name: "วิทยาลัยอาชีวศึกษาหนองคาย",
@@ -153,56 +155,116 @@ const home: Home = {
     ],
   },
 
+  projects: {
+    display: true,
+    title: "Projects",
+  },
+
   technical: {
     display: true,
-    title: "Skills Inventory",
+    title: "Skills",
     skills: [
       {
-        title: "Web & Mobile Development",
-        description: (
-          <>
-            พัฒนาแอปพลิเคชัน Frontend ได้อย่างครบวงจร ทั้ง Mobile (Cross-platform) และ Web Application
-            โดยใช้เทคโนโลยี Next.js, React, Flutter, React Native, TypeScript และ Dart
-          </>
-        ),
+        title: "Programming",
         tags: [
-          { name: "Next.js", icon: "nextjs" },
-          { name: "TypeScript", icon: "javascript" },
+          { name: "JavaScript / TypeScript", icon: "typescript" },
+          { name: "Dart" },
+          { name: "C#" },
+          { name: "Go" },
+          { name: "Python" },
         ],
         images: [],
       },
       {
-        title: "Backend & Database",
-        description: (
-          <>
-            ออกแบบฐานข้อมูลและ API รวมไปถึงการ Refactor โค้ดให้มีประสิทธิภาพและดูแลรักษาง่าย ด้วย NestJS,
-            Node.js, Go, Python, PostgreSQL, MongoDB, Redis และ Elasticsearch
-          </>
-        ),
-        tags: [{ name: "NestJS", icon: "javascript" }],
+        title: "Framework",
+        tags: [
+          { name: "React (Next.js)", icon: "nextjs" },
+          { name: "React Native (Expo)", icon: "react" },
+          { name: "Flutter", icon: "flutter" },
+          { name: "NestJS", icon: "nestjs" },
+          { name: "Express.js" },
+        ],
         images: [],
       },
       {
-        title: "DevOps & Cloud Infrastructure",
-        description: (
-          <>
-            เชี่ยวชาญเครื่องมือ CI/CD และการจัดการ Cloud Infrastructure พื้นฐาน รวมถึงการปล่อยแอปขึ้น Store
-            อย่างครบวงจรด้วย AWS, Docker, Terraform, GitLab CI/CD, Fastlane และ Nginx
-          </>
-        ),
-        tags: [{ name: "Docker", icon: "document" }],
+        title: "Database",
+        tags: [
+          { name: "PostgreSQL", icon: "postgresql" },
+          { name: "MongoDB" },
+          { name: "Redis" },
+        ],
         images: [],
       },
       {
-        title: "UX/UI Design & Testing",
-        description: (
-          <>
-            ออกแบบ UI/UX ให้สอดคล้องกับ Requirement และ Design System ด้วย Figma, Adobe Illustrator
-            พร้อมการทดสอบระบบด้วย Jest, Playwright และ Postman
-          </>
-        ),
-        tags: [],
+        title: "Infrastructure & DevOps",
+        tags: [
+          { name: "Docker", icon: "docker" },
+          { name: "AWS" },
+          { name: "Firebase" },
+          { name: "GitLab CI/CD" },
+          { name: "Fastlane" },
+        ],
         images: [],
+      },
+      {
+        title: "Design",
+        tags: [
+          { name: "Figma", icon: "figma" },
+          { name: "Adobe Illustrator" },
+        ],
+        images: [],
+      },
+      {
+        title: "Testing & Project Management",
+        tags: [
+          { name: "Jest / Vitest" },
+          { name: "Postman" },
+          { name: "Playwright" },
+          { name: "Storybook" },
+          { name: "Jira" },
+          { name: "Asana" },
+          { name: "Slack" },
+        ],
+        images: [],
+      },
+      {
+        title: "AI & Agentic Workflows",
+        tags: [
+          { name: "OpenClaw", icon: "sparkles" },
+          { name: "Hermes Agent", icon: "sparkles" },
+        ],
+        images: [],
+      },
+    ],
+  },
+
+  softSkills: {
+    display: true,
+    title: "Soft Skills",
+    skills: [
+      {
+        title: "Self-Directed",
+        description: <>สามารถบริหารจัดการงานและตัดสินใจได้ด้วยตนเอง</>,
+      },
+      {
+        title: "Problem Solving",
+        description: <>วิเคราะห์และแก้ไขปัญหาได้อย่างเป็นระบบ</>,
+      },
+      {
+        title: "Critical Thinking",
+        description: <>ประเมินและตัดสินใจบนพื้นฐานของข้อมูลและเหตุผล</>,
+      },
+      {
+        title: "Mentoring",
+        description: <>แบ่งปันความรู้และประสบการณ์เพื่อพัฒนาทีม</>,
+      },
+      {
+        title: "Adaptability",
+        description: <>รับมือกับการเปลี่ยนแปลงได้อย่างยืดหยุ่น</>,
+      },
+      {
+        title: "Growth Mindset",
+        description: <>มุ่งพัฒนาตนเองและเรียนรู้สิ่งใหม่อย่างต่อเนื่อง</>,
       },
     ],
   },

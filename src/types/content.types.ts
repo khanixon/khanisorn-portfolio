@@ -23,6 +23,12 @@ export type Person = {
   avatar: string;
   /** Email address */
   email: string;
+  /** Phone number */
+  phone?: string;
+  /** Website URL */
+  website?: string;
+  /** Display address / location */
+  address?: string;
   /** IANA time zone location */
   location: IANATimeZone;
   /** Languages spoken */
@@ -193,6 +199,25 @@ export interface Home extends BasePageConfig {
         height: number;
       }>;
     }>;
+  };
+  /** Soft skills section */
+  softSkills?: {
+    /** Whether to display soft skills section */
+    display: boolean;
+    /** Title for the soft skills section */
+    title: string;
+    /** List of soft skills */
+    skills: Array<{
+      title: string;
+      description: React.ReactNode;
+    }>;
+  };
+  /** Featured projects section on home page */
+  projects?: {
+    /** Whether to display projects section */
+    display: boolean;
+    /** Title for the projects section */
+    title: string;
   };
 }
 

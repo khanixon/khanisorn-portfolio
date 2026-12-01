@@ -37,8 +37,9 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
 
   return (
     <Column
-      gap="24"
-      paddingTop="m"
+      gap="16"
+      fillWidth
+      paddingTop="4"
     >
       {structure
         .filter((section) => section.display)
@@ -52,6 +53,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
               onClick={() => scrollTo(section.title, 80)}
             >
               <Icon name={(section.icon as any) || "document"} size="s" onBackground="neutral-weak" />
+              <Text variant="body-strong-s">{section.title}</Text>
             </Flex>
             {about.tableOfContent.subItems && (
               <Column gap="8" paddingLeft="32">

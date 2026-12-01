@@ -2,10 +2,12 @@ import {
   Avatar,
   Button,
   Column,
+  Grid,
   Heading,
   Icon,
   IconButton,
   Media,
+  SmartLink,
   Tag,
   Text,
   Meta,
@@ -15,6 +17,7 @@ import {
 import { baseURL, home, person, social } from "@/resources";
 import TableOfContents from "@/components/home/TableOfContents";
 import styles from "@/components/home/home.module.scss";
+import { getPosts } from "@/utils/utils";
 import React from "react";
 
 export async function generateMetadata() {
@@ -28,30 +31,52 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
+  const allProjects = getPosts(["src", "app", "projects", "posts"]);
+  const featuredProjects = allProjects
+    .filter((post) => !post.metadata.parent && post.content.trim().length > 0)
+    .sort((a, b) => {
+      if (a.metadata.featured && !b.metadata.featured) return -1;
+      if (!a.metadata.featured && b.metadata.featured) return 1;
+      return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    })
+    .slice(0, 4);
+
   const structure = [
     {
       title: home.intro.title,
       display: home.intro.display,
       items: [],
-      icon: "person",
+      icon: "user",
     },
     {
       title: home.work.title,
       display: home.work.display,
       items: home.work.experiences.map((experience) => experience.company),
-      icon: "clipboard",
+      icon: "briefcase",
+    },
+    {
+      title: home.projects?.title || "Projects",
+      display: Boolean(home.projects?.display && featuredProjects.length > 0),
+      items: [],
+      icon: "squares",
     },
     {
       title: home.studies.title,
       display: home.studies.display,
       items: home.studies.institutions.map((institution) => institution.name),
-      icon: "document",
+      icon: "academicCap",
     },
     {
       title: home.technical.title,
       display: home.technical.display,
       items: home.technical.skills.map((skill) => skill.title),
-      icon: "computer",
+      icon: "codeBracket",
+    },
+    {
+      title: home.softSkills?.title || "Soft Skills",
+      display: Boolean(home.softSkills?.display),
+      items: [],
+      icon: "sparkles",
     },
   ];
   return (
@@ -78,7 +103,7 @@ export default function Home() {
             s={{ position: "relative", style: { top: "auto" } }}
             xs={{ style: { top: "auto" } }}
             style={{ maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}
-            minWidth="160"
+            minWidth={15}
             paddingX="l"
             paddingBottom="xl"
             gap="l"
@@ -86,10 +111,6 @@ export default function Home() {
             horizontal="center"
           >
             <Avatar src={person.avatar} size="xl" />
-            <Row gap="8" vertical="center">
-              <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
-            </Row>
             {person.languages && person.languages.length > 0 && (
               <Row wrap gap="8" horizontal="center">
                 {person.languages.map((language, index) => (
@@ -99,14 +120,50 @@ export default function Home() {
                 ))}
               </Row>
             )}
+            <Column
+              fillWidth
+              gap="12"
+              padding="16"
+              radius="m"
+              background="surface"
+              border="neutral-alpha-medium"
+            >
+              {person.email && (
+                <Row gap="12" vertical="center">
+                  <Icon onBackground="neutral-weak" name="email" size="s" />
+                  <SmartLink href={`mailto:${person.email}`}>
+                    <Text variant="body-default-s">{person.email}</Text>
+                  </SmartLink>
+                </Row>
+              )}
+              {person.phone && (
+                <Row gap="12" vertical="center">
+                  <Icon onBackground="neutral-weak" name="phone" size="s" />
+                  <SmartLink href={`tel:${person.phone.replace(/-/g, "")}`}>
+                    <Text variant="body-default-s">{person.phone}</Text>
+                  </SmartLink>
+                </Row>
+              )}
+              {person.website && (
+                <Row gap="12" vertical="center">
+                  <Icon onBackground="neutral-weak" name="globe" size="s" />
+                  <SmartLink href={person.website}>
+                    <Text variant="body-default-s">
+                      {person.website.replace(/^https?:\/\//, "")}
+                    </Text>
+                  </SmartLink>
+                </Row>
+              )}
+              {(person.address || person.location) && (
+                <Row gap="12" vertical="center">
+                  <Icon onBackground="neutral-weak" name="mapPin" size="s" />
+                  <Text variant="body-default-s">{person.address || person.location}</Text>
+                </Row>
+              )}
+            </Column>
 
             {home.tableOfContent.display && (
-              <Column hide s={{ hide: false }} paddingTop="l">
-                <TableOfContents structure={structure} about={home} />
-              </Column>
-            )}
-            {home.tableOfContent.display && (
-              <Column s={{ hide: true }} paddingTop="l">
+              <Column s={{ hide: true }} fillWidth paddingX="8">
                 <TableOfContents structure={structure} about={home} />
               </Column>
             )}
@@ -264,6 +321,80 @@ export default function Home() {
             </>
           )}
 
+          {home.projects?.display && featuredProjects.length > 0 && (
+            <>
+              <Row
+                fillWidth
+                horizontal="between"
+                vertical="center"
+                marginBottom="m"
+                wrap
+                gap="12"
+              >
+                <Heading as="h2" id={home.projects.title} variant="display-strong-s">
+                  {home.projects.title}
+                </Heading>
+                <Button
+                  href="/projects"
+                  variant="secondary"
+                  size="s"
+                  suffixIcon="arrowRight"
+                  label="View all projects"
+                />
+              </Row>
+              <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth marginBottom="40">
+                {featuredProjects.map((post) => {
+                  const thumbnail =
+                    post.metadata.images?.[0] || post.metadata.image || "";
+                  return (
+                    <SmartLink
+                      key={post.slug}
+                      href={`/projects/${post.slug}`}
+                      style={{ textDecoration: "none", width: "100%" }}
+                    >
+                      <Column
+                        fillWidth
+                        gap="12"
+                        padding="12"
+                        radius="m"
+                        border="neutral-alpha-medium"
+                        background="surface"
+                        style={{ height: "100%" }}
+                      >
+                        {thumbnail && (
+                          <Media
+                            src={thumbnail}
+                            alt={post.metadata.title}
+                            aspectRatio="16 / 9"
+                            radius="m"
+                            sizes="(max-width: 768px) 100vw, 320px"
+                          />
+                        )}
+                        <Column gap="4" fillWidth>
+                          <Text variant="heading-strong-s">{post.metadata.title}</Text>
+                          {post.metadata.summary && (
+                            <Text
+                              variant="body-default-xs"
+                              onBackground="neutral-weak"
+                              style={{
+                                display: "-webkit-box",
+                                WebkitLineClamp: 2,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden",
+                              }}
+                            >
+                              {post.metadata.summary}
+                            </Text>
+                          )}
+                        </Column>
+                      </Column>
+                    </SmartLink>
+                  );
+                })}
+              </Grid>
+            </>
+          )}
+
           {home.studies.display && (
             <>
               <Heading as="h2" id={home.studies.title} variant="display-strong-s" marginBottom="m">
@@ -294,15 +425,17 @@ export default function Home() {
               >
                 {home.technical.title}
               </Heading>
-              <Column fillWidth gap="l">
+              <Column fillWidth gap="l" marginBottom="40">
                 {home.technical.skills.map((skill, index) => (
                   <Column key={`${skill}-${index}`} fillWidth gap="4">
                     <Text id={skill.title} variant="heading-strong-l">
                       {skill.title}
                     </Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {skill.description}
-                    </Text>
+                    {skill.description && (
+                      <Text variant="body-default-m" onBackground="neutral-weak">
+                        {skill.description}
+                      </Text>
+                    )}
                     {skill.tags && skill.tags.length > 0 && (
                       <Row wrap gap="8" paddingTop="8">
                         {skill.tags.map((tag, tagIndex) => (
@@ -336,6 +469,37 @@ export default function Home() {
                   </Column>
                 ))}
               </Column>
+            </>
+          )}
+
+          {home.softSkills?.display && (
+            <>
+              <Heading
+                as="h2"
+                id={home.softSkills.title}
+                variant="display-strong-s"
+                marginBottom="m"
+              >
+                {home.softSkills.title}
+              </Heading>
+              <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth>
+                {home.softSkills.skills.map((skill, index) => (
+                  <Column
+                    key={`${skill.title}-${index}`}
+                    fillWidth
+                    gap="4"
+                    padding="16"
+                    radius="m"
+                    border="neutral-alpha-medium"
+                    background="surface"
+                  >
+                    <Text variant="heading-strong-s">{skill.title}</Text>
+                    <Text variant="body-default-s" onBackground="neutral-weak">
+                      {skill.description}
+                    </Text>
+                  </Column>
+                ))}
+              </Grid>
             </>
           )}
         </Column>
