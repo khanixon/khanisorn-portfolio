@@ -29,13 +29,8 @@ export default function Projects() {
         title={projects.title}
         description={projects.description}
         image={`/api/og/generate?title=${encodeURIComponent(projects.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${home.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
+      <Heading marginBottom="l" variant="display-strong-s" align="center">
         {projects.title}
       </Heading>
       <ProjectsExplorer allProjects={sortedProjects} />

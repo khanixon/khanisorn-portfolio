@@ -2,8 +2,8 @@ import type { Blog, Gallery, Home, Newsletter, Person, Projects, Social } from "
 
 const person: Person = {
   firstName: "Khanisorn",
-  lastName: "Chanthaprom",
-  name: `Khanisorn Chanthaprom`,
+  lastName: "Chanprom",
+  name: `Khanisorn Chanprom`,
   role: "Full-stack Developer",
   avatar: "/images/avatar.jpg", // Make sure this image exists
   email: "leo.knitz@gmail.com",
@@ -45,7 +45,7 @@ const home: Home = {
   label: "About Me",
   title: `${person.name}'s Portfolio`,
   description: `Full-stack Developer with 3+ years experience in Backend, DevOps & Cross-platform Development`,
-  
+
   tableOfContent: {
     display: true,
     subItems: false,
@@ -63,9 +63,17 @@ const home: Home = {
     title: "Introduction",
     description: (
       <>
-        Full-stack Developer ประสบการณ์กว่า 3 ปี ในอุตสาหกรรม Logistics และ Automotive เชี่ยวชาญการออกแบบและพัฒนา Web / Mobile Application พร้อมความสามารถด้าน Backend และการวางระบบ Infrastructure บน Cloud มีความเข้าใจในการสร้างผลิตภัณฑ์ดิจิทัลที่ตอบโจทย์ผู้ใช้งาน ผ่านการวิเคราะห์ ออกแบบ และพัฒนาอย่างเป็นระบบ
-        <br /><br />
-        สามารถทำงานและบริหารจัดการโปรเจกต์ได้ด้วยตนเอง (Self-Directed) ตั้งแต่การรับ requirement, ออกแบบ UX/UI ให้สอดคล้องกับ Design System, พัฒนาระบบ Frontend/Backend, ไปจนถึงกระบวนการ Deploy ขึ้น Production และ Store ต่างๆ นอกจากนี้ยังให้ความสำคัญกับการสื่อสารข้ามสายงาน (Cross-Functional Communication) การแก้ปัญหาที่ต้นเหตุ (Problem Solving) และมุ่งมั่นเรียนรู้เทคโนโลยีใหม่ๆ เพื่อยกระดับคุณภาพงานอย่างต่อเนื่อง
+        Full-stack Developer ประสบการณ์กว่า 3 ปี ในอุตสาหกรรม Logistics และ Automotive
+        เชี่ยวชาญการออกแบบและพัฒนา Web / Mobile Application พร้อมความสามารถด้าน Backend และการวางระบบ
+        Infrastructure บน Cloud มีความเข้าใจในการสร้างผลิตภัณฑ์ดิจิทัลที่ตอบโจทย์ผู้ใช้งาน ผ่านการวิเคราะห์ ออกแบบ
+        และพัฒนาอย่างเป็นระบบ
+        <br />
+        <br />
+        สามารถทำงานและบริหารจัดการโปรเจกต์ได้ด้วยตนเอง (Self-Directed) ตั้งแต่การรับ requirement, ออกแบบ
+        UX/UI ให้สอดคล้องกับ Design System, พัฒนาระบบ Frontend/Backend, ไปจนถึงกระบวนการ Deploy ขึ้น
+        Production และ Store ต่างๆ นอกจากนี้ยังให้ความสำคัญกับการสื่อสารข้ามสายงาน (Cross-Functional
+        Communication) การแก้ปัญหาที่ต้นเหตุ (Problem Solving) และมุ่งมั่นเรียนรู้เทคโนโลยีใหม่ๆ
+        เพื่อยกระดับคุณภาพงานอย่างต่อเนื่อง
       </>
     ),
   },
@@ -80,10 +88,18 @@ const home: Home = {
         role: "Full-stack Developer & UI/UX Designer",
         achievements: [
           <>รับผิดชอบการพัฒนาโปรเจกต์แบบ End-to-End ตั้งแต่การเก็บ Requirement จนถึงการส่งมอบงานให้ลูกค้า</>,
-          <>ออกแบบส่วนติดต่อผู้ใช้ (UI) และประสบการณ์ใช้งาน (UX) ด้วย Figma ให้ตรงตามโจทย์ของธุรกิจและใช้งานง่าย</>,
-          <>พัฒนา Web และ Mobile Application แบบ Cross-platform ด้วย React (Next.js) และ Flutter มุ่งเน้น Code Quality และลดบั๊กบน Production</>,
+          <>
+            ออกแบบส่วนติดต่อผู้ใช้ (UI) และประสบการณ์ใช้งาน (UX) ด้วย Figma ให้ตรงตามโจทย์ของธุรกิจและใช้งานง่าย
+          </>,
+          <>
+            พัฒนา Web และ Mobile Application แบบ Cross-platform ด้วย React (Next.js) และ Flutter มุ่งเน้น
+            Code Quality และลดบั๊กบน Production
+          </>,
           <>ออกแบบสถาปัตยกรรมระบบ (System Architecture) และฐานข้อมูลขนาดเล็กถึงกลาง</>,
-          <>วาง CI/CD Pipeline อย่างเป็นระบบด้วย GitLab CI ตั้งแต่กระบวนการ Build จนถึง Deploy สู่ Server บน AWS</>,
+          <>
+            วาง CI/CD Pipeline อย่างเป็นระบบด้วย GitLab CI ตั้งแต่กระบวนการ Build จนถึง Deploy สู่ Server บน
+            AWS
+          </>,
         ],
         images: [],
       },
@@ -92,10 +108,19 @@ const home: Home = {
         timeframe: "Jul 2566 - Aug 2568",
         role: "Programmer (Full-stack Developer)",
         achievements: [
-          <>รับหน้าที่หลักในการออกแบบ UX/UI ด้วย Figma และพัฒนา Mobile Application (iOS / Android) ด้วย Flutter และ React Native</>,
-          <>พัฒนา Web Dashboard ควบคุมระบบด้วย React (Next.js) พร้อม Integrate เข้ากับ Google Maps API เพื่อแสดงข้อมูลยานพาหนะและพิกัดเชิงพื้นที่แบบ Real-time</>,
+          <>
+            รับหน้าที่หลักในการออกแบบ UX/UI ด้วย Figma และพัฒนา Mobile Application (iOS / Android) ด้วย
+            Flutter และ React Native
+          </>,
+          <>
+            พัฒนา Web Dashboard ควบคุมระบบด้วย React (Next.js) พร้อม Integrate เข้ากับ Google Maps API
+            เพื่อแสดงข้อมูลยานพาหนะและพิกัดเชิงพื้นที่แบบ Real-time
+          </>,
           <>มีส่วนร่วมในโปรเจกต์สำคัญ เช่น eZView Lite Mobile, eZView Route Planner และ DLD e-Tracking</>,
-          <>ดูแลการ Deploy แอปพลิเคชัน จัดการ Store Policy และติดตามวิเคราะห์ข้อมูลผู้ใช้งานผ่าน Google Play Console และ App Store Connect</>,
+          <>
+            ดูแลการ Deploy แอปพลิเคชัน จัดการ Store Policy และติดตามวิเคราะห์ข้อมูลผู้ใช้งานผ่าน Google Play
+            Console และ App Store Connect
+          </>,
         ],
         images: [],
       },
@@ -134,7 +159,12 @@ const home: Home = {
     skills: [
       {
         title: "Web & Mobile Development",
-        description: <>พัฒนาแอปพลิเคชัน Frontend ได้อย่างครบวงจร ทั้ง Mobile (Cross-platform) และ Web Application โดยใช้เทคโนโลยี Next.js, React, Flutter, React Native, TypeScript และ Dart</>,
+        description: (
+          <>
+            พัฒนาแอปพลิเคชัน Frontend ได้อย่างครบวงจร ทั้ง Mobile (Cross-platform) และ Web Application
+            โดยใช้เทคโนโลยี Next.js, React, Flutter, React Native, TypeScript และ Dart
+          </>
+        ),
         tags: [
           { name: "Next.js", icon: "nextjs" },
           { name: "TypeScript", icon: "javascript" },
@@ -143,23 +173,34 @@ const home: Home = {
       },
       {
         title: "Backend & Database",
-        description: <>ออกแบบฐานข้อมูลและ API รวมไปถึงการ Refactor โค้ดให้มีประสิทธิภาพและดูแลรักษาง่าย ด้วย NestJS, Node.js, Go, Python, PostgreSQL, MongoDB, Redis และ Elasticsearch</>,
-        tags: [
-          { name: "NestJS", icon: "javascript" },
-        ],
+        description: (
+          <>
+            ออกแบบฐานข้อมูลและ API รวมไปถึงการ Refactor โค้ดให้มีประสิทธิภาพและดูแลรักษาง่าย ด้วย NestJS,
+            Node.js, Go, Python, PostgreSQL, MongoDB, Redis และ Elasticsearch
+          </>
+        ),
+        tags: [{ name: "NestJS", icon: "javascript" }],
         images: [],
       },
       {
         title: "DevOps & Cloud Infrastructure",
-        description: <>เชี่ยวชาญเครื่องมือ CI/CD และการจัดการ Cloud Infrastructure พื้นฐาน รวมถึงการปล่อยแอปขึ้น Store อย่างครบวงจรด้วย AWS, Docker, Terraform, GitLab CI/CD, Fastlane และ Nginx</>,
-        tags: [
-          { name: "Docker", icon: "document" },
-        ],
+        description: (
+          <>
+            เชี่ยวชาญเครื่องมือ CI/CD และการจัดการ Cloud Infrastructure พื้นฐาน รวมถึงการปล่อยแอปขึ้น Store
+            อย่างครบวงจรด้วย AWS, Docker, Terraform, GitLab CI/CD, Fastlane และ Nginx
+          </>
+        ),
+        tags: [{ name: "Docker", icon: "document" }],
         images: [],
       },
       {
         title: "UX/UI Design & Testing",
-        description: <>ออกแบบ UI/UX ให้สอดคล้องกับ Requirement และ Design System ด้วย Figma, Adobe Illustrator พร้อมการทดสอบระบบด้วย Jest, Playwright และ Postman</>,
+        description: (
+          <>
+            ออกแบบ UI/UX ให้สอดคล้องกับ Requirement และ Design System ด้วย Figma, Adobe Illustrator
+            พร้อมการทดสอบระบบด้วย Jest, Playwright และ Postman
+          </>
+        ),
         tags: [],
         images: [],
       },
@@ -170,7 +211,7 @@ const home: Home = {
 const projects: Projects = {
   path: "/projects",
   label: "Projects",
-  title: `Projects – ${person.name}`,
+  title: `Khanisorn's Projects`,
   description: `Projects and case studies by ${person.name}`,
 };
 
@@ -205,7 +246,7 @@ const contact = {
       link: "https://github.com/khanixon",
       icon: "github",
     },
-  ]
+  ],
 };
 
 export { blog, contact, home, newsletter, person, projects, social };
