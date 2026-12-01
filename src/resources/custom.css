@@ -1,3 +1,16 @@
+:root {
+  --line-height-body-multiplier: 1.15;
+  --link-color: var(--scheme-blue-600);
+}
+
+[data-theme="light"] {
+  --link-color: var(--scheme-blue-500);
+}
+
+[data-theme="dark"] {
+  --link-color: var(--scheme-blue-600);
+}
+
 /* :root {
   /*
   /* Override default variables here */

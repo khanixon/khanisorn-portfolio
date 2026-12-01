@@ -19,6 +19,8 @@ export type Person = {
   name: string;
   /** Role or job title */
   role: string;
+  /** Additional roles / capabilities */
+  roles?: string[];
   /** Path to avatar image */
   avatar: string;
   /** Email address */

@@ -36,23 +36,30 @@ const protectedRoutes: ProtectedRoutesConfig = {
 };
 
 // Import and set font for each variant
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Geist_Mono,
+  IBM_Plex_Sans_Thai,
+  IBM_Plex_Sans_Thai_Looped,
+} from "next/font/google";
 
-const heading = Geist({
+const heading = IBM_Plex_Sans_Thai({
   variable: "--font-heading",
-  subsets: ["latin"],
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const body = Geist({
+const body = IBM_Plex_Sans_Thai_Looped({
   variable: "--font-body",
-  subsets: ["latin"],
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const label = Geist({
+const label = IBM_Plex_Sans_Thai({
   variable: "--font-label",
-  subsets: ["latin"],
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -73,8 +80,8 @@ const fonts: FontsConfig = {
 const style: StyleConfig = {
   theme: "system", // dark | light | system
   neutral: "gray", // sand | gray | slate | mint | rose | dusk | custom
-  brand: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
-  accent: "red", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
+  brand: "violet", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
+  accent: "violet", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   solid: "contrast", // color | contrast
   solidStyle: "flat", // flat | plastic
   border: "playful", // rounded | playful | conservative | sharp
@@ -106,20 +113,20 @@ const effects: EffectsConfig = {
   },
   gradient: {
     display: false,
-    opacity: 100,
+    opacity: 20,
     x: 50,
-    y: 60,
+    y: 0,
     width: 100,
     height: 50,
     tilt: 0,
-    colorStart: "accent-background-strong",
+    colorStart: "brand-background-strong",
     colorEnd: "page-background",
   },
   dots: {
-    display: true,
-    opacity: 40,
+    display: false,
+    opacity: 20,
     size: "2",
-    color: "brand-background-strong",
+    color: "neutral-alpha-medium",
   },
   grid: {
     display: false,

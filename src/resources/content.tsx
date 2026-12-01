@@ -5,6 +5,13 @@ const person: Person = {
   lastName: "Chanprom",
   name: `Khanisorn Chanprom`,
   role: "Full-stack Developer",
+  roles: [
+    "UI/UX Designer",
+    "Graphic Designer",
+    "Mobile Developer",
+    "DevOps & Cloud",
+    "AI Workflow Builder",
+  ],
   avatar: "/images/avatar.jpg", // Make sure this image exists
   email: "leo.knitz@gmail.com",
   phone: "063-516-7320",
@@ -210,6 +217,7 @@ const home: Home = {
         title: "Design",
         tags: [
           { name: "Figma", icon: "figma" },
+          { name: "Affinity Designer" },
           { name: "Adobe Illustrator" },
         ],
         images: [],

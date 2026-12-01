@@ -36,23 +36,26 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
   if (!about.tableOfContent.display) return null;
 
   return (
-    <Column
-      gap="16"
-      fillWidth
-      paddingTop="4"
-    >
+    <Column gap="16" fillWidth paddingTop="4">
+      <Text
+        variant="label-default-xs"
+        onBackground="neutral-weak"
+        style={{ letterSpacing: "0.06em", textTransform: "uppercase" }}
+      >
+        On this page
+      </Text>
       {structure
         .filter((section) => section.display)
         .map((section, sectionIndex) => (
           <Column key={sectionIndex} gap="12">
             <Flex
-              cursor="interactive"
               className={styles.hover}
               gap="12"
               vertical="center"
+              style={{ cursor: "pointer", color: "var(--link-color)" }}
               onClick={() => scrollTo(section.title, 80)}
             >
-              <Icon name={(section.icon as any) || "document"} size="s" onBackground="neutral-weak" />
+              <Icon name={(section.icon as any) || "document"} size="s" />
               <Text variant="body-strong-s">{section.title}</Text>
             </Flex>
             {about.tableOfContent.subItems && (

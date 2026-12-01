@@ -30,6 +30,76 @@ export async function generateMetadata() {
   });
 }
 
+function SectionHeader({
+  id,
+  title,
+  rightSlot,
+}: {
+  id: string;
+  title: string;
+  icon?: string;
+  rightSlot?: React.ReactNode;
+}) {
+  return (
+    <Column fillWidth gap="12" marginBottom="m">
+      <Row fillWidth horizontal="between" vertical="center" wrap gap="12">
+        <Heading as="h2" id={id} variant="display-strong-s">
+          {title}
+        </Heading>
+        {rightSlot}
+      </Row>
+      <div
+        style={{
+          width: "100%",
+          height: "1px",
+          background: "var(--neutral-alpha-medium)",
+        }}
+      />
+    </Column>
+  );
+}
+
+function TimelineItem({
+  isLast,
+  children,
+}: {
+  isLast: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <Row fillWidth gap="16" style={{ alignItems: "stretch" }}>
+      <Column
+        horizontal="center"
+        style={{ width: "16px", flexShrink: 0, paddingTop: "10px" }}
+      >
+        <div
+          style={{
+            width: "10px",
+            height: "10px",
+            borderRadius: "999px",
+            background: "var(--neutral-on-background-weak)",
+            flexShrink: 0,
+          }}
+        />
+        {!isLast && (
+          <div
+            style={{
+              width: "2px",
+              flex: 1,
+              marginTop: "8px",
+              borderRadius: "999px",
+              background: "var(--neutral-alpha-medium)",
+            }}
+          />
+        )}
+      </Column>
+      <Column flex={1} style={{ paddingBottom: isLast ? "0px" : "28px" }}>
+        {children}
+      </Column>
+    </Row>
+  );
+}
+
 export default function Home() {
   const allProjects = getPosts(["src", "app", "projects", "posts"]);
   const featuredProjects = allProjects
@@ -103,73 +173,145 @@ export default function Home() {
             s={{ position: "relative", style: { top: "auto" } }}
             xs={{ style: { top: "auto" } }}
             style={{ maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}
-            minWidth={15}
-            paddingX="l"
+            minWidth={14}
+            paddingX="m"
             paddingBottom="xl"
-            gap="l"
+            gap="m"
             flex={3}
             horizontal="center"
           >
-            <Avatar src={person.avatar} size="xl" />
-            {person.languages && person.languages.length > 0 && (
-              <Row wrap gap="8" horizontal="center">
-                {person.languages.map((language, index) => (
-                  <Tag key={index} size="l">
-                    {language}
-                  </Tag>
-                ))}
-              </Row>
-            )}
             <Column
               fillWidth
-              gap="12"
-              padding="16"
-              radius="m"
-              background="surface"
+              radius="l"
               border="neutral-alpha-medium"
+              style={{
+                background: "transparent",
+                overflow: "hidden",
+              }}
             >
-              {person.email && (
-                <Row gap="12" vertical="center">
-                  <Icon onBackground="neutral-weak" name="email" size="s" />
-                  <SmartLink href={`mailto:${person.email}`}>
-                    <Text variant="body-default-s">{person.email}</Text>
-                  </SmartLink>
+              {/* macOS Window Title Bar */}
+              <Row
+                fillWidth
+                paddingX="16"
+                paddingY="12"
+                horizontal="between"
+                vertical="center"
+                style={{
+                  borderBottom: "1px solid var(--neutral-alpha-medium)",
+                }}
+              >
+                <Row gap="8" vertical="center">
+                  <div
+                    style={{
+                      width: "10px",
+                      height: "10px",
+                      borderRadius: "999px",
+                      background: "#FF5F56",
+                      opacity: 0.85,
+                    }}
+                  />
+                  <div
+                    style={{
+                      width: "10px",
+                      height: "10px",
+                      borderRadius: "999px",
+                      background: "#FFBD2E",
+                      opacity: 0.85,
+                    }}
+                  />
+                  <div
+                    style={{
+                      width: "10px",
+                      height: "10px",
+                      borderRadius: "999px",
+                      background: "#27C93F",
+                      opacity: 0.85,
+                    }}
+                  />
                 </Row>
-              )}
-              {person.phone && (
-                <Row gap="12" vertical="center">
-                  <Icon onBackground="neutral-weak" name="phone" size="s" />
-                  <SmartLink href={`tel:${person.phone.replace(/-/g, "")}`}>
-                    <Text variant="body-default-s">{person.phone}</Text>
-                  </SmartLink>
-                </Row>
-              )}
-              {person.website && (
-                <Row gap="12" vertical="center">
-                  <Icon onBackground="neutral-weak" name="globe" size="s" />
-                  <SmartLink href={person.website}>
-                    <Text variant="body-default-s">
-                      {person.website.replace(/^https?:\/\//, "")}
-                    </Text>
-                  </SmartLink>
-                </Row>
-              )}
-              {(person.address || person.location) && (
-                <Row gap="12" vertical="center">
-                  <Icon onBackground="neutral-weak" name="mapPin" size="s" />
-                  <Text variant="body-default-s">{person.address || person.location}</Text>
-                </Row>
-              )}
-            </Column>
+                <Text variant="label-default-xs" onBackground="neutral-weak">
+                  ~/about
+                </Text>
+              </Row>
 
-            {home.tableOfContent.display && (
-              <Column s={{ hide: true }} fillWidth paddingX="8">
-                <TableOfContents structure={structure} about={home} />
+              {/* Window Content */}
+              <Column fillWidth gap="m" padding="20" horizontal="center">
+                <Avatar
+                  src={person.avatar}
+                  size="xl"
+                  style={{
+                    border: "1px solid var(--neutral-alpha-medium)",
+                  }}
+                />
+                <Column fillWidth gap="12" paddingTop="4">
+                  {person.email && (
+                    <Row gap="12" vertical="center" style={{ color: "var(--link-color)" }}>
+                      <Icon name="email" size="s" />
+                      <SmartLink
+                        href={`mailto:${person.email}`}
+                        style={{ color: "var(--link-color)", cursor: "pointer" }}
+                      >
+                        <Text variant="body-default-s">{person.email}</Text>
+                      </SmartLink>
+                    </Row>
+                  )}
+                  {person.phone && (
+                    <Row gap="12" vertical="center" style={{ color: "var(--link-color)" }}>
+                      <Icon name="phone" size="s" />
+                      <SmartLink
+                        href={`tel:${person.phone.replace(/-/g, "")}`}
+                        style={{ color: "var(--link-color)", cursor: "pointer" }}
+                      >
+                        <Text variant="body-default-s">{person.phone}</Text>
+                      </SmartLink>
+                    </Row>
+                  )}
+                  {(person.address || person.location) && (
+                    <Row gap="12" vertical="center">
+                      <Icon onBackground="neutral-weak" name="mapPin" size="s" />
+                      <Text variant="body-default-s" onBackground="neutral-weak">
+                        {person.address || person.location}
+                      </Text>
+                    </Row>
+                  )}
+                  {social.length > 0 && (
+                    <Row gap="8" vertical="center" paddingTop="4">
+                      {social
+                        .filter((item) => item.essential && item.name !== "Email")
+                        .map(
+                          (item) =>
+                            item.link && (
+                              <IconButton
+                                key={item.name}
+                                href={item.link}
+                                icon={item.icon}
+                                size="m"
+                                variant="secondary"
+                                tooltip={item.name}
+                              />
+                            ),
+                        )}
+                    </Row>
+                  )}
+                </Column>
+
+                {home.tableOfContent.display && (
+                  <Column s={{ hide: true }} fillWidth gap="12">
+                    <div
+                      style={{
+                        width: "100%",
+                        height: "1px",
+                        background: "var(--neutral-alpha-medium)",
+                      }}
+                    />
+                    <TableOfContents structure={structure} about={home} />
+                  </Column>
+                )}
               </Column>
-            )}
+            </Column>
           </Column>
         )}
-        <Column className={styles.blockAlign} flex={9} maxWidth={40}>
+        <Column className={styles.blockAlign} flex={9} maxWidth={42}>
           <Column
             id={home.intro.title}
             fillWidth
@@ -212,110 +354,100 @@ export default function Home() {
             >
               {person.role}
             </Text>
-            {social.length > 0 && (
+            {person.roles && person.roles.length > 0 && (
               <Row
                 className={styles.blockAlign}
                 paddingTop="20"
                 paddingBottom="8"
                 gap="8"
                 wrap
-                horizontal="center"
+                horizontal="start"
+                s={{ horizontal: "center" }}
                 fitWidth
                 data-border="rounded"
               >
-                {social
-                  .filter((item) => item.essential)
-                  .map(
-                    (item) =>
-                      item.link && (
-                        <React.Fragment key={item.name}>
-                          <Row s={{ hide: true }}>
-                            <Button
-                              key={item.name}
-                              href={item.link}
-                              prefixIcon={item.icon}
-                              label={item.name}
-                              size="s"
-                              weight="default"
-                              variant="secondary"
-                            />
-                          </Row>
-                          <Row hide s={{ hide: false }}>
-                            <IconButton
-                              size="l"
-                              key={`${item.name}-icon`}
-                              href={item.link}
-                              icon={item.icon}
-                              variant="secondary"
-                            />
-                          </Row>
-                        </React.Fragment>
-                      ),
-                  )}
+                {person.roles.map((role, index) => (
+                  <Tag
+                    key={index}
+                    size="l"
+                    radius="full"
+                    paddingX="16"
+                    paddingY="8"
+                    background="surface"
+                    border="neutral-alpha-medium"
+                  >
+                    {role}
+                  </Tag>
+                ))}
               </Row>
             )}
           </Column>
 
           {home.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
+            <Column fillWidth textVariant="body-default-l" marginBottom="40">
               {home.intro.description}
             </Column>
           )}
 
           {home.work.display && (
             <>
-              <Heading as="h2" id={home.work.title} variant="display-strong-s" marginBottom="m">
-                {home.work.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
+              <SectionHeader id={home.work.title} title={home.work.title} icon="briefcase" />
+              <Column fillWidth marginBottom="40">
                 {home.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    <Column as="ul" gap="16">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
+                  <TimelineItem
+                    key={`${experience.company}-${experience.role}-${index}`}
+                    isLast={index === home.work.experiences.length - 1}
+                  >
+                    <Column fillWidth gap="12">
+                      <Row fillWidth horizontal="between" vertical="end" wrap gap="8">
+                        <Column gap="2">
+                          <Text id={experience.company} variant="heading-strong-l">
+                            {experience.company}
                           </Text>
-                        ),
+                          <Text variant="body-default-m" onBackground="neutral-weak">
+                            {experience.role}
+                          </Text>
+                        </Column>
+                        <Text variant="body-default-s" onBackground="neutral-weak">
+                          {experience.timeframe}
+                        </Text>
+                      </Row>
+                      <Column as="ul" gap="12" paddingLeft="16" margin="0">
+                        {experience.achievements.map(
+                          (achievement: React.ReactNode, achIndex: number) => (
+                            <Text
+                              as="li"
+                              variant="body-default-m"
+                              key={`${experience.company}-${achIndex}`}
+                            >
+                              {achievement}
+                            </Text>
+                          ),
+                        )}
+                      </Column>
+                      {experience.images && experience.images.length > 0 && (
+                        <Row fillWidth paddingTop="s" gap="12" wrap>
+                          {experience.images.map((image, imgIndex) => (
+                            <Row
+                              key={imgIndex}
+                              border="neutral-medium"
+                              radius="m"
+                              minWidth={image.width}
+                              height={image.height}
+                            >
+                              <Media
+                                enlarge
+                                radius="m"
+                                sizes={image.width.toString()}
+                                alt={image.alt}
+                                src={image.src}
+                              />
+                            </Row>
+                          ))}
+                        </Row>
                       )}
                     </Column>
-                    {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
+                  </TimelineItem>
                 ))}
               </Column>
             </>
@@ -323,25 +455,20 @@ export default function Home() {
 
           {home.projects?.display && featuredProjects.length > 0 && (
             <>
-              <Row
-                fillWidth
-                horizontal="between"
-                vertical="center"
-                marginBottom="m"
-                wrap
-                gap="12"
-              >
-                <Heading as="h2" id={home.projects.title} variant="display-strong-s">
-                  {home.projects.title}
-                </Heading>
-                <Button
-                  href="/projects"
-                  variant="secondary"
-                  size="s"
-                  suffixIcon="arrowRight"
-                  label="View all projects"
-                />
-              </Row>
+              <SectionHeader
+                id={home.projects.title}
+                title={home.projects.title}
+                icon="squares"
+                rightSlot={
+                  <Button
+                    href="/projects"
+                    variant="secondary"
+                    size="s"
+                    suffixIcon="arrowRight"
+                    label="View all projects"
+                  />
+                }
+              />
               <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth marginBottom="40">
                 {featuredProjects.map((post) => {
                   const thumbnail =
@@ -371,10 +498,10 @@ export default function Home() {
                           />
                         )}
                         <Column gap="4" fillWidth>
-                          <Text variant="heading-strong-s">{post.metadata.title}</Text>
+                          <Text variant="heading-strong-m">{post.metadata.title}</Text>
                           {post.metadata.summary && (
                             <Text
-                              variant="body-default-xs"
+                              variant="body-default-s"
                               onBackground="neutral-weak"
                               style={{
                                 display: "-webkit-box",
@@ -397,19 +524,22 @@ export default function Home() {
 
           {home.studies.display && (
             <>
-              <Heading as="h2" id={home.studies.title} variant="display-strong-s" marginBottom="m">
-                {home.studies.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
+              <SectionHeader id={home.studies.title} title={home.studies.title} icon="academicCap" />
+              <Column fillWidth marginBottom="40">
                 {home.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
+                  <TimelineItem
+                    key={`${institution.name}-${index}`}
+                    isLast={index === home.studies.institutions.length - 1}
+                  >
+                    <Column fillWidth gap="4">
+                      <Text id={institution.name} variant="heading-strong-l">
+                        {institution.name}
+                      </Text>
+                      <Text variant="body-default-m" onBackground="neutral-weak">
+                        {institution.description}
+                      </Text>
+                    </Column>
+                  </TimelineItem>
                 ))}
               </Column>
             </>
@@ -417,17 +547,14 @@ export default function Home() {
 
           {home.technical.display && (
             <>
-              <Heading
-                as="h2"
+              <SectionHeader
                 id={home.technical.title}
-                variant="display-strong-s"
-                marginBottom="40"
-              >
-                {home.technical.title}
-              </Heading>
+                title={home.technical.title}
+                icon="codeBracket"
+              />
               <Column fillWidth gap="l" marginBottom="40">
                 {home.technical.skills.map((skill, index) => (
-                  <Column key={`${skill}-${index}`} fillWidth gap="4">
+                  <Column key={`${skill.title}-${index}`} fillWidth gap="8">
                     <Text id={skill.title} variant="heading-strong-l">
                       {skill.title}
                     </Text>
@@ -437,9 +564,19 @@ export default function Home() {
                       </Text>
                     )}
                     {skill.tags && skill.tags.length > 0 && (
-                      <Row wrap gap="8" paddingTop="8">
+                      <Row wrap gap="8" paddingTop="4">
                         {skill.tags.map((tag, tagIndex) => (
-                          <Tag key={`${skill.title}-${tagIndex}`} size="l" prefixIcon={tag.icon}>
+                          <Tag
+                            key={`${skill.title}-${tagIndex}`}
+                            size="l"
+                            radius="full"
+                            paddingX="16"
+                            paddingY="8"
+                            gap="8"
+                            background="surface"
+                            border="neutral-alpha-medium"
+                            prefixIcon={tag.icon}
+                          >
                             {tag.name}
                           </Tag>
                         ))}
@@ -474,27 +611,16 @@ export default function Home() {
 
           {home.softSkills?.display && (
             <>
-              <Heading
-                as="h2"
+              <SectionHeader
                 id={home.softSkills.title}
-                variant="display-strong-s"
-                marginBottom="m"
-              >
-                {home.softSkills.title}
-              </Heading>
-              <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth>
+                title={home.softSkills.title}
+                icon="sparkles"
+              />
+              <Grid columns={2} s={{ columns: 1 }} gap="20" fillWidth>
                 {home.softSkills.skills.map((skill, index) => (
-                  <Column
-                    key={`${skill.title}-${index}`}
-                    fillWidth
-                    gap="4"
-                    padding="16"
-                    radius="m"
-                    border="neutral-alpha-medium"
-                    background="surface"
-                  >
-                    <Text variant="heading-strong-s">{skill.title}</Text>
-                    <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Column key={`${skill.title}-${index}`} fillWidth gap="4">
+                    <Text variant="heading-strong-m">{skill.title}</Text>
+                    <Text variant="body-default-m" onBackground="neutral-weak">
                       {skill.description}
                     </Text>
                   </Column>
