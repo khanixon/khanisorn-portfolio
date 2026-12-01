@@ -9,6 +9,9 @@ export {
   social,
 } from "./content";
 
+export { getLocalizedContent } from "./translations";
+export type { UIStrings } from "./translations";
+
 export {
   baseURL,
   dataStyle,

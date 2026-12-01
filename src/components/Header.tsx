@@ -8,6 +8,8 @@ import { blog, display, contact, home, projects, routes } from "@/resources";
 
 import styles from "./Header.module.scss";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle";
+import type { Locale } from "@/utils/i18n";
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -44,6 +46,22 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const [locale, setLocale] = useState<Locale>("th");
+
+  useEffect(() => {
+    const read = () => {
+      const match = document.cookie.match(/(?:^|;\s*)locale=(th|en)/);
+      setLocale(match?.[1] === "en" ? "en" : "th");
+    };
+    read();
+    const id = setInterval(read, 400);
+    return () => clearInterval(id);
+  }, []);
+
+  const navLabels =
+    locale === "en"
+      ? { home: "About Me", projects: "Projects", blog: "Blog", contact: "Contact" }
+      : { home: home.label, projects: projects.label, blog: blog.label, contact: contact.label };
 
   return (
     <>
@@ -91,7 +109,7 @@ export const Header = () => {
                       size="l"
                       prefixIcon="home"
                       href="/"
-                      label={home.label}
+                      label={navLabels.home}
                       selected={pathname === "/"}
                     />
                   </Row>
@@ -109,7 +127,7 @@ export const Header = () => {
                       size="l"
                       prefixIcon="grid"
                       href="/projects"
-                      label={projects.label}
+                      label={navLabels.projects}
                       selected={pathname.startsWith("/projects")}
                     />
                   </Row>
@@ -131,7 +149,7 @@ export const Header = () => {
                       size="l"
                       prefixIcon="book"
                       href="/blog"
-                      label={blog.label}
+                      label={navLabels.blog}
                       selected={pathname.startsWith("/blog")}
                     />
                   </Row>
@@ -153,7 +171,7 @@ export const Header = () => {
                       size="l"
                       prefixIcon="person"
                       href="/contact"
-                      label={contact.label}
+                      label={navLabels.contact}
                       selected={pathname.startsWith("/contact")}
                     />
                   </Row>
@@ -167,12 +185,9 @@ export const Header = () => {
                   </Row>
                 </>
               )}
-              {display.themeSwitcher && (
-                <>
-                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
-                  <ThemeToggle />
-                </>
-              )}
+              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+              <LanguageToggle />
+              {display.themeSwitcher && <ThemeToggle />}
             </Row>
           </Row>
         </Row>
