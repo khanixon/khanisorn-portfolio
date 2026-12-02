@@ -1,10 +1,10 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
+import remarkGfm from "remark-gfm";
 import { slugify as transliterate } from "transliteration";
 
 import {
   Heading,
-  HeadingLink,
   Text,
   InlineCode,
   CodeBlock,
@@ -85,16 +85,50 @@ function slugify(str: string): string {
   }).replace(/\-\-+/g, "-"); // Replace multiple - with single -
 }
 
+const headingVariantMap = {
+  h1: "display-strong-m",
+  h2: "display-strong-xs",
+  h3: "heading-strong-l",
+  h4: "heading-strong-m",
+  h5: "heading-strong-s",
+  h6: "heading-strong-s",
+} as const;
+
 function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
   const CustomHeading = ({
     children,
     ...props
-  }: Omit<React.ComponentProps<typeof HeadingLink>, "as" | "id">) => {
+  }: Omit<React.ComponentProps<typeof Heading>, "as" | "id">) => {
     const slug = slugify(children as string);
+    if (as === "h2") {
+      return (
+        <Column fillWidth gap="12" marginTop="32" marginBottom="12">
+          <Heading as="h2" id={slug} variant={headingVariantMap.h2} onBackground="neutral-strong" {...props}>
+            {children}
+          </Heading>
+          <div
+            style={{
+              width: "100%",
+              height: "1px",
+              background: "var(--neutral-alpha-medium)",
+            }}
+          />
+        </Column>
+      );
+    }
+
     return (
-      <HeadingLink marginTop="24" marginBottom="12" as={as} id={slug} {...props}>
+      <Heading
+        marginTop="24"
+        marginBottom="8"
+        as={as}
+        id={slug}
+        variant={headingVariantMap[as]}
+        onBackground="neutral-strong"
+        {...props}
+      >
         {children}
-      </HeadingLink>
+      </Heading>
     );
   };
 
@@ -118,7 +152,20 @@ function createParagraph({ children }: TextProps) {
 }
 
 function createInlineCode({ children }: { children: ReactNode }) {
-  return <InlineCode>{children}</InlineCode>;
+  return (
+    <code
+      style={{
+        fontFamily: "var(--font-code)",
+        fontSize: "0.875em",
+        padding: "0.15em 0.4em",
+        borderRadius: "4px",
+        background: "var(--neutral-alpha-weak)",
+        color: "var(--neutral-on-background-strong)",
+      }}
+    >
+      {children}
+    </code>
+  );
 }
 
 function createCodeBlock(props: any) {
@@ -132,8 +179,11 @@ function createCodeBlock(props: any) {
 
     return (
       <CodeBlock
+        compact
+        radius="m"
         marginTop="8"
         marginBottom="16"
+        className="mdx-code-block"
         codes={[
           {
             code: children,
@@ -147,7 +197,24 @@ function createCodeBlock(props: any) {
   }
 
   // Fallback for other pre tags or empty code blocks
-  return <pre {...props} />;
+  return (
+    <pre
+      className="mdx-pre"
+      style={{
+        marginTop: "0.5rem",
+        marginBottom: "1rem",
+        padding: "0.875rem 1rem",
+        borderRadius: "var(--radius-m)",
+        background: "var(--neutral-alpha-weak)",
+        overflowX: "auto",
+        fontFamily: "var(--font-code)",
+        fontSize: "0.875rem",
+        lineHeight: "1.65",
+        color: "var(--neutral-on-background-strong)",
+      }}
+      {...props}
+    />
+  );
 }
 
 function createList(as: "ul" | "ol") {
@@ -172,25 +239,96 @@ function createHR() {
 
 function createTable({ children }: { children: ReactNode }) {
   return (
-    <div style={{ width: "100%", overflowX: "auto", marginBottom: "1.5rem" }}>
-      <table style={{ minWidth: "100%", borderCollapse: "collapse" }}>{children}</table>
+    <div
+      style={{
+        width: "100%",
+        overflowX: "auto",
+        marginTop: "1.25rem",
+        marginBottom: "1.5rem",
+      }}
+    >
+      <table style={{ width: "100%", minWidth: "100%", borderCollapse: "collapse" }}>
+        {children}
+      </table>
     </div>
   );
 }
 
 function createTh({ children }: { children: ReactNode }) {
   return (
-    <th style={{ padding: "0.75rem", borderBottom: "1px solid var(--neutral-border-medium)", textAlign: "left" }}>
-      <Text variant="label-strong-s" onBackground="neutral-strong">{children}</Text>
+    <th
+      style={{
+        padding: "0.5rem 0.75rem",
+        borderBottom: "1px solid var(--neutral-alpha-medium)",
+        textAlign: "left",
+      }}
+    >
+      <Text variant="label-strong-s" onBackground="neutral-strong">
+        {children}
+      </Text>
     </th>
   );
 }
 
 function createTd({ children }: { children: ReactNode }) {
   return (
-    <td style={{ padding: "0.75rem", borderBottom: "1px solid var(--neutral-border-weak)" }}>
-      <Text variant="body-default-s" onBackground="neutral-medium">{children}</Text>
+    <td
+      style={{
+        padding: "0.625rem 0.75rem",
+        borderBottom: "1px solid var(--neutral-alpha-weak)",
+        verticalAlign: "top",
+      }}
+    >
+      <Text variant="body-default-s" onBackground="neutral-medium" style={{ lineHeight: "1.6" }}>
+        {children}
+      </Text>
     </td>
+  );
+}
+
+function createBlockquote({ children }: { children: ReactNode }) {
+  return (
+    <blockquote
+      className="mdx-callout"
+      style={{
+        margin: "1.25rem 0",
+        padding: "0.25rem 0 0.25rem 1rem",
+        borderLeft: "3px solid var(--brand-on-background-weak)",
+      }}
+    >
+      {children}
+    </blockquote>
+  );
+}
+
+function Callout({
+  title,
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Column
+      fillWidth
+      paddingY="4"
+      paddingLeft="16"
+      gap="4"
+      marginY="16"
+      className="mdx-callout"
+      style={{
+        borderLeft: "3px solid var(--brand-on-background-weak)",
+      }}
+    >
+      {title && (
+        <Text variant="label-strong-s" onBackground="brand-weak">
+          {title}
+        </Text>
+      )}
+      <Column gap="4" fillWidth>
+        {children}
+      </Column>
+    </Column>
   );
 }
 
@@ -210,9 +348,11 @@ const components = {
   ul: createList("ul") as any,
   li: createListItem as any,
   hr: createHR as any,
+  blockquote: createBlockquote as any,
   table: createTable as any,
   th: createTh as any,
   td: createTd as any,
+  Callout,
   Heading,
   Text,
   CodeBlock,
@@ -236,5 +376,16 @@ type CustomMDXProps = MDXRemoteProps & {
 };
 
 export function CustomMDX(props: CustomMDXProps) {
-  return <MDXRemote options={{ blockJS: false }} {...props} components={{ ...components, ...(props.components || {}) }} />;
+  return (
+    <MDXRemote
+      options={{
+        blockJS: false,
+        mdxOptions: {
+          remarkPlugins: [remarkGfm],
+        },
+      }}
+      {...props}
+      components={{ ...components, ...(props.components || {}) }}
+    />
+  );
 }

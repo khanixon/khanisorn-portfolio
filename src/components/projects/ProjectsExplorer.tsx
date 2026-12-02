@@ -14,7 +14,7 @@ import {
 } from "@once-ui-system/core";
 import type { UIStrings } from "@/resources";
 
-interface ProjectItem {
+export interface ProjectItem {
   slug: string;
   content: string;
   metadata: {
@@ -62,7 +62,7 @@ function ProjectSectionHeader({ title }: { title: string }) {
   );
 }
 
-function ExplorerProjectCard({
+export function ExplorerProjectCard({
   post,
   allProjects,
   priority,

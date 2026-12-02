@@ -9,11 +9,16 @@ type Team = {
   linkedIn: string;
 };
 
+type TeamItem = string | Team;
+
 type Metadata = {
   title: string;
   subtitle?: string;
   project_type?: string;
+  case_study_type?: string;
   publishedAt: string;
+  updatedAt?: string;
+  timeframe?: string;
   summary: string;
   thumbnail?: string;
   cover?: string;
@@ -21,7 +26,7 @@ type Metadata = {
   image?: string;
   images: string[];
   tag?: string;
-  team: Team[];
+  team: TeamItem[];
   link?: string;
   googlePlay?: string;
   appStore?: string;
@@ -87,7 +92,10 @@ function readMDXFile(filePath: string) {
     title: data.title || "",
     subtitle: data.subtitle || "",
     project_type: data.project_type || "",
+    case_study_type: data.case_study_type || "",
     publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt || "",
+    timeframe: data.timeframe || data.duration || data.timeline_weeks || data.timeline || "",
     summary: data.summary || "",
     thumbnail: data.thumbnail || "",
     cover: data.cover || "",

@@ -28,6 +28,13 @@ export interface UIStrings {
   filterProjectTypeLabel: string;
   caseStudiesLabel: string;
   externalLinksLabel: string;
+  toolsLabel: string;
+  publishedAtLabel: string;
+  updatedAtLabel: string;
+  timeframeLabel: string;
+  teamLabel: string;
+  previousLabel: string;
+  nextLabel: string;
   clearFilters: string;
   moreProjectsTitle: string;
   moreProjectsDescription: string;
@@ -109,7 +116,14 @@ export function getLocalizedContent(locale: Locale): {
         filterRoleLabel: "สายงาน",
         filterProjectTypeLabel: "ประเภท",
         caseStudiesLabel: "Case Studies",
-        externalLinksLabel: "ลิงก์ภายนอก",
+        externalLinksLabel: "ลิงก์ที่เกี่ยวข้อง",
+        toolsLabel: "เครื่องมือและเทคโนโลยี",
+        publishedAtLabel: "วันที่เผยแพร่",
+        updatedAtLabel: "อัปเดตล่าสุด",
+        timeframeLabel: "ระยะเวลา",
+        teamLabel: "ทีม",
+        previousLabel: "ก่อนหน้า",
+        nextLabel: "ถัดไป",
         clearFilters: "ล้างตัวกรอง",
         moreProjectsTitle: "ผลงานเพิ่มเติมอยู่ระหว่างจัดทำ",
         moreProjectsDescription:
@@ -309,6 +323,13 @@ export function getLocalizedContent(locale: Locale): {
       filterProjectTypeLabel: "Type",
       caseStudiesLabel: "Case Studies",
       externalLinksLabel: "Links",
+      toolsLabel: "Tools & Stack",
+      publishedAtLabel: "Published",
+      updatedAtLabel: "Updated",
+      timeframeLabel: "Timeframe",
+      teamLabel: "Team",
+      previousLabel: "Previous",
+      nextLabel: "Next",
       clearFilters: "Clear filters",
       moreProjectsTitle: "Additional Projects in Progress",
       moreProjectsDescription:

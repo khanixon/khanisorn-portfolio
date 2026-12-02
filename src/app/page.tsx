@@ -178,7 +178,7 @@ export default async function Home() {
             className={`${styles.avatar} profile-sidebar-col`}
             position="sticky"
             fitHeight
-            style={{ top: "96px", alignSelf: "flex-start", width: "320px", flexShrink: 0 }}
+            style={{ top: "96px", alignSelf: "flex-start", width: "360px", flexShrink: 0 }}
             s={{ position: "relative", style: { top: "auto", width: "100%", minWidth: 0 } }}
             xs={{ style: { top: "auto", width: "100%", minWidth: 0 } }}
             paddingX="m"
@@ -566,7 +566,7 @@ export default async function Home() {
                   </SmartLink>
                 }
               />
-              <Grid columns={2} s={{ columns: 1 }} gap="16" fillWidth marginBottom="40">
+              <Grid columns={2} m={{ columns: 1 }} s={{ columns: 1 }} gap="16" fillWidth marginBottom="40">
                 {featuredProjects.map((post) => {
                   const thumbnail =
                     post.metadata.thumbnail ||

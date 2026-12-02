@@ -74,7 +74,13 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
       <Text
         variant="label-default-xs"
         onBackground="neutral-weak"
-        style={{ letterSpacing: "0.06em", textTransform: "uppercase" }}
+        style={{
+          fontSize: "0.72rem",
+          fontWeight: 600,
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+          opacity: 0.7,
+        }}
       >
         {label}
       </Text>

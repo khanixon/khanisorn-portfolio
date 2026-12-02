@@ -66,9 +66,14 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
   }
 
   const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
+    post.metadata.team
+      ?.filter(
+        (member): member is { name: string; role: string; avatar: string; linkedIn: string } =>
+          typeof member === "object" && Boolean(member?.avatar),
+      )
+      .map((member) => ({
+        src: member.avatar,
+      })) || [];
 
   return (
     <Row fillWidth>

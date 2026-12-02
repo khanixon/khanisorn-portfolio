@@ -32,20 +32,19 @@ export default async function Blog() {
         }}
       />
       <Column fillWidth gap="12">
-        <Heading variant="display-strong-m" onBackground="neutral-strong">
+        <Heading as="h1" variant="display-strong-m" onBackground="neutral-strong">
           {ui.blogPageTitle}
         </Heading>
-        <Text variant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "42rem" }}>
-          {ui.blogPageSubtitle}
-        </Text>
         <div
           style={{
             width: "100%",
             height: "1px",
             background: "var(--neutral-alpha-medium)",
-            marginTop: "8px",
           }}
         />
+        <Text variant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "42rem" }}>
+          {ui.blogPageSubtitle}
+        </Text>
       </Column>
 
       <Column
@@ -69,7 +68,7 @@ export default async function Blog() {
         </div>
 
         <Column gap="8" horizontal="center" align="center" style={{ maxWidth: "34rem" }}>
-          <Heading variant="display-strong-xs" onBackground="neutral-strong" align="center">
+          <Heading as="h2" variant="heading-strong-l" onBackground="neutral-strong" align="center">
             {ui.blogComingSoonTitle}
           </Heading>
           <Text

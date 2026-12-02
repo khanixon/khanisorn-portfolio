@@ -1,5 +1,5 @@
-import { Column } from "@once-ui-system/core";
-import { ProjectCard } from "@/components";
+import { Grid } from "@once-ui-system/core";
+import { ExplorerProjectCard } from "@/components/projects/ProjectsExplorer";
 import { getLocalizedProjects } from "@/utils/utils";
 import type { Locale } from "@/utils/i18n";
 
@@ -10,7 +10,8 @@ interface ProjectListProps {
 }
 
 export function ProjectList({ range, exclude, locale = "th" }: ProjectListProps) {
-  let allProjects = getLocalizedProjects(locale).filter((post) => !post.metadata.parent);
+  const rawProjects = getLocalizedProjects(locale);
+  let allProjects = rawProjects.filter((post) => !post.metadata.parent);
 
   // Exclude by slug (exact match)
   if (exclude && exclude.length > 0) {
@@ -26,29 +27,15 @@ export function ProjectList({ range, exclude, locale = "th" }: ProjectListProps)
     : sortedProjects;
 
   return (
-    <Column fillWidth gap="xl" marginBottom="40" paddingX="l">
+    <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} fillWidth gap="20" marginBottom="40">
       {displayedProjects.map((post, index) => (
-        <ProjectCard
-          priority={index < 2}
+        <ExplorerProjectCard
           key={post.slug}
-          href={`/projects/${post.slug}`}
-          images={
-            post.metadata.images?.length > 0
-              ? post.metadata.images
-              : post.metadata.cover
-                ? [post.metadata.cover]
-                : []
-          }
-          title={post.metadata.title}
-          description={post.metadata.summary}
-          content={post.content}
-          avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
-          link={post.metadata.link || ""}
-          googlePlay={post.metadata.googlePlay || ""}
-          appStore={post.metadata.appStore || ""}
-          links={post.metadata.links || []}
+          post={post}
+          allProjects={rawProjects}
+          priority={index < 2}
         />
       ))}
-    </Column>
+    </Grid>
   );
 }
