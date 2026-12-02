@@ -32,7 +32,7 @@ export function ProjectSidebarNav({ subpages }: ProjectSidebarNavProps) {
             aria-current={isActive ? "page" : undefined}
             style={{
               display: "block",
-              padding: "8px 12px",
+              padding: "10px 14px",
               borderRadius: "var(--radius-s)",
               background: isActive ? "var(--brand-alpha-weak)" : "transparent",
               textDecoration: "none",
@@ -40,7 +40,7 @@ export function ProjectSidebarNav({ subpages }: ProjectSidebarNavProps) {
           >
             <Row horizontal="between" vertical="center" gap="8">
               <Text
-                variant={isActive ? "label-strong-s" : "label-default-s"}
+                variant={isActive ? "label-strong-m" : "label-default-m"}
                 onBackground={isActive ? "brand-weak" : "neutral-medium"}
                 className="project-sidebar-link-text"
                 style={{ lineHeight: "1.45" }}

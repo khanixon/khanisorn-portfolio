@@ -219,7 +219,7 @@ export default async function Project({
           position="sticky"
           gap="16"
           m={{ hide: true }}
-          style={{ width: "240px", flexShrink: 0, top: "96px", alignSelf: "flex-start", zIndex: 2 }}
+          style={{ width: "280px", flexShrink: 0, top: "96px", alignSelf: "flex-start", zIndex: 2 }}
         >
           {subpages.length > 1 && <ProjectSidebarNav subpages={subpages} />}
         </Column>
@@ -533,7 +533,7 @@ export default async function Project({
           position="sticky"
           gap="16"
           m={{ hide: true }}
-          style={{ width: "260px", flexShrink: 0, top: "96px", alignSelf: "flex-start" }}
+          style={{ width: "280px", flexShrink: 0, top: "96px", alignSelf: "flex-start" }}
         >
           <ProjectTableOfContents key={`${post.slug}-${locale}`} label={ui.onThisPage} />
         </Column>
