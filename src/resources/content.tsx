@@ -85,15 +85,12 @@ const home: Home = {
     description: (
       <>
         Full-stack Developer ประสบการณ์กว่า 4 ปีในการออกแบบและพัฒนา Digital Product ทั้ง Web และ
-        Mobile Application รวมถึงระบบ Backend และ Infrastructure บน Cloud โดยเคยร่วมพัฒนาผลิตภัณฑ์
-        ในอุตสาหกรรม Logistics และ Automotive เป็นประสบการณ์เสริมที่ช่วยให้เข้าใจโจทย์ธุรกิจและผู้ใช้งานได้อย่างลึกซึ้ง
+        Mobile Application ตั้งแต่ UX/UI, Backend ไปจนถึง Cloud Infrastructure
+        โดยมีประสบการณ์ร่วมพัฒนาระบบในกลุ่ม Logistics และ Automotive
         <br />
         <br />
-        สามารถทำงานและบริหารจัดการโปรเจกต์ได้ด้วยตนเอง (Self-Directed) ตั้งแต่การรับ requirement, ออกแบบ
-        UX/UI ให้สอดคล้องกับ Design System, พัฒนาระบบ Frontend/Backend, ไปจนถึงกระบวนการ Deploy ขึ้น
-        Production และ Store ต่างๆ นอกจากนี้ยังให้ความสำคัญกับการสื่อสารข้ามสายงาน (Cross-Functional
-        Communication) การแก้ปัญหาที่ต้นเหตุ (Problem Solving) และมุ่งมั่นเรียนรู้เทคโนโลยีใหม่ๆ
-        เพื่อยกระดับคุณภาพงานอย่างต่อเนื่อง
+        ถนัดการทำงานแบบครบวงจรด้วยตนเอง (End-to-End) ตั้งแต่เก็บ Requirement, ออกแบบ, พัฒนา จนถึง
+        Deploy ขึ้น Production และ Store พร้อมให้ความสำคัญกับการสื่อสารในทีมและการแก้ปัญหาอย่างตรงจุด
       </>
     ),
   },

@@ -198,7 +198,7 @@ export function ShowcaseGallery({
                           onBackground="neutral-weak"
                           style={{
                             display: "-webkit-box",
-                            WebkitLineClamp: 2,
+                            WebkitLineClamp: 1,
                             WebkitBoxOrient: "vertical",
                             overflow: "hidden",
                             lineHeight: "1.5",

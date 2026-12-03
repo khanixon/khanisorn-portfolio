@@ -207,16 +207,14 @@ export function getLocalizedContent(locale: Locale): {
       title: "Introduction",
       description: (
         <>
-          Full-stack Developer with 4+ years of experience designing and building Digital Products,
-          spanning Web and Mobile Applications, Backend systems, and Cloud Infrastructure—with
-          domain experience in Logistics and Automotive that adds practical depth to understanding
-          business and user needs.
+          Full-stack Developer with 4+ years of experience building Digital Products across Web
+          and Mobile Applications—from UX/UI and Backend systems to Cloud Infrastructure, with
+          domain experience in Logistics and Automotive.
           <br />
           <br />
-          Self-directed across the entire product lifecycle—from requirement gathering and UX/UI
-          design aligned with Design Systems, to Frontend/Backend engineering, CI/CD automation,
-          and production/app-store releases. Strong emphasis on cross-functional communication,
-          root-cause problem solving, and continuous learning.
+          Experienced in owning projects end-to-end—from requirements and design through
+          engineering and production/store releases—with a focus on clear collaboration and
+          practical problem solving.
         </>
       ),
     },

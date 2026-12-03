@@ -1,4 +1,4 @@
-import { Icon, Row, SmartLink, Text } from "@once-ui-system/core";
+import { IconButton, Row, Text } from "@once-ui-system/core";
 import { person, social } from "@/resources";
 import styles from "./Footer.module.scss";
 
@@ -8,16 +8,12 @@ export const Footer = () => {
   return (
     <Row
       as="footer"
-      data-theme="dark"
+      className="site-footer"
       fillWidth
       paddingY="8"
       paddingX="16"
       horizontal="center"
       s={{ direction: "column" }}
-      style={{
-        background: "#121318",
-        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-      }}
     >
       <Row
         className={styles.mobile}
@@ -40,18 +36,22 @@ export const Footer = () => {
         </Text>
         <Row gap="8" vertical="center">
           {social
-            .filter((item) => item.essential && item.link)
+            .filter((item) => item.link && item.name !== "Email")
             .map((item) => (
-              <SmartLink
+              <span
                 key={item.name}
-                href={item.link}
-                unstyled
-                className="card-icon-btn has-tooltip"
-                aria-label={item.name}
+                className="has-tooltip"
+                style={{ display: "inline-flex" }}
               >
-                <Icon name={item.icon} size="s" />
+                <IconButton
+                  href={item.link}
+                  icon={item.icon}
+                  aria-label={item.name}
+                  size="s"
+                  variant="ghost"
+                />
                 <span className="tooltip-bubble">{item.name}</span>
-              </SmartLink>
+              </span>
             ))}
         </Row>
       </Row>

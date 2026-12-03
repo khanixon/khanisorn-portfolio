@@ -777,6 +777,31 @@ a.card-icon-btn:hover * {
   filter: hue-rotate(-12deg) contrast(1.24) saturate(1.0) brightness(0.84);
 }
 
+.site-footer {
+  background: #121318;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f6f5f8;
+  --neutral-on-background-strong: #f6f5f8;
+  --neutral-on-background-medium: #dcdbe3;
+  --neutral-on-background-weak: #a8a7b5;
+}
+
+.site-footer a,
+.site-footer button {
+  color: #e7e6eb !important;
+}
+
+.site-footer a:hover,
+.site-footer button:hover {
+  color: #ffffff !important;
+}
+
+.site-footer .tooltip-bubble {
+  background: #1d1e24;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f6f5f8 !important;
+}
+
 .project-article > :first-child {
   margin-top: 0 !important;
 }

@@ -260,7 +260,7 @@ export default async function Home() {
                   </Text>
                   {person.roles && person.roles.length > 0 && (
                     <Row
-                      paddingTop="8"
+                      paddingTop="2"
                       gap="8"
                       wrap
                       horizontal="center"
@@ -413,7 +413,7 @@ export default async function Home() {
           <Column
             s={{ hide: true }}
             fillWidth
-            marginBottom="l"
+            marginBottom="m"
           >
             {home.calendar.display && (
               <Row
@@ -453,7 +453,7 @@ export default async function Home() {
             {person.roles && person.roles.length > 0 && (
               <Row
                 className={styles.blockAlign}
-                paddingTop="m"
+                paddingTop="8"
                 gap="8"
                 wrap
                 horizontal="start"
