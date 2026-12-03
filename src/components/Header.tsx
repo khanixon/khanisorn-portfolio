@@ -4,7 +4,7 @@ import { Icon, Line, Row, Text, ToggleButton } from "@once-ui-system/core";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { blog, display, contact, home, projects, routes } from "@/resources";
+import { display, contact, home, projects, routes } from "@/resources";
 
 import styles from "./Header.module.scss";
 import { ThemeToggle } from "./ThemeToggle";
@@ -60,8 +60,8 @@ export const Header = () => {
 
   const navLabels =
     locale === "en"
-      ? { home: "About Me", projects: "Projects", blog: "Blog", contact: "Contact" }
-      : { home: home.label, projects: projects.label, blog: blog.label, contact: contact.label };
+      ? { home: "About Me", projects: "Projects", showcase: "Showcase", contact: "Contact" }
+      : { home: home.label, projects: projects.label, showcase: "ตัวอย่างงาน", contact: contact.label };
 
   return (
     <>
@@ -142,19 +142,19 @@ export const Header = () => {
                   </Row>
                 </>
               )}
-              {routes["/blog"] && (
+              {routes["/showcase"] && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       size="l"
-                      href="/blog"
-                      selected={pathname.startsWith("/blog")}
-                      className={`nav-item ${pathname.startsWith("/blog") ? "nav-item-selected" : ""}`}
+                      href="/showcase"
+                      selected={pathname.startsWith("/showcase") || pathname.startsWith("/blog")}
+                      className={`nav-item ${pathname.startsWith("/showcase") || pathname.startsWith("/blog") ? "nav-item-selected" : ""}`}
                     >
                       <Row gap="8" vertical="center">
-                        <Icon name="book" size="s" onBackground="neutral-weak" />
+                        <Icon name="gallery" size="s" onBackground="neutral-weak" />
                         <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
-                          {navLabels.blog}
+                          {navLabels.showcase}
                         </Text>
                       </Row>
                     </ToggleButton>
@@ -162,9 +162,9 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       size="l"
-                      prefixIcon="book"
-                      href="/blog"
-                      selected={pathname.startsWith("/blog")}
+                      prefixIcon="gallery"
+                      href="/showcase"
+                      selected={pathname.startsWith("/showcase") || pathname.startsWith("/blog")}
                     />
                   </Row>
                 </>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
 import { ProjectsExplorer } from "@/components";
 import { getLocalizedProjects } from "@/utils/utils";
@@ -24,7 +25,7 @@ export default async function Projects() {
   });
 
   return (
-    <Column maxWidth="m" paddingX="m" fillWidth gap="32">
+    <Column maxWidth="m" paddingX="m" fillWidth gap="m">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -42,19 +43,21 @@ export default async function Projects() {
         <Heading variant="display-strong-m" onBackground="neutral-strong">
           {localizedProjects.title}
         </Heading>
+        <div
+          style={{
+            width: "48px",
+            height: "3px",
+            background: "var(--brand-on-background-weak)",
+            borderRadius: "2px",
+          }}
+        />
         <Text variant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "42rem" }}>
           {ui.projectsPageSubtitle}
         </Text>
-        <div
-          style={{
-            width: "100%",
-            height: "1px",
-            background: "var(--neutral-alpha-medium)",
-            marginTop: "8px",
-          }}
-        />
       </Column>
-      <ProjectsExplorer allProjects={sortedProjects} ui={ui} />
+      <Suspense fallback={null}>
+        <ProjectsExplorer allProjects={sortedProjects} ui={ui} />
+      </Suspense>
     </Column>
   );
 }

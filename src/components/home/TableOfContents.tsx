@@ -75,11 +75,11 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
         variant="label-default-xs"
         onBackground="neutral-weak"
         style={{
-          fontSize: "0.72rem",
+          fontSize: "0.75rem",
           fontWeight: 600,
-          letterSpacing: "0.08em",
+          letterSpacing: "0.06em",
           textTransform: "uppercase",
-          opacity: 0.7,
+          opacity: 0.6,
         }}
       >
         {label}
@@ -101,8 +101,8 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
                 onBackground={isActive ? "brand-weak" : "neutral-weak"}
               />
               <Text
-                variant="label-strong-s"
-                onBackground={isActive ? "brand-weak" : "neutral-medium"}
+                variant="label-strong-m"
+                onBackground={isActive ? "brand-weak" : "neutral-weak"}
               >
                 {section.title}
               </Text>
@@ -113,13 +113,15 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
                   <Flex
                     l={{ hide: true }}
                     key={itemIndex}
-                    style={{ cursor: "pointer", opacity: 0.7 }}
+                    style={{ cursor: "pointer" }}
                     className={styles.hover}
                     gap="12"
                     vertical="center"
                     onClick={() => scrollTo(item, 80)}
                   >
-                    <Text variant="body-default-s">{item}</Text>
+                    <Text variant="body-default-s" onBackground="neutral-weak">
+                      {item}
+                    </Text>
                   </Flex>
                 ))}
               </Column>

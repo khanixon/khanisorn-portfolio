@@ -1,5 +1,5 @@
-import { Grid } from "@once-ui-system/core";
 import { ExplorerProjectCard } from "@/components/projects/ProjectsExplorer";
+import { getLocalizedContent } from "@/resources";
 import { getLocalizedProjects } from "@/utils/utils";
 import type { Locale } from "@/utils/i18n";
 
@@ -10,6 +10,7 @@ interface ProjectListProps {
 }
 
 export function ProjectList({ range, exclude, locale = "th" }: ProjectListProps) {
+  const { ui } = getLocalizedContent(locale);
   const rawProjects = getLocalizedProjects(locale);
   let allProjects = rawProjects.filter((post) => !post.metadata.parent);
 
@@ -27,15 +28,16 @@ export function ProjectList({ range, exclude, locale = "th" }: ProjectListProps)
     : sortedProjects;
 
   return (
-    <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} fillWidth gap="20" marginBottom="40">
+    <div className="projects-cards-grid" style={{ marginBottom: "40px" }}>
       {displayedProjects.map((post, index) => (
         <ExplorerProjectCard
           key={post.slug}
           post={post}
           allProjects={rawProjects}
           priority={index < 2}
+          caseStudyTypes={ui.caseStudyTypes}
         />
       ))}
-    </Grid>
+    </div>
   );
 }

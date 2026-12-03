@@ -12,7 +12,7 @@ const person: Person = {
     "DevOps & Cloud",
     "AI Workflow Builder",
   ],
-  avatar: "/images/avatar.jpg", // Make sure this image exists
+  avatar: "/images/avatar.webp", // Make sure this image exists
   email: "khanixon@gmail.com",
   phone: "063-516-7320",
   website: "https://khanisorn.me",
@@ -65,7 +65,7 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "เกี่ยวกับฉัน",
   title: `${person.name}'s Portfolio`,
-  description: `Full-stack Developer with 3+ years experience in Backend, DevOps & Cross-platform Development`,
+  description: `Full-stack Developer with 4+ years experience in Digital Products, Web/Mobile Apps & Cloud Infrastructure`,
 
   tableOfContent: {
     display: true,
@@ -84,10 +84,9 @@ const home: Home = {
     title: "แนะนำตัว",
     description: (
       <>
-        Full-stack Developer ประสบการณ์กว่า 3 ปี ในอุตสาหกรรม Logistics และ Automotive
-        เชี่ยวชาญการออกแบบและพัฒนา Web / Mobile Application พร้อมความสามารถด้าน Backend และการวางระบบ
-        Infrastructure บน Cloud มีความเข้าใจในการสร้างผลิตภัณฑ์ดิจิทัลที่ตอบโจทย์ผู้ใช้งาน ผ่านการวิเคราะห์ ออกแบบ
-        และพัฒนาอย่างเป็นระบบ
+        Full-stack Developer ประสบการณ์กว่า 4 ปีในการออกแบบและพัฒนา Digital Product ทั้ง Web และ
+        Mobile Application รวมถึงระบบ Backend และ Infrastructure บน Cloud โดยเคยร่วมพัฒนาผลิตภัณฑ์
+        ในอุตสาหกรรม Logistics และ Automotive เป็นประสบการณ์เสริมที่ช่วยให้เข้าใจโจทย์ธุรกิจและผู้ใช้งานได้อย่างลึกซึ้ง
         <br />
         <br />
         สามารถทำงานและบริหารจัดการโปรเจกต์ได้ด้วยตนเอง (Self-Directed) ตั้งแต่การรับ requirement, ออกแบบ

@@ -3,6 +3,8 @@ import path from "node:path";
 import { Column, Heading, Icon, Meta, Row, Schema, SmartLink, Text } from "@once-ui-system/core";
 import { baseURL, contact, getLocalizedContent, person } from "@/resources";
 import { getLocale } from "@/utils/i18n";
+import { resolveLinkIcon, resolveLinkLogo } from "@/utils/iconResolver";
+import { BrandMark } from "@/components/BrandMark";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -16,8 +18,8 @@ export async function generateMetadata() {
 
 function getContactIllustrationSrc(): string {
   const candidates = [
-    "/images/illustrations/contact-phone.jpeg",
-    "/images/illustrations/contact-phone.jpg",
+    "/images/illustrations/contact.png",
+    "/images/illustrations/contact.webp",
     "/images/illustrations/contact-phone.png",
     "/images/illustrations/contact-phone.webp",
   ];
@@ -27,7 +29,7 @@ function getContactIllustrationSrc(): string {
       return relPath;
     }
   }
-  return "/images/illustrations/processing-status.jpeg";
+  return "/images/illustrations/processing-status.png";
 }
 
 export default async function Contact() {
@@ -52,7 +54,7 @@ export default async function Contact() {
   ];
 
   return (
-    <Column maxWidth="m" paddingX="m" fillWidth gap="32">
+    <Column maxWidth="m" paddingX="m" fillWidth gap="l">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -72,6 +74,14 @@ export default async function Contact() {
         <Heading variant="display-strong-m" onBackground="neutral-strong">
           {ui.contactPageTitle}
         </Heading>
+        <div
+          style={{
+            width: "48px",
+            height: "3px",
+            background: "var(--brand-on-background-weak)",
+            borderRadius: "2px",
+          }}
+        />
 
         <Text
           variant="body-default-m"
@@ -107,8 +117,19 @@ export default async function Contact() {
       </Column>
 
       {/* Minimal Channel List + Right Illustration Slot */}
-      <Row fillWidth gap="32" wrap vertical="center">
-        <Column fillWidth gap="0" style={{ flex: "1 1 320px" }}>
+      <Row
+        fillWidth
+        gap="m"
+        wrap
+        vertical="center"
+        s={{ direction: "column", horizontal: "center", gap: "l" }}
+      >
+        <Column
+          fillWidth
+          gap="0"
+          style={{ flex: "1 1 340px", maxWidth: "540px" }}
+          s={{ style: { flex: "0 1 auto", maxWidth: "100%" } }}
+        >
           {channels.map((item, index) => (
             <SmartLink
               key={item.name}
@@ -135,7 +156,12 @@ export default async function Contact() {
               >
                 <Row gap="16" vertical="center">
                   <span className="contact-row-accent">
-                    <Icon name={item.icon} size="s" onBackground="neutral-strong" />
+                    <BrandMark
+                      logoSrc={resolveLinkLogo(item.link, item.name)}
+                      fallbackIcon={item.icon || resolveLinkIcon(item.link, item.name)}
+                      size={22}
+                      onBackground="neutral-weak"
+                    />
                   </span>
                   <Column gap="2">
                     <Text
@@ -150,8 +176,11 @@ export default async function Contact() {
                     </Text>
                   </Column>
                 </Row>
-                <span className="contact-row-arrow">
-                  <Icon name="arrowUpRight" size="xs" onBackground="neutral-weak" />
+                <span
+                  className="contact-row-arrow"
+                  style={{ display: "inline-flex", alignItems: "center" }}
+                >
+                  <Icon name="arrowRight" size="s" onBackground="neutral-weak" />
                 </span>
               </Row>
             </SmartLink>
@@ -162,11 +191,12 @@ export default async function Contact() {
           <Column
             horizontal="center"
             align="center"
-            style={{ width: "240px", maxWidth: "100%", flexShrink: 0 }}
+            style={{ width: "300px", maxWidth: "100%", flexShrink: 0 }}
           >
             <img
               src={illustrationSrc}
               alt={ui.contactPageTitle}
+              className="illustration-rich"
               style={{
                 width: "100%",
                 height: "auto",

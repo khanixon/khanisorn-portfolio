@@ -17,6 +17,7 @@ import {
   Text,
 } from "@once-ui-system/core";
 import { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectTableOfContents } from "@/components/projects/ProjectTableOfContents";
 import { CustomMDX, ProjectSidebarNav, ScrollToHash } from "@/components";
@@ -25,6 +26,13 @@ import { baseURL, getLocalizedContent, home, person, projects } from "@/resource
 import { formatDate } from "@/utils/formatDate";
 import { getLocalizedProjects } from "@/utils/utils";
 import { getLocale } from "@/utils/i18n";
+import {
+  resolveLinkIcon,
+  resolveLinkLogo,
+  resolveTechIcon,
+  resolveTechLogo,
+} from "@/utils/iconResolver";
+import { BrandMark } from "@/components/BrandMark";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getLocalizedProjects("th");
@@ -68,7 +76,7 @@ export default async function Project({
     : routeParams.slug || "";
 
   const locale = await getLocale();
-  const { ui, projects: localizedProjects } = getLocalizedContent(locale);
+  const { ui } = getLocalizedContent(locale);
   const allPosts = getLocalizedProjects(locale);
   const post = allPosts.find((post) => post.slug === slugPath);
 
@@ -81,15 +89,17 @@ export default async function Project({
   const parentPost = allPosts.find((p) => p.slug === parentSlug);
   const projectType = post.metadata.project_type || post.metadata.subtitle || "Mobile App";
   const projectTitle = parentPost?.metadata.title || post.metadata.title;
+  const translateCaseStudyType = (raw?: string) => {
+    if (!raw) return "";
+    return ui.caseStudyTypes?.[raw] || raw;
+  };
   const isOverview = post.slug === parentSlug;
-  const caseStudyType = post.metadata.case_study_type || post.metadata.title;
+  const caseStudyType = translateCaseStudyType(post.metadata.case_study_type || post.metadata.title);
 
   const externalLinks =
-    post.metadata.external_links && post.metadata.external_links.length > 0
-      ? post.metadata.external_links
-      : post.metadata.links && post.metadata.links.length > 0
-        ? post.metadata.links
-        : parentPost?.metadata.external_links || parentPost?.metadata.links || [];
+    post.metadata.links !== undefined
+      ? post.metadata.links
+      : post.metadata.external_links || [];
   const platforms =
     post.metadata.platforms && post.metadata.platforms.length > 0
       ? post.metadata.platforms
@@ -126,15 +136,44 @@ export default async function Project({
   };
 
   // Find all pages belonging to this project
-  const subpages = allPosts
+  const projectPages = allPosts
     .filter((p) => p.slug === parentSlug || p.metadata.parent === parentSlug)
-    .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0))
-    .map((p) => ({
-      title: p.slug === parentSlug ? ui.overview : p.metadata.title,
+    .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0));
+
+  const subpages = projectPages.map((p) => {
+    const rawType = p.metadata.case_study_type || (p.slug === parentSlug ? "Overview" : "");
+    return {
+      title: rawType
+        ? translateCaseStudyType(rawType)
+        : p.slug === parentSlug
+          ? ui.overview
+          : p.metadata.title,
       description: p.metadata.summary,
       slug: p.slug,
       order: p.metadata.order || 0,
-    }));
+      caseStudyType: rawType,
+    };
+  });
+
+  const sidebarExternalLinks = (() => {
+    const seen = new Set<string>();
+    const result: { label: string; url: string }[] = [];
+    for (const p of projectPages) {
+      const pageLinks =
+        p.metadata.links !== undefined
+          ? p.metadata.links
+          : p.metadata.external_links || [];
+      for (const item of pageLinks) {
+        const dedupeKey = item.url.startsWith("mailto:")
+          ? item.url.split("?")[0].toLowerCase()
+          : item.url.replace(/\/+$/, "");
+        if (seen.has(dedupeKey)) continue;
+        seen.add(dedupeKey);
+        result.push(item);
+      }
+    }
+    return result;
+  })();
 
   const currentSubpageIndex = subpages.findIndex((s) => s.slug === post.slug);
   const prevSubpage = currentSubpageIndex > 0 ? subpages[currentSubpageIndex - 1] : null;
@@ -170,62 +209,118 @@ export default async function Project({
         }}
       />
 
-      <Column maxWidth="m" gap="16" horizontal="center" align="center" paddingX="m">
-        <Row gap="8" vertical="center" horizontal="center" wrap>
-          <SmartLink href="/projects" unstyled className="breadcrumb-link">
-            <Text variant="label-strong-m" onBackground="neutral-weak">
-              {localizedProjects.label}
-            </Text>
-          </SmartLink>
-          <Text variant="label-default-m" onBackground="neutral-weak">/</Text>
-          <SmartLink href="/projects" unstyled className="breadcrumb-link">
-            <Text variant="label-strong-m" onBackground="neutral-weak">
-              {projectType}
-            </Text>
-          </SmartLink>
-          <Text variant="label-default-m" onBackground="neutral-weak">/</Text>
-          {isOverview ? (
-            <Text variant="label-strong-m" onBackground="brand-weak">
-              {projectTitle}
-            </Text>
-          ) : (
-            <>
-              <SmartLink href={`/projects/${parentSlug}`} unstyled className="breadcrumb-link">
-                <Text variant="label-strong-m" onBackground="neutral-weak">
-                  {projectTitle}
-                </Text>
-              </SmartLink>
-              <Text variant="label-default-m" onBackground="neutral-weak">/</Text>
-              <Text variant="label-strong-m" onBackground="brand-weak">
-                {caseStudyType}
-              </Text>
-            </>
-          )}
-        </Row>
-
-        <Heading as="h1" variant="display-strong-m" align="center" onBackground="neutral-strong">
-          {post.metadata.title}
-        </Heading>
-
-        <Text variant="body-default-m" onBackground="neutral-medium" align="center" style={{ lineHeight: "1.65" }}>
-          {post.metadata.summary}
-        </Text>
-      </Column>
-
       <Row fillWidth>
         <Column
-          paddingRight="24"
-          fitHeight
-          position="sticky"
-          gap="16"
+          paddingX="m"
+          gap="20"
           m={{ hide: true }}
-          style={{ width: "280px", flexShrink: 0, top: "96px", alignSelf: "flex-start", zIndex: 2 }}
+          className="project-sidebar-col"
+          style={{ width: "300px", flexShrink: 0, zIndex: 2 }}
         >
-          {subpages.length > 1 && <ProjectSidebarNav subpages={subpages} />}
+          <Link
+            href="/projects"
+            className="project-sidebar-back-link"
+            style={{
+              display: "inline-flex",
+              width: "fit-content",
+              padding: "4px 10px",
+              textDecoration: "none",
+              opacity: 0.75,
+            }}
+          >
+            <Row vertical="center" gap="8">
+              <span
+                className="project-sidebar-back-arrow"
+                style={{ display: "inline-flex", transform: "rotate(180deg)" }}
+              >
+                <Icon
+                  name="arrowRight"
+                  size="s"
+                  onBackground="neutral-weak"
+                  className="project-sidebar-back-icon"
+                />
+              </span>
+              <Text
+                variant="label-default-m"
+                onBackground="neutral-weak"
+                className="project-sidebar-back-text"
+                style={{ lineHeight: "1.4" }}
+              >
+                {ui.projectsCountLabel}
+              </Text>
+            </Row>
+          </Link>
+
+          <Column
+            fitHeight
+            position="sticky"
+            style={{ top: "96px", alignSelf: "flex-start", width: "100%" }}
+          >
+            <ProjectSidebarNav
+              subpages={subpages.length > 1 ? subpages : []}
+              label={ui.caseStudiesLabel}
+              externalLinks={sidebarExternalLinks}
+              externalLinksLabel={ui.externalLinksLabel}
+            />
+          </Column>
         </Column>
 
         <Row fillWidth horizontal="center" style={{ minWidth: 0 }}>
-          <Column as="section" maxWidth="m" paddingX="m" fillWidth horizontal="center" gap="l">
+          <Column as="section" maxWidth="m" paddingX="m" fillWidth horizontal="center" gap="m">
+            <Column fillWidth gap="16" horizontal="center" align="center">
+              <Row gap="8" vertical="center" horizontal="center" wrap>
+                <SmartLink
+                  href={`/projects?type=${encodeURIComponent(projectType)}`}
+                  unstyled
+                  className="breadcrumb-link"
+                >
+                  <Text variant="label-default-m" onBackground="neutral-weak">
+                    {projectType}
+                  </Text>
+                </SmartLink>
+                <Text variant="label-default-m" onBackground="neutral-weak">/</Text>
+                {isOverview ? (
+                  <Text variant="label-strong-m" onBackground="brand-weak">
+                    {projectTitle}
+                  </Text>
+                ) : (
+                  <>
+                    <SmartLink href={`/projects/${parentSlug}`} unstyled className="breadcrumb-link">
+                      <Text variant="label-default-m" onBackground="neutral-weak">
+                        {projectTitle}
+                      </Text>
+                    </SmartLink>
+                    <Text variant="label-default-m" onBackground="neutral-weak">/</Text>
+                    <Text variant="label-strong-m" onBackground="brand-weak">
+                      {caseStudyType}
+                    </Text>
+                  </>
+                )}
+              </Row>
+
+              <Heading as="h1" variant="display-strong-m" align="center" onBackground="neutral-strong">
+                {post.metadata.title}
+              </Heading>
+
+              <div
+                style={{
+                  width: "32px",
+                  height: "3px",
+                  background: "var(--brand-on-background-weak)",
+                  borderRadius: "2px",
+                }}
+              />
+
+              <Text
+                variant="body-default-m"
+                onBackground="neutral-medium"
+                align="center"
+                style={{ lineHeight: "1.65" }}
+              >
+                {post.metadata.summary}
+              </Text>
+            </Column>
+
             {heroCover && (
               <Media priority aspectRatio="16 / 9" radius="m" enlarge alt={post.metadata.title} src={heroCover} />
             )}
@@ -346,21 +441,29 @@ export default async function Project({
                       </Text>
                     </Row>
                     <Row gap="8" wrap style={{ flex: "1 1 200px" }}>
-                      {tools.map((tool) => (
-                        <span
-                          key={tool}
-                          style={{
-                            padding: "2px 8px",
-                            borderRadius: "4px",
-                            background: "var(--neutral-alpha-weak)",
-                            color: "var(--neutral-on-background-strong)",
-                            fontSize: "0.8125rem",
-                            lineHeight: "1.5",
-                          }}
-                        >
-                          {tool}
-                        </span>
-                      ))}
+                      {tools.map((tool) => {
+                        const toolLogo = resolveTechLogo(tool);
+                        const toolIcon = resolveTechIcon(tool);
+                        return (
+                          <span
+                            key={tool}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "6px",
+                              padding: "2px 8px",
+                              borderRadius: "4px",
+                              background: "var(--neutral-alpha-weak)",
+                              color: "var(--neutral-on-background-strong)",
+                              fontSize: "0.8125rem",
+                              lineHeight: "1.5",
+                            }}
+                          >
+                            <BrandMark logoSrc={toolLogo} fallbackIcon={toolIcon} size={14} />
+                            {tool}
+                          </span>
+                        );
+                      })}
                     </Row>
                   </Row>
                 )}
@@ -392,20 +495,30 @@ export default async function Project({
                       className="project-card external-link-card"
                       style={{ height: "100%" }}
                     >
-                      <Column gap="4" style={{ minWidth: 0 }}>
-                        <Text
-                          variant="heading-strong-s"
-                          onBackground="neutral-strong"
-                          className="external-link-title"
-                        >
-                          {item.label}
-                        </Text>
-                        <Text variant="label-default-xs" onBackground="neutral-weak">
-                          {formatLinkHost(item.url)}
-                        </Text>
-                      </Column>
-                      <span className="external-link-arrow">
-                        <Icon name="arrowUpRight" size="s" onBackground="neutral-weak" />
+                      <Row gap="12" vertical="center" style={{ minWidth: 0 }}>
+                        <BrandMark
+                          logoSrc={resolveLinkLogo(item.url, item.label)}
+                          fallbackIcon={resolveLinkIcon(item.url, item.label)}
+                          size={22}
+                        />
+                        <Column gap="4" style={{ minWidth: 0 }}>
+                          <Text
+                            variant="heading-strong-s"
+                            onBackground="neutral-strong"
+                            className="external-link-title"
+                          >
+                            {item.label}
+                          </Text>
+                          <Text variant="label-default-xs" onBackground="neutral-weak">
+                            {formatLinkHost(item.url)}
+                          </Text>
+                        </Column>
+                      </Row>
+                      <span
+                        className="external-link-arrow"
+                        style={{ display: "inline-flex", alignItems: "center" }}
+                      >
+                        <Icon name="arrowUpRightFromSquare" size="s" onBackground="neutral-weak" />
                       </span>
                     </Row>
                   </SmartLink>
@@ -414,7 +527,7 @@ export default async function Project({
             )}
 
             {/* Content */}
-            <Column as="article" maxWidth="s" fillWidth>
+            <Column as="article" maxWidth="s" fillWidth marginTop="l" className="project-article">
               <CustomMDX source={post.content} />
             </Column>
 
@@ -440,7 +553,11 @@ export default async function Project({
                     >
                       <span
                         className="external-link-arrow"
-                        style={{ display: "inline-flex", transform: "rotate(180deg)" }}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          transform: "rotate(180deg)",
+                        }}
                       >
                         <Icon name="arrowRight" size="s" onBackground="neutral-weak" />
                       </span>
@@ -496,7 +613,10 @@ export default async function Project({
                           {nextSubpage.title}
                         </Text>
                       </Column>
-                      <span className="external-link-arrow">
+                      <span
+                        className="external-link-arrow"
+                        style={{ display: "inline-flex", alignItems: "center" }}
+                      >
                         <Icon name="arrowRight" size="s" onBackground="neutral-weak" />
                       </span>
                     </Row>
@@ -528,12 +648,12 @@ export default async function Project({
 
         {/* Table of Content */}
         <Column
-          paddingLeft="24"
+          paddingX="m"
           fitHeight
           position="sticky"
           gap="16"
           m={{ hide: true }}
-          style={{ width: "280px", flexShrink: 0, top: "96px", alignSelf: "flex-start" }}
+          style={{ width: "300px", flexShrink: 0, top: "96px", marginTop: "44px", alignSelf: "flex-start" }}
         >
           <ProjectTableOfContents key={`${post.slug}-${locale}`} label={ui.onThisPage} />
         </Column>

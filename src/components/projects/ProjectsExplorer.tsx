@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Column,
-  Grid,
   Heading,
   Icon,
   Media,
@@ -13,6 +13,7 @@ import {
   Text,
 } from "@once-ui-system/core";
 import type { UIStrings } from "@/resources";
+import { resolveProjectInternalLinks } from "@/utils/projectLinks";
 
 export interface ProjectItem {
   slug: string;
@@ -21,6 +22,7 @@ export interface ProjectItem {
     title: string;
     subtitle?: string;
     project_type?: string;
+    case_study_type?: string;
     publishedAt: string;
     summary: string;
     thumbnail?: string;
@@ -66,10 +68,12 @@ export function ExplorerProjectCard({
   post,
   allProjects,
   priority,
+  caseStudyTypes,
 }: {
   post: ProjectItem;
   allProjects: ProjectItem[];
   priority?: boolean;
+  caseStudyTypes?: Record<string, string>;
 }) {
   const imageSrc =
     post.metadata.cover ||
@@ -78,23 +82,10 @@ export function ExplorerProjectCard({
     post.metadata.image ||
     "";
 
-  const internalLinks = useMemo(() => {
-    if (post.metadata.internal_links && post.metadata.internal_links.length > 0) {
-      return post.metadata.internal_links;
-    }
-    const children = allProjects
-      .filter((p) => p.metadata.parent === post.slug)
-      .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0));
-    return children.map((p) => ({
-      label: p.metadata.title,
-      url: `/projects/${p.slug}`,
-    }));
-  }, [post, allProjects]);
-
-  const externalLinks =
-    post.metadata.external_links && post.metadata.external_links.length > 0
-      ? post.metadata.external_links
-      : post.metadata.links || [];
+  const internalLinks = useMemo(
+    () => resolveProjectInternalLinks(post, allProjects, caseStudyTypes),
+    [post, allProjects, caseStudyTypes],
+  );
 
   return (
     <Column
@@ -139,8 +130,13 @@ export function ExplorerProjectCard({
         </div>
       )}
 
-      <Column fillWidth gap="16" padding="16" flex={1}>
+      <Column fillWidth gap="12" padding="16" flex={1}>
         <Column gap="8" fillWidth style={{ pointerEvents: "none" }}>
+          {(post.metadata.project_type || post.metadata.subtitle) && (
+            <Text variant="label-default-xs" onBackground="brand-weak">
+              {post.metadata.project_type || post.metadata.subtitle}
+            </Text>
+          )}
           <Row gap="8" vertical="center">
             <Text
               variant="heading-strong-m"
@@ -170,9 +166,10 @@ export function ExplorerProjectCard({
           )}
         </Column>
 
-        {(internalLinks.length > 0 || externalLinks.length > 0) && (
-          <Column
+        {internalLinks.length > 0 && (
+          <Row
             gap="8"
+            wrap
             paddingTop="4"
             style={{
               marginTop: "auto",
@@ -181,155 +178,140 @@ export function ExplorerProjectCard({
               pointerEvents: "none",
             }}
           >
-            {internalLinks.length > 0 && (
-              <Row gap="8" wrap>
-                {internalLinks.map((item, idx) => (
-                  <SmartLink
-                    key={`${post.slug}-int-${idx}`}
-                    href={item.url}
-                    unstyled
-                    className="card-link-btn"
-                  >
-                    <Text variant="label-strong-s">{item.label}</Text>
-                    <Icon name="arrowRight" size="xs" />
-                  </SmartLink>
-                ))}
-              </Row>
-            )}
-            {externalLinks.length > 0 && (
-              <Row gap="8" wrap>
-                {externalLinks.map((item, idx) => (
-                  <SmartLink
-                    key={`${post.slug}-ext-${idx}`}
-                    href={item.url}
-                    unstyled
-                    className="card-link-btn"
-                  >
-                    <Text variant="label-strong-s">{item.label}</Text>
-                    <Icon name="arrowUpRightFromSquare" size="xs" />
-                  </SmartLink>
-                ))}
-              </Row>
-            )}
-          </Column>
+            {internalLinks.map((item, idx) => (
+              <SmartLink
+                key={`${post.slug}-int-${idx}`}
+                href={item.url}
+                unstyled
+                className="card-link-btn"
+              >
+                <Text variant="label-strong-s">{item.label}</Text>
+                <Icon name="arrowRight" size="xs" />
+              </SmartLink>
+            ))}
+          </Row>
         )}
       </Column>
     </Column>
   );
 }
 
-function FilterDropdown({
+function FilterChipRow({
+  icon,
   label,
   allLabel,
   options,
-  value,
-  onChange,
+  selected,
+  onSelect,
+  hasDivider = false,
 }: {
+  icon: string;
   label: string;
   allLabel: string;
   options: string[];
-  value: string | null;
-  onChange: (next: string | null) => void;
+  selected: string | null;
+  onSelect: (next: string | null) => void;
+  hasDivider?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handleOutside = (e: Event) => {
-      if (!containerRef.current?.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const handleWindowBlur = () => setOpen(false);
-
-    document.addEventListener("pointerdown", handleOutside, true);
-    document.addEventListener("focusin", handleOutside, true);
-    document.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("blur", handleWindowBlur);
-    return () => {
-      document.removeEventListener("pointerdown", handleOutside, true);
-      document.removeEventListener("focusin", handleOutside, true);
-      document.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("blur", handleWindowBlur);
-    };
-  }, [open]);
+  if (options.length === 0) return null;
 
   return (
-    <div ref={containerRef} className="project-filter-wrap">
-      <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label={label}
-        className={`project-filter-pill ${value ? "project-filter-pill-active" : ""}`}
-        onClick={() => setOpen((prev) => !prev)}
-      >
-        <span className="project-filter-prefix">{label}:</span>
-        <span className="project-filter-value">{value ?? allLabel}</span>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`project-filter-chevron ${open ? "project-filter-chevron-open" : ""}`}
-          aria-hidden="true"
+    <Column
+      fillWidth
+      gap="12"
+      paddingBottom={hasDivider ? "16" : "0"}
+      style={
+        hasDivider
+          ? { borderBottom: "1px solid var(--neutral-alpha-weak)" }
+          : undefined
+      }
+    >
+      <Row gap="8" vertical="center">
+        <Icon name={icon} size="xs" onBackground="neutral-weak" />
+        <Text variant="label-strong-s" onBackground="neutral-medium">
+          {label}
+        </Text>
+      </Row>
+      <Row gap="12" wrap>
+        <button
+          type="button"
+          onClick={() => onSelect(null)}
+          className={`filter-chip${!selected ? " filter-chip-active" : ""}`}
         >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </button>
-
-      {open && (
-        <div role="listbox" aria-label={label} className="project-filter-menu">
-          <button
-            type="button"
-            role="option"
-            aria-selected={value === null}
-            className={`project-filter-option ${value === null ? "project-filter-option-active" : ""}`}
-            onClick={() => {
-              onChange(null);
-              setOpen(false);
-            }}
-          >
-            {allLabel}
-          </button>
-          {options.map((option) => (
+          <Text variant="label-strong-s">{allLabel}</Text>
+        </button>
+        {options.map((option) => {
+          const isActive = selected === option;
+          return (
             <button
               key={option}
               type="button"
-              role="option"
-              aria-selected={value === option}
-              className={`project-filter-option ${value === option ? "project-filter-option-active" : ""}`}
-              onClick={() => {
-                onChange(option);
-                setOpen(false);
-              }}
+              onClick={() => onSelect(isActive ? null : option)}
+              className={`filter-chip${isActive ? " filter-chip-active" : ""}`}
             >
-              {option}
+              <Text variant="label-strong-s">{option}</Text>
             </button>
-          ))}
-        </div>
-      )}
-    </div>
+          );
+        })}
+      </Row>
+    </Column>
   );
 }
 
 export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null);
-  const [selectedRole, setSelectedRole] = useState<string | null>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
   const [selectedProjectType, setSelectedProjectType] = useState<string | null>(
-    null,
+    () => searchParams.get("type"),
+  );
+  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(
+    () => searchParams.get("platform"),
+  );
+  const [selectedRole, setSelectedRole] = useState<string | null>(
+    () => searchParams.get("role"),
+  );
+  const [showMoreFilters, setShowMoreFilters] = useState<boolean>(
+    () => Boolean(searchParams.get("platform") || searchParams.get("role")),
   );
   const [visibleCount, setVisibleCount] = useState(6);
+
+  useEffect(() => {
+    const nextPlatform = searchParams.get("platform");
+    const nextRole = searchParams.get("role");
+    setSelectedProjectType(searchParams.get("type"));
+    setSelectedPlatform(nextPlatform);
+    setSelectedRole(nextRole);
+    if (nextPlatform || nextRole) {
+      setShowMoreFilters(true);
+    }
+    setVisibleCount(6);
+  }, [searchParams]);
+
+  const updateUrlQuery = (overrides: {
+    type?: string | null;
+    platform?: string | null;
+    role?: string | null;
+  }) => {
+    const nextType = overrides.type !== undefined ? overrides.type : selectedProjectType;
+    const nextPlatform =
+      overrides.platform !== undefined ? overrides.platform : selectedPlatform;
+    const nextRole = overrides.role !== undefined ? overrides.role : selectedRole;
+
+    setSelectedProjectType(nextType);
+    setSelectedPlatform(nextPlatform);
+    setSelectedRole(nextRole);
+    setVisibleCount(6);
+
+    const params = new URLSearchParams();
+    if (nextType) params.set("type", nextType);
+    if (nextPlatform) params.set("platform", nextPlatform);
+    if (nextRole) params.set("role", nextRole);
+
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
   const mainProjects = useMemo(
     () => allProjects.filter((p) => !p.metadata.parent),
@@ -338,6 +320,11 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
 
   const getProjectType = (project: ProjectItem) =>
     project.metadata.project_type || project.metadata.subtitle || "";
+
+  const projectTypes = useMemo(
+    () => Array.from(new Set(mainProjects.map(getProjectType).filter(Boolean))),
+    [mainProjects],
+  );
 
   const platforms = useMemo(
     () =>
@@ -353,70 +340,31 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
     [mainProjects],
   );
 
-  const projectTypes = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          mainProjects
-            .map((p) => p.metadata.project_type || p.metadata.subtitle || "")
-            .filter(Boolean),
-        ),
-      ),
-    [mainProjects],
-  );
-
   const filteredProjects = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return mainProjects.filter((project) => {
       const projectType = getProjectType(project);
-      const haystack = [
-        project.metadata.title,
-        project.metadata.summary,
-        project.metadata.subtitle || "",
-        projectType,
-        ...(project.metadata.platforms || []),
-        ...(project.metadata.roles || []),
-        ...(project.metadata.tools || []),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      const matchesSearch = !q || haystack.includes(q);
+      const matchesType =
+        !selectedProjectType || projectType === selectedProjectType;
       const matchesPlatform =
         !selectedPlatform ||
         (project.metadata.platforms || []).includes(selectedPlatform);
       const matchesRole =
         !selectedRole || (project.metadata.roles || []).includes(selectedRole);
-      const matchesProjectType =
-        !selectedProjectType || projectType === selectedProjectType;
-
-      return (
-        matchesSearch && matchesPlatform && matchesRole && matchesProjectType
-      );
+      return matchesType && matchesPlatform && matchesRole;
     });
-  }, [
-    mainProjects,
-    searchQuery,
-    selectedPlatform,
-    selectedRole,
-    selectedProjectType,
-  ]);
+  }, [mainProjects, selectedProjectType, selectedPlatform, selectedRole]);
 
   const hasActiveFilter = Boolean(
-    searchQuery.trim() ||
-      selectedPlatform ||
-      selectedRole ||
-      selectedProjectType,
+    selectedProjectType || selectedPlatform || selectedRole,
   );
-
   const activeFilterTitle = [
     selectedProjectType,
     selectedPlatform,
     selectedRole,
-    searchQuery.trim() ? `"${searchQuery.trim()}"` : null,
   ]
     .filter(Boolean)
     .join(" · ");
+
   const featuredProjects = filteredProjects.filter((p) => p.metadata.featured);
   const otherProjects = filteredProjects.filter((p) => !p.metadata.featured);
   const displayedList = hasActiveFilter
@@ -427,108 +375,155 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
     visibleCount;
 
   const clearAll = () => {
-    setSearchQuery("");
-    setSelectedPlatform(null);
-    setSelectedRole(null);
-    setSelectedProjectType(null);
-    setVisibleCount(6);
+    updateUrlQuery({ type: null, platform: null, role: null });
   };
 
   return (
-    <Column fillWidth gap="32" marginBottom="40">
-      {/* Search & Filters (Single Compact Row) */}
-      <Row fillWidth gap="8" wrap vertical="center">
-        <div className="project-search-pill">
-          <Icon name="search" size="xs" onBackground="neutral-weak" />
-          <input
-            id="search"
-            type="search"
-            className="project-search-input"
-            placeholder={ui?.searchProjects || "Search projects"}
-            aria-label={ui?.searchProjects || "Search projects"}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+    <Column fillWidth gap="l" marginBottom="40">
+      {/* Filter Chips: Type by default + expandable Platform & Discipline */}
+      {(projectTypes.length > 0 || platforms.length > 0 || roles.length > 0) && (
+        <Column fillWidth gap="0">
+          <Row fillWidth gap="12" horizontal="between" vertical="center" wrap>
+            <Row gap="12" wrap>
+              <button
+                type="button"
+                onClick={clearAll}
+                className={`filter-chip${!hasActiveFilter ? " filter-chip-active" : ""}`}
+              >
+                <Text variant="label-strong-s">{ui?.all || "All"}</Text>
+              </button>
+              {projectTypes.map((type) => {
+                const isActive = selectedProjectType === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => updateUrlQuery({ type: isActive ? null : type })}
+                    className={`filter-chip${isActive ? " filter-chip-active" : ""}`}
+                  >
+                    <Text variant="label-strong-s">{type}</Text>
+                  </button>
+                );
+              })}
+            </Row>
+
+            {(platforms.length > 0 || roles.length > 0) && (
+              <button
+                type="button"
+                onClick={() => setShowMoreFilters((prev) => !prev)}
+                aria-expanded={showMoreFilters}
+                className={`filter-chip${showMoreFilters || selectedPlatform || selectedRole ? " filter-chip-active" : ""}`}
+              >
+                <Text variant="label-strong-s">
+                  {showMoreFilters
+                    ? ui?.hideFiltersLabel || "Hide filters"
+                    : ui?.moreFiltersLabel || "More filters"}
+                </Text>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  style={{
+                    transition: "transform 0.15s ease",
+                    transform: showMoreFilters ? "rotate(180deg)" : "rotate(0deg)",
+                  }}
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            )}
+          </Row>
+
+          {(platforms.length > 0 || roles.length > 0) && (
+            <div
+              className={`accordion-collapse${showMoreFilters ? " is-open" : ""}`}
+              aria-hidden={!showMoreFilters}
+            >
+              <div className="accordion-collapse-inner">
+                <Column
+                  fillWidth
+                  gap="16"
+                  paddingTop="16"
+                  marginTop="16"
+                  style={{ borderTop: "1px solid var(--neutral-alpha-weak)" }}
+                >
+                  <FilterChipRow
+                    icon="squares"
+                    label={ui?.filterPlatformLabel || "Platform"}
+                    allLabel={ui?.allPlatformsLabel || "All Platforms"}
+                    options={platforms}
+                    selected={selectedPlatform}
+                    onSelect={(next) => updateUrlQuery({ platform: next })}
+                    hasDivider={roles.length > 0}
+                  />
+                  <FilterChipRow
+                    icon="briefcase"
+                    label={ui?.filterRoleLabel || "Discipline"}
+                    allLabel={ui?.allRolesLabel || "All Disciplines"}
+                    options={roles}
+                    selected={selectedRole}
+                    onSelect={(next) => updateUrlQuery({ role: next })}
+                  />
+                </Column>
+              </div>
+            </div>
+          )}
+
+          <div
+            style={{
+              width: "100%",
+              height: "1px",
+              background: "var(--neutral-alpha-medium)",
+              marginTop: "20px",
+            }}
           />
-        </div>
-
-        <div className="project-filters-group">
-          {projectTypes.length > 0 && (
-            <FilterDropdown
-              label={ui?.filterProjectTypeLabel || "Type"}
-              allLabel={ui?.all || "All"}
-              options={projectTypes}
-              value={selectedProjectType}
-              onChange={(next) => {
-                setSelectedProjectType(next);
-                setVisibleCount(6);
-              }}
-            />
-          )}
-
-          {platforms.length > 0 && (
-            <FilterDropdown
-              label={ui?.filterPlatformLabel || "Platform"}
-              allLabel={ui?.all || "All"}
-              options={platforms}
-              value={selectedPlatform}
-              onChange={(next) => {
-                setSelectedPlatform(next);
-                setVisibleCount(6);
-              }}
-            />
-          )}
-
-          {roles.length > 0 && (
-            <FilterDropdown
-              label={ui?.filterRoleLabel || "Discipline"}
-              allLabel={ui?.all || "All"}
-              options={roles}
-              value={selectedRole}
-              onChange={(next) => {
-                setSelectedRole(next);
-                setVisibleCount(6);
-              }}
-            />
-          )}
-        </div>
-      </Row>
+        </Column>
+      )}
 
       {/* Featured Projects Section */}
       {!hasActiveFilter && featuredProjects.length > 0 && (
-        <Column fillWidth gap="20">
+        <Column fillWidth gap="m">
           <ProjectSectionHeader
             title={ui?.featuredProjects || "Featured Projects"}
           />
-          <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} fillWidth gap="20">
+          <div className="projects-cards-grid">
             {featuredProjects.map((post, index) => (
               <ExplorerProjectCard
                 key={post.slug}
                 post={post}
                 allProjects={allProjects}
                 priority={index < 2}
+                caseStudyTypes={ui?.caseStudyTypes}
               />
             ))}
-          </Grid>
+          </div>
         </Column>
       )}
 
       {/* Filtered or Other Projects Section */}
-      <Column fillWidth gap="20">
+      <Column fillWidth gap="m">
         <ProjectSectionHeader
           title={
             hasActiveFilter
               ? activeFilterTitle
               : ui?.otherProjects || "Other Projects"
           }
-        />
+          />
         {displayedList.length > 0 || !hasActiveFilter ? (
           <>
-            <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} fillWidth gap="20">
+            <div className="projects-cards-grid">
               {displayedList.map((post) => (
                 <ExplorerProjectCard
                   key={post.slug}
                   post={post}
                   allProjects={allProjects}
+                  caseStudyTypes={ui?.caseStudyTypes}
                 />
               ))}
               {!hasActiveFilter && (
@@ -536,12 +531,12 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
                   fillWidth
                   gap="12"
                   padding="16"
-                  className="projects-explorer-card"
                   style={{ height: "100%", position: "relative" }}
                 >
                   <img
-                    src="/images/illustrations/processing-status.jpeg"
+                    src="/images/illustrations/processing-status.png"
                     alt={ui?.moreProjectsTitle || "Additional Projects in Progress"}
+                    className="illustration-rich"
                     style={{
                       width: "100%",
                       maxWidth: "240px",
@@ -574,7 +569,7 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
                   </Row>
                 </Column>
               )}
-            </Grid>
+            </div>
             {hasMore && (
               <Row horizontal="center" fillWidth paddingTop="m">
                 <button
@@ -599,8 +594,9 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
           >
             <div style={{ width: "220px", maxWidth: "100%" }}>
               <img
-                src="/images/illustrations/processing-status.jpeg"
+                src="/images/illustrations/processing-status.png"
                 alt={ui?.noProjectsFound || "No projects found"}
+                className="illustration-rich"
                 style={{
                   width: "100%",
                   height: "auto",
@@ -621,7 +617,7 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
                 style={{ lineHeight: "1.65" }}
               >
                 {ui?.noProjectsFoundDescription ||
-                  "Try adjusting your search keywords or filters, or reset to view all available projects."}
+                  "Try adjusting your filters or reset to view all available projects."}
               </Text>
             </Column>
 

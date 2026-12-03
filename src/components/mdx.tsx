@@ -292,7 +292,9 @@ function createBlockquote({ children }: { children: ReactNode }) {
       className="mdx-callout"
       style={{
         margin: "1.25rem 0",
-        padding: "0.25rem 0 0.25rem 1rem",
+        padding: "0.75rem 1rem",
+        borderRadius: 0,
+        background: "var(--neutral-alpha-weak)",
         borderLeft: "3px solid var(--brand-on-background-weak)",
       }}
     >
@@ -311,12 +313,14 @@ function Callout({
   return (
     <Column
       fillWidth
-      paddingY="4"
-      paddingLeft="16"
+      paddingY="12"
+      paddingX="16"
+      radius="none"
       gap="4"
       marginY="16"
       className="mdx-callout"
       style={{
+        background: "var(--neutral-alpha-weak)",
         borderLeft: "3px solid var(--brand-on-background-weak)",
       }}
     >

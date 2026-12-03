@@ -100,7 +100,7 @@ function SubHeadingList({
             >
               <Text
                 variant="label-default-s"
-                onBackground={isSubActive ? "brand-weak" : "neutral-medium"}
+                onBackground={isSubActive ? "brand-weak" : "neutral-weak"}
                 style={{
                   fontFamily: "var(--font-heading)",
                   lineHeight: "1.45",
@@ -236,11 +236,11 @@ export function ProjectTableOfContents({
         variant="label-default-xs"
         onBackground="neutral-weak"
         style={{
-          fontSize: "0.72rem",
+          fontSize: "0.75rem",
           fontWeight: 600,
-          letterSpacing: "0.08em",
+          letterSpacing: "0.06em",
           textTransform: "uppercase",
-          opacity: 0.7,
+          opacity: 0.6,
         }}
       >
         {label}
@@ -312,8 +312,8 @@ export function ProjectTableOfContents({
                   }}
                 >
                   <Text
-                    variant="label-strong-s"
-                    onBackground={isSectionActive ? "brand-weak" : "neutral-medium"}
+                    variant="label-strong-m"
+                    onBackground={isSectionActive ? "brand-weak" : "neutral-weak"}
                     style={{
                       lineHeight: "1.45",
                       display: "-webkit-box",
@@ -327,12 +327,19 @@ export function ProjectTableOfContents({
                 </Flex>
               </Row>
 
-              {hasChildren && isOpen && (
-                <SubHeadingList
-                  children={section.children}
-                  activeId={activeId}
-                  onSelect={scrollTo}
-                />
+              {hasChildren && (
+                <div
+                  className={`accordion-collapse${isOpen ? " is-open" : ""}`}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="accordion-collapse-inner">
+                    <SubHeadingList
+                      children={section.children}
+                      activeId={activeId}
+                      onSelect={scrollTo}
+                    />
+                  </div>
+                </div>
               )}
             </Column>
           );

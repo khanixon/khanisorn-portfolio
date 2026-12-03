@@ -36,6 +36,11 @@ export interface UIStrings {
   previousLabel: string;
   nextLabel: string;
   clearFilters: string;
+  moreFiltersLabel: string;
+  hideFiltersLabel: string;
+  allPlatformsLabel: string;
+  allRolesLabel: string;
+  caseStudyTypes: Record<string, string>;
   moreProjectsTitle: string;
   moreProjectsDescription: string;
   contactForMoreCta: string;
@@ -43,6 +48,10 @@ export interface UIStrings {
   blogPageSubtitle: string;
   blogComingSoonTitle: string;
   blogComingSoonDescription: string;
+  showcaseNavLabel: string;
+  showcasePageTitle: string;
+  showcasePageSubtitle: string;
+  showcaseCaseStudyCta: string;
   backToHomeCta: string;
   contactPageTitle: string;
   contactPageSubtitle: string;
@@ -60,6 +69,7 @@ export interface UIStrings {
 }
 
 export function getLocalizedContent(locale: Locale): {
+  person: typeof person;
   home: Home;
   projects: Projects;
   blog: Blog;
@@ -67,6 +77,13 @@ export function getLocalizedContent(locale: Locale): {
   ui: UIStrings;
 } {
   if (locale === "th") {
+    const personTh = {
+      ...person,
+      firstName: "คณิศร",
+      lastName: "จันทร์พรม",
+      name: "คณิศร จันทร์พรม",
+    };
+
     const contactTh = {
       ...contact,
       links: [
@@ -86,6 +103,7 @@ export function getLocalizedContent(locale: Locale): {
     };
 
     return {
+      person: personTh,
       home,
       projects,
       blog,
@@ -108,14 +126,14 @@ export function getLocalizedContent(locale: Locale): {
         onThisPage: "สารบัญหน้านี้",
         overview: "ภาพรวม",
         openToWork: "พร้อมเริ่มงาน",
-        yearsExpLabel: "ปี ประสบการณ์",
+        yearsExpLabel: "ประสบการณ์ (ปี)",
         projectsCountLabel: "โปรเจกต์ทั้งหมด",
         projectsPageSubtitle:
           "รวมผลงานและ Case Study จากประสบการณ์การออกแบบและพัฒนาซอฟต์แวร์ในหลากหลายรูปแบบ ตั้งแต่แนวคิดการออกแบบ การวางโครงสร้างระบบ ไปจนถึงการพัฒนาใช้งานจริง",
         filterPlatformLabel: "แพลตฟอร์ม",
         filterRoleLabel: "สายงาน",
         filterProjectTypeLabel: "ประเภท",
-        caseStudiesLabel: "Case Studies",
+        caseStudiesLabel: "กรณีศึกษา",
         externalLinksLabel: "ลิงก์ที่เกี่ยวข้อง",
         toolsLabel: "เครื่องมือและเทคโนโลยี",
         publishedAtLabel: "วันที่เผยแพร่",
@@ -125,6 +143,19 @@ export function getLocalizedContent(locale: Locale): {
         previousLabel: "ก่อนหน้า",
         nextLabel: "ถัดไป",
         clearFilters: "ล้างตัวกรอง",
+        moreFiltersLabel: "ตัวกรองเพิ่มเติม",
+        hideFiltersLabel: "ซ่อนตัวกรอง",
+        allPlatformsLabel: "ทุกแพลตฟอร์ม",
+        allRolesLabel: "ทุกสายงาน",
+        caseStudyTypes: {
+          Overview: "ภาพรวม",
+          "UX/UI Design": "ออกแบบ UX/UI",
+          "Product Design": "ออกแบบผลิตภัณฑ์",
+          "Frontend Development": "พัฒนาฝั่ง Frontend",
+          "Backend Development": "พัฒนาฝั่ง Backend",
+          Development: "การพัฒนา",
+          "Mobile Development": "พัฒนาแอปมือถือ",
+        },
         moreProjectsTitle: "ผลงานเพิ่มเติมอยู่ระหว่างจัดทำ",
         moreProjectsDescription:
           "ยังมีโครงการอื่นๆ ที่พัฒนาจริงและอยู่ระหว่างเรียบเรียงข้อมูล สามารถติดต่อสอบถามรายละเอียดเพิ่มเติมได้ครับ",
@@ -135,6 +166,11 @@ export function getLocalizedContent(locale: Locale): {
         blogComingSoonTitle: "กำลังเตรียมบทความ",
         blogComingSoonDescription:
           "พื้นที่นี้ตั้งใจทำไว้สำหรับเล่าเรื่องราวและแนวคิดเบื้องหลังการทำงาน หากเปิดให้อ่านเมื่อไหร่จะนำมาอัปเดตที่นี่ ระหว่างนี้แวะชมภาพรวมและโปรเจกต์ที่ทำไว้ก่อนได้เลยครับ",
+        showcaseNavLabel: "ตัวอย่างงาน",
+        showcasePageTitle: "ตัวอย่างงาน",
+        showcasePageSubtitle:
+          "รวมลิงก์ไปยังผลิตภัณฑ์ที่เปิดใช้งานจริง งานออกแบบ ต้นแบบอินเทอร์เฟซ และตัวอย่างระบบที่พัฒนาขึ้น เพื่อให้สามารถสำรวจภาพรวมและเข้าถึงการใช้งานจริงได้อย่างรวดเร็วโดยไม่ต้องอ่านรายละเอียดเชิงลึก",
+        showcaseCaseStudyCta: "อ่าน Case Study",
         backToHomeCta: "กลับหน้าแรก",
         contactPageTitle: "ติดต่อและร่วมงาน",
         contactPageSubtitle:
@@ -165,16 +201,16 @@ export function getLocalizedContent(locale: Locale): {
     ...home,
     label: "About Me",
     title: `${person.name}'s Portfolio`,
-    description: `Full-stack Developer with 3+ years of experience in Backend, DevOps & Cross-platform Development`,
+    description: `Full-stack Developer with 4+ years of experience in Digital Products, Web/Mobile Apps & Cloud Infrastructure`,
     intro: {
       display: home.intro.display,
       title: "Introduction",
       description: (
         <>
-          Full-stack Developer with 3+ years of experience in the Logistics and Automotive
-          industries, specializing in designing and building Web and Mobile Applications alongside
-          Backend systems and Cloud Infrastructure. Focused on crafting digital products that solve
-          real user problems through systematic analysis, design, and engineering.
+          Full-stack Developer with 4+ years of experience designing and building Digital Products,
+          spanning Web and Mobile Applications, Backend systems, and Cloud Infrastructure—with
+          domain experience in Logistics and Automotive that adds practical depth to understanding
+          business and user needs.
           <br />
           <br />
           Self-directed across the entire product lifecycle—from requirement gathering and UX/UI
@@ -282,6 +318,7 @@ export function getLocalizedContent(locale: Locale): {
   };
 
   return {
+    person,
     home: homeEn,
     projects: {
       ...projects,
@@ -331,6 +368,19 @@ export function getLocalizedContent(locale: Locale): {
       previousLabel: "Previous",
       nextLabel: "Next",
       clearFilters: "Clear filters",
+      moreFiltersLabel: "More filters",
+      hideFiltersLabel: "Hide filters",
+      allPlatformsLabel: "All Platforms",
+      allRolesLabel: "All Disciplines",
+      caseStudyTypes: {
+        Overview: "Overview",
+        "UX/UI Design": "UX/UI Design",
+        "Product Design": "Product Design",
+        "Frontend Development": "Frontend Development",
+        "Backend Development": "Backend Development",
+        Development: "Development",
+        "Mobile Development": "Mobile Development",
+      },
       moreProjectsTitle: "Additional Projects in Progress",
       moreProjectsDescription:
         "Several other production systems are currently being documented. Please feel free to reach out for further details.",
@@ -341,6 +391,11 @@ export function getLocalizedContent(locale: Locale): {
       blogComingSoonTitle: "Articles Coming Soon",
       blogComingSoonDescription:
         "This space will soon share stories and ideas behind my work. In the meantime, feel free to explore my overview and projects.",
+      showcaseNavLabel: "Showcase",
+      showcasePageTitle: "Showcase",
+      showcasePageSubtitle:
+        "A curated directory of live products, interactive prototypes, design files, and shipped builds—providing quick access to explore real implementations without diving into full case studies.",
+      showcaseCaseStudyCta: "Case Study",
       backToHomeCta: "Back to home",
       contactPageTitle: "Contact & Collaboration",
       contactPageSubtitle:

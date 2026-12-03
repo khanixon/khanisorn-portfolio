@@ -18,7 +18,10 @@ import { baseURL, getLocalizedContent, home as defaultHome, person, social } fro
 import TableOfContents from "@/components/home/TableOfContents";
 import styles from "@/components/home/home.module.scss";
 import { getLocalizedProjects } from "@/utils/utils";
+import { resolveProjectInternalLinks } from "@/utils/projectLinks";
 import { getLocale } from "@/utils/i18n";
+import { resolveTechIcon, resolveTechLogo } from "@/utils/iconResolver";
+import { BrandMark } from "@/components/BrandMark";
 import Link from "next/link";
 import React from "react";
 
@@ -104,7 +107,7 @@ function TimelineItem({
 
 export default async function Home() {
   const locale = await getLocale();
-  const { home, ui } = getLocalizedContent(locale);
+  const { person: localizedPerson, home, ui } = getLocalizedContent(locale);
   const allProjects = getLocalizedProjects(locale);
   const featuredProjects = allProjects
     .filter(
@@ -167,9 +170,9 @@ export default async function Home() {
         path={home.path}
         image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
         author={{
-          name: person.name,
+          name: localizedPerson.name,
           url: `${baseURL}${home.path}`,
-          image: `${baseURL}${person.avatar}`,
+          image: `${baseURL}${localizedPerson.avatar}`,
         }}
       />
       <Row fillWidth className="profile-main-row" s={{ direction: "column" }} horizontal="center">
@@ -250,7 +253,7 @@ export default async function Home() {
                 {/* Mobile-only Name, Role & Role Chips inside Profile Card */}
                 <Column hide s={{ hide: false }} fillWidth horizontal="center" gap="8">
                   <Heading variant="display-strong-s" align="center">
-                    {person.name}
+                    {localizedPerson.name}
                   </Heading>
                   <Text variant="display-default-xs" onBackground="brand-weak" align="center">
                     {person.role}
@@ -293,7 +296,7 @@ export default async function Home() {
                     <Text variant="heading-strong-s" onBackground="neutral-strong">
                       4+
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text variant="label-default-xs" onBackground="neutral-weak">
                       {ui.yearsExpLabel}
                     </Text>
                   </Column>
@@ -308,7 +311,7 @@ export default async function Home() {
                     <Text variant="heading-strong-s" onBackground="neutral-strong">
                       {allProjects.length}
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text variant="label-default-xs" onBackground="neutral-weak">
                       {ui.projectsCountLabel}
                     </Text>
                   </Column>
@@ -317,7 +320,7 @@ export default async function Home() {
                   <div className="profile-contact-info">
                     <Row gap="12" vertical="center">
                       <Icon onBackground="neutral-weak" name="checkCircle" size="s" />
-                      <Text variant="label-strong-s" style={{ color: "var(--scheme-green-600)" }}>
+                      <Text variant="body-default-s" style={{ color: "var(--status-available-text)" }}>
                         {ui.openToWork}
                       </Text>
                     </Row>
@@ -410,7 +413,7 @@ export default async function Home() {
           <Column
             s={{ hide: true }}
             fillWidth
-            marginBottom="32"
+            marginBottom="l"
           >
             {home.calendar.display && (
               <Row
@@ -438,7 +441,7 @@ export default async function Home() {
               </Row>
             )}
             <Heading className={styles.textAlign} variant="display-strong-m">
-              {person.name}
+              {localizedPerson.name}
             </Heading>
             <Text
               className={styles.textAlign}
@@ -450,8 +453,7 @@ export default async function Home() {
             {person.roles && person.roles.length > 0 && (
               <Row
                 className={styles.blockAlign}
-                paddingTop="20"
-                paddingBottom="8"
+                paddingTop="m"
                 gap="8"
                 wrap
                 horizontal="start"
@@ -574,20 +576,11 @@ export default async function Home() {
                     post.metadata.images?.[0] ||
                     post.metadata.image ||
                     "";
-                  const internalLinks =
-                    post.metadata.internal_links && post.metadata.internal_links.length > 0
-                      ? post.metadata.internal_links
-                      : allProjects
-                        .filter((p) => p.metadata.parent === post.slug)
-                        .sort((a, b) => (a.metadata.order || 0) - (b.metadata.order || 0))
-                        .map((p) => ({
-                          label: p.metadata.title,
-                          url: `/projects/${p.slug}`,
-                        }));
-                  const externalLinks =
-                    post.metadata.external_links && post.metadata.external_links.length > 0
-                      ? post.metadata.external_links
-                      : post.metadata.links || [];
+                  const internalLinks = resolveProjectInternalLinks(
+                    post,
+                    allProjects,
+                    ui.caseStudyTypes,
+                  );
                   return (
                     <Column
                       key={post.slug}
@@ -631,7 +624,12 @@ export default async function Home() {
                       )}
 
                       <Column fillWidth gap="12" padding="16" flex={1}>
-                        <Column gap="4" fillWidth style={{ pointerEvents: "none" }}>
+                        <Column gap="8" fillWidth style={{ pointerEvents: "none" }}>
+                          {(post.metadata.project_type || post.metadata.subtitle) && (
+                            <Text variant="label-default-xs" onBackground="brand-weak">
+                              {post.metadata.project_type || post.metadata.subtitle}
+                            </Text>
+                          )}
                           <Row gap="8" vertical="center">
                             <Text
                               variant="heading-strong-m"
@@ -661,9 +659,10 @@ export default async function Home() {
                           )}
                         </Column>
 
-                        {(internalLinks.length > 0 || externalLinks.length > 0) && (
-                          <Column
+                        {internalLinks.length > 0 && (
+                          <Row
                             gap="8"
+                            wrap
                             paddingTop="4"
                             style={{
                               marginTop: "auto",
@@ -672,37 +671,18 @@ export default async function Home() {
                               pointerEvents: "none",
                             }}
                           >
-                            {internalLinks.length > 0 && (
-                              <Row gap="8" wrap>
-                                {internalLinks.map((item, idx) => (
-                                  <SmartLink
-                                    key={`${post.slug}-int-${idx}`}
-                                    href={item.url}
-                                    unstyled
-                                    className="card-link-btn"
-                                  >
-                                    <Text variant="label-strong-s">{item.label}</Text>
-                                    <Icon name="arrowRight" size="xs" />
-                                  </SmartLink>
-                                ))}
-                              </Row>
-                            )}
-                            {externalLinks.length > 0 && (
-                              <Row gap="8" wrap>
-                                {externalLinks.map((item, idx) => (
-                                  <SmartLink
-                                    key={`${post.slug}-ext-${idx}`}
-                                    href={item.url}
-                                    unstyled
-                                    className="card-link-btn"
-                                  >
-                                    <Text variant="label-strong-s">{item.label}</Text>
-                                    <Icon name="arrowUpRightFromSquare" size="xs" />
-                                  </SmartLink>
-                                ))}
-                              </Row>
-                            )}
-                          </Column>
+                            {internalLinks.map((item, idx) => (
+                              <SmartLink
+                                key={`${post.slug}-int-${idx}`}
+                                href={item.url}
+                                unstyled
+                                className="card-link-btn"
+                              >
+                                <Text variant="label-strong-s">{item.label}</Text>
+                                <Icon name="arrowRight" size="xs" />
+                              </SmartLink>
+                            ))}
+                          </Row>
                         )}
                       </Column>
                     </Column>
@@ -755,21 +735,31 @@ export default async function Home() {
                     )}
                     {skill.tags && skill.tags.length > 0 && (
                       <Row wrap gap="8" paddingTop="4">
-                        {skill.tags.map((tag, tagIndex) => (
-                          <Tag
-                            key={`${skill.title}-${tagIndex}`}
-                            size="l"
-                            radius="full"
-                            paddingX="16"
-                            paddingY="8"
-                            gap="8"
-                            background="surface"
-                            border="neutral-alpha-medium"
-                            prefixIcon={tag.icon}
-                          >
-                            {tag.name}
-                          </Tag>
-                        ))}
+                        {skill.tags.map((tag, tagIndex) => {
+                          const logoSrc = resolveTechLogo(tag.name);
+                          const fallbackIcon = tag.icon || resolveTechIcon(tag.name);
+                          return (
+                            <Tag
+                              key={`${skill.title}-${tagIndex}`}
+                              size="l"
+                              radius="full"
+                              paddingX="16"
+                              paddingY="8"
+                              gap="8"
+                              background="surface"
+                              border="neutral-alpha-medium"
+                            >
+                              <Row gap="8" vertical="center">
+                                <BrandMark
+                                  logoSrc={logoSrc}
+                                  fallbackIcon={fallbackIcon}
+                                  size={18}
+                                />
+                                <span>{tag.name}</span>
+                              </Row>
+                            </Tag>
+                          );
+                        })}
                       </Row>
                     )}
                     {skill.images && skill.images.length > 0 && (

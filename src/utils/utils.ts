@@ -13,6 +13,7 @@ type TeamItem = string | Team;
 
 type Metadata = {
   title: string;
+  project?: string;
   subtitle?: string;
   project_type?: string;
   case_study_type?: string;
@@ -90,6 +91,7 @@ function readMDXFile(filePath: string) {
 
   const metadata: Metadata = {
     title: data.title || "",
+    project: data.project || "",
     subtitle: data.subtitle || "",
     project_type: data.project_type || "",
     case_study_type: data.case_study_type || "",

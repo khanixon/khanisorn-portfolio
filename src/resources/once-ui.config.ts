@@ -19,6 +19,7 @@ const baseURL: string = "https://demo.magic-portfolio.com";
 const routes: RoutesConfig = {
   "/": true,
   "/projects": true,
+  "/showcase": true,
   "/blog": true,
   "/contact": true,
 };
