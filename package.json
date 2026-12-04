@@ -35,5 +35,10 @@
     "eslint": "^10.9.0",
     "typescript": "^7.0.2",
     "tzdata": "^1.0.44"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "@parcel/watcher"
+    ]
   }
 }
