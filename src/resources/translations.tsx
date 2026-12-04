@@ -82,6 +82,7 @@ export function getLocalizedContent(locale: Locale): {
       firstName: "คณิศร",
       lastName: "จันทร์พรม",
       name: "คณิศร จันทร์พรม",
+      address: "อ.เมือง จ.หนองคาย",
     };
 
     const contactTh = {
@@ -207,14 +208,14 @@ export function getLocalizedContent(locale: Locale): {
       title: "Introduction",
       description: (
         <>
-          Full-stack Developer with 4+ years of experience building Digital Products across Web
-          and Mobile Applications—from UX/UI and Backend systems to Cloud Infrastructure, with
-          domain experience in Logistics and Automotive.
+          Full-stack Developer with 4+ years of experience building and shipping production-grade
+          Digital Products across web and mobile platforms, including solutions for the Logistics
+          and Automotive industries—focused on reliability, scalability, and business impact.
           <br />
           <br />
-          Experienced in owning projects end-to-end—from requirements and design through
-          engineering and production/store releases—with a focus on clear collaboration and
-          practical problem solving.
+          I work across the full software lifecycle—from shaping UX/UI and building responsive web
+          and mobile interfaces to architecting backend APIs, databases, and cloud
+          infrastructure—ensuring every product is maintainable, resilient, and built to scale.
         </>
       ),
     },
@@ -270,11 +271,25 @@ export function getLocalizedContent(locale: Locale): {
       institutions: [
         {
           name: "Udon Thani Rajabhat University",
-          description: <>B.Eng. in Computer and Communication Engineering (2019 - 2023)</>,
+          degree: "B.Eng. in Computer and Communication Engineering",
+          timeframe: "2019 - 2023",
+          description: (
+            <>
+              Focused on software engineering fundamentals, computer networks, and hardware/IoT
+              integration through hands-on academic projects.
+            </>
+          ),
         },
         {
           name: "Nong Khai Vocational College",
-          description: <>High Vocational Certificate in Information Technology (2017 - 2019)</>,
+          degree: "High Vocational Certificate in Information Technology",
+          timeframe: "2017 - 2019",
+          description: (
+            <>
+              Built a practical foundation in programming, relational databases, and web
+              application development.
+            </>
+          ),
         },
       ],
     },
@@ -315,8 +330,13 @@ export function getLocalizedContent(locale: Locale): {
     },
   };
 
+  const personEn = {
+    ...person,
+    address: "Mueang Nong Khai, Thailand",
+  };
+
   return {
-    person,
+    person: personEn,
     home: homeEn,
     projects: {
       ...projects,

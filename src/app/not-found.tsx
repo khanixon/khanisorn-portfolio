@@ -4,9 +4,8 @@ export default function NotFound() {
   return (
     <Column as="section" fill center paddingBottom="160" gap="m">
       <img
-        src="/images/illustrations/404-status.png"
+        src="/images/illustrations/status-404.png"
         alt="404 Page Not Found"
-        className="illustration-rich"
         style={{
           width: "100%",
           maxWidth: "240px",

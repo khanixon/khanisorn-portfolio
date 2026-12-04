@@ -768,15 +768,6 @@ a.card-icon-btn:hover * {
   overflow: hidden;
 }
 
-.illustration-rich {
-  filter: hue-rotate(-12deg) contrast(1.2) saturate(0.98) brightness(0.9);
-  transition: filter 0.2s ease;
-}
-
-[data-theme="dark"] .illustration-rich {
-  filter: hue-rotate(-12deg) contrast(1.24) saturate(1.0) brightness(0.84);
-}
-
 .site-footer {
   background: #121318;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

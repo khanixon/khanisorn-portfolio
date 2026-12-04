@@ -534,9 +534,8 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
                   style={{ height: "100%", position: "relative" }}
                 >
                   <img
-                    src="/images/illustrations/processing-status.png"
+                    src="/images/illustrations/processing.png"
                     alt={ui?.moreProjectsTitle || "Additional Projects in Progress"}
-                    className="illustration-rich"
                     style={{
                       width: "100%",
                       maxWidth: "240px",
@@ -544,6 +543,7 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
                       display: "block",
                       alignSelf: "center",
                       borderRadius: "var(--radius-m)",
+                      opacity: 0.85,
                     }}
                   />
                   <Column gap="8" fillWidth>
@@ -594,14 +594,14 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
           >
             <div style={{ width: "220px", maxWidth: "100%" }}>
               <img
-                src="/images/illustrations/processing-status.png"
+                src="/images/illustrations/processing.png"
                 alt={ui?.noProjectsFound || "No projects found"}
-                className="illustration-rich"
                 style={{
                   width: "100%",
                   height: "auto",
                   display: "block",
                   borderRadius: "var(--radius-m)",
+                  opacity: 0.85,
                 }}
               />
             </div>

@@ -12,7 +12,7 @@ const person: Person = {
     "DevOps & Cloud",
     "AI Workflow Builder",
   ],
-  avatar: "/images/avatar.webp", // Make sure this image exists
+  avatar: "/images/avatars/real-profile.webp", // Make sure this image exists
   email: "khanixon@gmail.com",
   phone: "063-516-7320",
   website: "https://khanisorn.me",
@@ -84,13 +84,14 @@ const home: Home = {
     title: "แนะนำตัว",
     description: (
       <>
-        Full-stack Developer ประสบการณ์กว่า 4 ปีในการออกแบบและพัฒนา Digital Product ทั้ง Web และ
-        Mobile Application ตั้งแต่ UX/UI, Backend ไปจนถึง Cloud Infrastructure
-        โดยมีประสบการณ์ร่วมพัฒนาระบบในกลุ่ม Logistics และ Automotive
+        Full-stack Developer ประสบการณ์กว่า 4 ปีในการพัฒนาและส่งมอบ Digital Product ระดับ Production
+        ทั้งบนเว็บและมือถือ มีประสบการณ์ร่วมสร้างผลิตภัณฑ์ในอุตสาหกรรม Logistics และ Automotive
+        โดยเน้นคุณภาพของระบบ ความเสถียร และประสบการณ์ผู้ใช้ที่ตอบโจทย์ธุรกิจ
         <br />
         <br />
-        ถนัดการทำงานแบบครบวงจรด้วยตนเอง (End-to-End) ตั้งแต่เก็บ Requirement, ออกแบบ, พัฒนา จนถึง
-        Deploy ขึ้น Production และ Store พร้อมให้ความสำคัญกับการสื่อสารในทีมและการแก้ปัญหาอย่างตรงจุด
+        สามารถดูแลการพัฒนาได้ตลอดทั้งวงจรของซอฟต์แวร์ เริ่มตั้งแต่การวางโครงสร้าง UX/UI
+        และการออกแบบระบบฝั่ง Frontend และ Mobile ไปจนถึงการพัฒนา Backend API, ฐานข้อมูล
+        และการวางระบบ Cloud Infrastructure เพื่อรองรับการใช้งานจริงได้อย่างมั่นคงและขยายต่อได้ในระยะยาว
       </>
     ),
   },
@@ -101,7 +102,7 @@ const home: Home = {
     experiences: [
       {
         company: "Freelance",
-        timeframe: "Nov 2568 - Present",
+        timeframe: "พ.ย. 2568 - ปัจจุบัน",
         role: "Full-stack Developer & UI/UX Designer",
         achievements: [
           <>รับผิดชอบการพัฒนาโปรเจกต์แบบ End-to-End ตั้งแต่การเก็บ Requirement จนถึงการส่งมอบงานให้ลูกค้า</>,
@@ -122,7 +123,7 @@ const home: Home = {
       },
       {
         company: "Mappointasia Logistics Solutions",
-        timeframe: "Jul 2566 - Aug 2568",
+        timeframe: "ก.ค. 2566 - ส.ค. 2568",
         role: "Programmer (Full-stack Developer)",
         achievements: [
           <>
@@ -143,7 +144,7 @@ const home: Home = {
       },
       {
         company: "สำนักเทคโนโลยีดิจิทัล มหาวิทยาลัยขอนแก่น",
-        timeframe: "Apr 2565 - Jun 2565",
+        timeframe: "เม.ย. 2565 - มิ.ย. 2565",
         role: "IT Administrator Intern (System Developer)",
         achievements: [
           <>ออกแบบและพัฒนาระบบจดจำป้ายทะเบียนรถ (License Plate Recognition) ด้วยภาษา Python</>,
@@ -161,11 +162,24 @@ const home: Home = {
     institutions: [
       {
         name: "มหาวิทยาลัยราชภัฏอุดรธานี",
-        description: <>วิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมคอมพิวเตอร์และการสื่อสาร (2562 - 2566)</>,
+        degree: "วิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมคอมพิวเตอร์และการสื่อสาร",
+        timeframe: "2562 - 2566",
+        description: (
+          <>
+            ศึกษาพื้นฐานด้านวิศวกรรมซอฟต์แวร์ ระบบเครือข่าย และฮาร์ดแวร์/IoT
+            ควบคู่กับการพัฒนาโปรเจกต์จริงทั้งฝั่งซอฟต์แวร์และระบบเชื่อมต่ออุปกรณ์
+          </>
+        ),
       },
       {
         name: "วิทยาลัยอาชีวศึกษาหนองคาย",
-        description: <>ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) สาขาเทคโนโลยีสารสนเทศ (2560 - 2562)</>,
+        degree: "ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) สาขาเทคโนโลยีสารสนเทศ",
+        timeframe: "2560 - 2562",
+        description: (
+          <>
+            วางรากฐานด้านการเขียนโปรแกรม ระบบฐานข้อมูล และการพัฒนาเว็บแอปพลิเคชันเชิงปฏิบัติ
+          </>
+        ),
       },
     ],
   },
@@ -259,27 +273,27 @@ const home: Home = {
     title: "ทักษะการทำงาน",
     skills: [
       {
-        title: "Self-Directed",
+        title: "ทำงานด้วยตนเอง (Self-Directed)",
         description: <>สามารถบริหารจัดการงานและตัดสินใจได้ด้วยตนเอง</>,
       },
       {
-        title: "Problem Solving",
+        title: "การแก้ปัญหา (Problem Solving)",
         description: <>วิเคราะห์และแก้ไขปัญหาได้อย่างเป็นระบบ</>,
       },
       {
-        title: "Critical Thinking",
+        title: "การคิดเชิงวิพากษ์ (Critical Thinking)",
         description: <>ประเมินและตัดสินใจบนพื้นฐานของข้อมูลและเหตุผล</>,
       },
       {
-        title: "Mentoring",
+        title: "การพัฒนาทีม (Mentoring)",
         description: <>แบ่งปันความรู้และประสบการณ์เพื่อพัฒนาทีม</>,
       },
       {
-        title: "Adaptability",
+        title: "การปรับตัว (Adaptability)",
         description: <>รับมือกับการเปลี่ยนแปลงได้อย่างยืดหยุ่น</>,
       },
       {
-        title: "Growth Mindset",
+        title: "การเรียนรู้ต่อเนื่อง (Growth Mindset)",
         description: <>มุ่งพัฒนาตนเองและเรียนรู้สิ่งใหม่อย่างต่อเนื่อง</>,
       },
     ],

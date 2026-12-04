@@ -168,6 +168,10 @@ export interface Home extends BasePageConfig {
     institutions: Array<{
       /** Institution name */
       name: string;
+      /** Degree or program name */
+      degree?: string;
+      /** Study timeframe */
+      timeframe?: string;
       /** Description of studies */
       description: React.ReactNode;
     }>;

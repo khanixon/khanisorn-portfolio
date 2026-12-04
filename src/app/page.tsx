@@ -1,5 +1,4 @@
 import {
-  Avatar,
   Button,
   Column,
   Grid,
@@ -16,6 +15,7 @@ import {
 } from "@once-ui-system/core";
 import { baseURL, getLocalizedContent, home as defaultHome, person, social } from "@/resources";
 import TableOfContents from "@/components/home/TableOfContents";
+import { ProfileAvatar } from "@/components/home/ProfileAvatar";
 import styles from "@/components/home/home.module.scss";
 import { getLocalizedProjects } from "@/utils/utils";
 import { resolveProjectInternalLinks } from "@/utils/projectLinks";
@@ -243,12 +243,10 @@ export default async function Home() {
 
               {/* Window Content */}
               <Column fillWidth gap="m" padding="20" horizontal="center">
-                <Avatar
-                  src={person.avatar}
-                  size="xl"
-                  style={{
-                    border: "1px solid var(--neutral-alpha-medium)",
-                  }}
+                <ProfileAvatar
+                  cartoonSrc="/images/avatars/cartoon-profile.webp"
+                  realSrc="/images/avatars/real-profile.webp"
+                  alt={localizedPerson.name}
                 />
                 {/* Mobile-only Name, Role & Role Chips inside Profile Card */}
                 <Column hide s={{ hide: false }} fillWidth horizontal="center" gap="8">
@@ -320,7 +318,10 @@ export default async function Home() {
                   <div className="profile-contact-info">
                     <Row gap="12" vertical="center">
                       <Icon onBackground="neutral-weak" name="checkCircle" size="s" />
-                      <Text variant="body-default-s" style={{ color: "var(--status-available-text)" }}>
+                      <Text
+                        variant="label-strong-s"
+                        style={{ color: "var(--status-available-text)", fontWeight: 600 }}
+                      >
                         {ui.openToWork}
                       </Text>
                     </Row>
@@ -354,11 +355,11 @@ export default async function Home() {
                         </Row>
                       </SmartLink>
                     )}
-                    {(person.address || person.location) && (
+                    {(localizedPerson.address || localizedPerson.location) && (
                       <Row gap="12" vertical="center">
                         <Icon onBackground="neutral-weak" name="mapPin" size="s" />
                         <Text variant="body-default-s" onBackground="neutral-weak">
-                          {person.address || person.location}
+                          {localizedPerson.address || localizedPerson.location}
                         </Text>
                       </Row>
                     )}
@@ -500,7 +501,7 @@ export default async function Home() {
                     isLast={index === home.work.experiences.length - 1}
                   >
                     <Column fillWidth gap="12">
-                      <Row fillWidth horizontal="between" vertical="end" wrap gap="8">
+                      <Row fillWidth horizontal="between" vertical="start" wrap gap="8">
                         <Column gap="2">
                           <Text id={experience.company} variant="heading-strong-m">
                             {experience.company}
@@ -509,7 +510,11 @@ export default async function Home() {
                             {experience.role}
                           </Text>
                         </Column>
-                        <Text variant="body-default-s" onBackground="neutral-weak">
+                        <Text
+                          variant="body-default-s"
+                          onBackground="neutral-weak"
+                          style={{ paddingTop: "2px", whiteSpace: "nowrap" }}
+                        >
                           {experience.timeframe}
                         </Text>
                       </Row>
@@ -701,11 +706,29 @@ export default async function Home() {
                     key={`${institution.name}-${index}`}
                     isLast={index === home.studies.institutions.length - 1}
                   >
-                    <Column fillWidth gap="4">
-                      <Text id={institution.name} variant="heading-strong-m">
-                        {institution.name}
-                      </Text>
-                      <Text variant="body-default-m" onBackground="neutral-weak">
+                    <Column fillWidth gap="12">
+                      <Row fillWidth horizontal="between" vertical="start" wrap gap="8">
+                        <Column gap="2">
+                          <Text id={institution.name} variant="heading-strong-m">
+                            {institution.name}
+                          </Text>
+                          {institution.degree && (
+                            <Text variant="body-default-m" onBackground="brand-weak">
+                              {institution.degree}
+                            </Text>
+                          )}
+                        </Column>
+                        {institution.timeframe && (
+                          <Text
+                            variant="body-default-s"
+                            onBackground="neutral-weak"
+                            style={{ paddingTop: "2px", whiteSpace: "nowrap" }}
+                          >
+                            {institution.timeframe}
+                          </Text>
+                        )}
+                      </Row>
+                      <Text variant="body-default-m" onBackground="neutral-medium">
                         {institution.description}
                       </Text>
                     </Column>
@@ -729,7 +752,7 @@ export default async function Home() {
                       {skill.title}
                     </Text>
                     {skill.description && (
-                      <Text variant="body-default-m" onBackground="neutral-weak">
+                      <Text variant="body-default-m" onBackground="neutral-medium">
                         {skill.description}
                       </Text>
                     )}
@@ -800,7 +823,7 @@ export default async function Home() {
                 {home.softSkills.skills.map((skill, index) => (
                   <Column key={`${skill.title}-${index}`} fillWidth gap="4">
                     <Text variant="heading-strong-s">{skill.title}</Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
+                    <Text variant="body-default-m" onBackground="neutral-medium">
                       {skill.description}
                     </Text>
                   </Column>

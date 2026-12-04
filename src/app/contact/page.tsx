@@ -29,7 +29,7 @@ function getContactIllustrationSrc(): string {
       return relPath;
     }
   }
-  return "/images/illustrations/processing-status.png";
+  return "/images/illustrations/processing.png";
 }
 
 export default async function Contact() {
@@ -97,6 +97,17 @@ export default async function Contact() {
             <Text variant="label-default-s" onBackground="neutral-weak">
               {ui.contactLocationValue}
             </Text>
+            <img
+              src="/images/flags/th.svg"
+              alt="Thailand"
+              style={{
+                width: "15px",
+                height: "15px",
+                borderRadius: "999px",
+                flexShrink: 0,
+                display: "block",
+              }}
+            />
           </Row>
           <Row gap="8" vertical="center">
             <Icon name="globe" size="xs" onBackground="neutral-weak" />
@@ -196,12 +207,12 @@ export default async function Contact() {
             <img
               src={illustrationSrc}
               alt={ui.contactPageTitle}
-              className="illustration-rich"
               style={{
                 width: "100%",
                 height: "auto",
                 display: "block",
                 borderRadius: "var(--radius-m)",
+                opacity: 0.85,
               }}
             />
           </Column>
