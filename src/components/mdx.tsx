@@ -371,6 +371,7 @@ const components = {
   Row,
   Column,
   Icon,
+  Media: SkeletonMedia,
   SmartLink,
 };
 
