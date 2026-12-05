@@ -69,7 +69,7 @@ export const Header = () => {
         fitHeight
         className={styles.position}
         position="sticky"
-        top="16"
+        top="8"
         as="header"
         zIndex={9}
         fillWidth

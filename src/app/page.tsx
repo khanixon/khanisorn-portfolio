@@ -181,7 +181,7 @@ export default async function Home() {
             className={`${styles.avatar} profile-sidebar-col`}
             position="sticky"
             fitHeight
-            style={{ top: "96px", alignSelf: "flex-start", width: "360px", flexShrink: 0 }}
+            style={{ top: "84px", alignSelf: "flex-start", width: "360px", flexShrink: 0 }}
             s={{ position: "relative", style: { top: "auto", width: "100%", minWidth: 0 } }}
             xs={{ style: { top: "auto", width: "100%", minWidth: 0 } }}
             paddingX="m"
