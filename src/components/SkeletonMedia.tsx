@@ -2,18 +2,30 @@
 
 import React, { useCallback, useState } from "react";
 import { Media, type MediaProps } from "@once-ui-system/core";
+import { ImageZoomDialog } from "@/components/ImageZoomDialog";
 
 /**
  * Wraps Once UI <Media> with a shimmer skeleton overlay that clears
  * as soon as the underlying image finishes loading (works with lazy loading & cached images).
+ * When `enlarge` is enabled on images, opens an interactive zoomable dialog instead of
+ * Once UI's in-place enlarge.
  */
 export function SkeletonMedia({
   style,
   radius,
   aspectRatio,
+  enlarge,
+  src,
+  alt,
   ...props
 }: MediaProps) {
   const [loaded, setLoaded] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  const imageSrc = typeof src === "string" ? src : undefined;
+  const isVideo = Boolean(imageSrc && /\.(mp4|webm|mov)(\?.*)?$/i.test(imageSrc));
+  const canZoom = Boolean(enlarge && imageSrc && !isVideo);
 
   const attachLoadListeners = useCallback((node: HTMLDivElement | null) => {
     if (!node) return;
@@ -32,39 +44,111 @@ export function SkeletonMedia({
   }, []);
 
   return (
-    <div
-      ref={attachLoadListeners}
-      style={{
-        position: "relative",
-        width: "100%",
-        overflow: "hidden",
-        borderRadius: radius ? `var(--radius-${radius})` : undefined,
-        aspectRatio: aspectRatio || undefined,
-      }}
-    >
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="skeleton-shimmer"
+    <>
+      <div
+        ref={attachLoadListeners}
+        role={canZoom ? "button" : undefined}
+        tabIndex={canZoom ? 0 : undefined}
+        aria-label={canZoom ? `Zoom image${alt ? `: ${alt}` : ""}` : undefined}
+        onClick={canZoom ? () => setZoomOpen(true) : undefined}
+        onKeyDown={
+          canZoom
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setZoomOpen(true);
+                }
+              }
+            : undefined
+        }
+        onMouseEnter={canZoom ? () => setHovered(true) : undefined}
+        onMouseLeave={canZoom ? () => setHovered(false) : undefined}
+        style={{
+          position: "relative",
+          width: "100%",
+          overflow: "hidden",
+          borderRadius: radius ? `var(--radius-${radius})` : undefined,
+          aspectRatio: aspectRatio || undefined,
+          cursor: canZoom ? "pointer" : undefined,
+        }}
+      >
+        {!loaded && (
+          <div
+            aria-hidden="true"
+            className="skeleton-shimmer"
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 1,
+              pointerEvents: "none",
+            }}
+          />
+        )}
+        <Media
+          {...props}
+          src={src}
+          alt={alt}
+          enlarge={isVideo ? enlarge : false}
+          radius={radius}
+          aspectRatio={aspectRatio}
           style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 1,
-            pointerEvents: "none",
+            ...style,
+            cursor: canZoom ? "pointer" : style?.cursor,
+            opacity: loaded ? 1 : 0,
+            transition: "opacity 0.25s ease",
           }}
         />
+        {canZoom && loaded && (
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              right: "10px",
+              bottom: "10px",
+              zIndex: 2,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "28px",
+              height: "28px",
+              borderRadius: "999px",
+              background: "rgba(14, 16, 23, 0.72)",
+              border: "1px solid rgba(255, 255, 255, 0.16)",
+              color: "#f6f5f8",
+              pointerEvents: "none",
+              opacity: hovered ? 1 : 0,
+              transform: hovered ? "scale(1)" : "scale(0.92)",
+              transition: "opacity 0.18s ease, transform 0.18s ease",
+            }}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      {canZoom && imageSrc && (
+        <ImageZoomDialog
+          open={zoomOpen}
+          src={imageSrc}
+          alt={alt}
+          onClose={() => setZoomOpen(false)}
+        />
       )}
-      <Media
-        {...props}
-        radius={radius}
-        aspectRatio={aspectRatio}
-        style={{
-          ...style,
-          opacity: loaded ? 1 : 0,
-          transition: "opacity 0.25s ease",
-        }}
-      />
-    </div>
+    </>
   );
 }
 
