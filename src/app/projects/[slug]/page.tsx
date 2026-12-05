@@ -8,7 +8,6 @@ import {
   Heading,
   Icon,
   Line,
-  Media,
   Meta,
   Row,
   Schema,
@@ -18,6 +17,7 @@ import {
 } from "@once-ui-system/core";
 import { Metadata } from "next";
 import Link from "next/link";
+import { SkeletonMedia } from "@/components/SkeletonMedia";
 import { notFound } from "next/navigation";
 import { ProjectTableOfContents } from "@/components/projects/ProjectTableOfContents";
 import { CustomMDX, ProjectSidebarNav, ScrollToHash } from "@/components";
@@ -322,7 +322,7 @@ export default async function Project({
             </Column>
 
             {heroCover && (
-              <Media priority aspectRatio="16 / 9" radius="m" enlarge alt={post.metadata.title} src={heroCover} />
+              <SkeletonMedia priority aspectRatio="16 / 9" radius="m" enlarge alt={post.metadata.title} src={heroCover} />
             )}
 
             {hasMetadata && (

@@ -2,13 +2,13 @@
 
 import {
   AvatarGroup,
-  Media,
   Column,
   Flex,
   Heading,
   SmartLink,
   Text,
 } from "@once-ui-system/core";
+import { SkeletonMedia } from "@/components/SkeletonMedia";
 
 interface ProjectCardProps {
   href: string;
@@ -45,7 +45,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <Column fillWidth gap="m">
       {images && images.length > 0 && (
-        <Media
+        <SkeletonMedia
           src={images[0]}
           alt={title}
           aspectRatio="16 / 9"

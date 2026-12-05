@@ -47,6 +47,16 @@ export function ProfileAvatar({
         }}
       >
         <div
+          aria-hidden="true"
+          className="skeleton-shimmer"
+          style={{
+            position: "absolute",
+            inset: 0,
+            borderRadius: "999px",
+            pointerEvents: "none",
+          }}
+        />
+        <div
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -72,6 +82,7 @@ export function ProfileAvatar({
       {/* Mini preview thumbnail at bottom-right */}
       <span
         aria-hidden="true"
+        className="skeleton-shimmer"
         style={{
           position: "absolute",
           bottom: "0px",
@@ -90,6 +101,7 @@ export function ProfileAvatar({
         <img
           src={secondarySrc}
           alt=""
+          loading="lazy"
           style={{
             width: "100%",
             height: "100%",

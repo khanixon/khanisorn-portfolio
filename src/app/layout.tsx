@@ -111,17 +111,18 @@ export default async function RootLayout({
         >
           <div
             aria-hidden="true"
+            className="hero-bg-overlay"
             style={{
               position: "absolute",
               top: 0,
               left: 0,
               right: 0,
-              height: "480px",
+              height: "410px",
               overflow: "hidden",
               maskImage:
-                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
+                "linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.58) 18%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0) 68%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
+                "linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.58) 18%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0) 68%)",
               pointerEvents: "none",
               zIndex: 0,
             }}
@@ -133,7 +134,7 @@ export default async function RootLayout({
                 backgroundImage: "var(--hero-bg-image)",
                 backgroundSize: "cover",
                 backgroundPosition: "center top",
-                opacity: 0.85,
+                opacity: 0.78,
               }}
             />
             <div
@@ -145,55 +146,11 @@ export default async function RootLayout({
                 backgroundPosition: "center top",
                 filter: "blur(18px)",
                 transform: "scale(1.08)",
-                opacity: 0.8,
+                opacity: 0.72,
                 maskImage:
-                  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
+                  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 0) 78%)",
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
-              }}
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: "480px",
-              overflow: "hidden",
-              maskImage:
-                "linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
-              WebkitMaskImage:
-                "linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 18%, rgba(0, 0, 0, 0.15) 42%, rgba(0, 0, 0, 0) 70%)",
-              pointerEvents: "none",
-              zIndex: 0,
-            }}
-          >
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                backgroundImage: "var(--hero-bg-image)",
-                backgroundSize: "cover",
-                backgroundPosition: "center bottom",
-                opacity: 0.85,
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: "var(--hero-bg-image)",
-                backgroundSize: "cover",
-                backgroundPosition: "center bottom",
-                filter: "blur(18px)",
-                transform: "scale(1.08)",
-                opacity: 0.8,
-                maskImage:
-                  "linear-gradient(to top, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
-                WebkitMaskImage:
-                  "linear-gradient(to top, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 85%)",
+                  "linear-gradient(to bottom, rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 0) 78%)",
               }}
             />
           </div>
@@ -248,8 +205,54 @@ export default async function RootLayout({
             horizontal="center"
             flex={1}
             className="main-content-shell"
+            style={{ position: "relative" }}
           >
-            <Flex horizontal="center" fillWidth minHeight="0">
+            <div
+              aria-hidden="true"
+              className="hero-bg-overlay"
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: "410px",
+                overflow: "hidden",
+                maskImage:
+                  "linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.58) 18%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0) 68%)",
+                WebkitMaskImage:
+                  "linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.58) 18%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0) 68%)",
+                pointerEvents: "none",
+                zIndex: 0,
+              }}
+            >
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  backgroundImage: "var(--hero-bg-image)",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center bottom",
+                  opacity: 0.78,
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  backgroundImage: "var(--hero-bg-image)",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center bottom",
+                  filter: "blur(18px)",
+                  transform: "scale(1.08)",
+                  opacity: 0.72,
+                  maskImage:
+                    "linear-gradient(to top, rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 0) 78%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to top, rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 0) 78%)",
+                }}
+              />
+            </div>
+            <Flex horizontal="center" fillWidth minHeight="0" style={{ position: "relative", zIndex: 1 }}>
               <RouteGuard>{children}</RouteGuard>
             </Flex>
           </Flex>

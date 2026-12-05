@@ -91,7 +91,7 @@ export function ShowcaseGallery({
   if (livePreviews.length === 0) return null;
 
   return (
-    <Column fillWidth gap="l" style={{ marginBottom: "40px" }}>
+    <Column fillWidth gap="24">
       <Column fillWidth gap="0">
         {projectTypes.length > 0 && (
           <Row gap="12" wrap>
@@ -131,22 +131,39 @@ export function ShowcaseGallery({
       </Column>
 
       {groupedSections.map((section) => (
-        <Column key={section.title} fillWidth gap="m">
+        <Column key={section.title} fillWidth gap="20">
           <ShowcaseSectionHeader title={section.title} />
           <div className="og-preview-grid">
             {section.items.map((preview) => (
-              <SmartLink
+              <Column
                 key={preview.url}
-                href={preview.url}
-                unstyled
-                className="og-preview-card"
+                fillWidth
+                gap="0"
+                radius="l"
+                border="neutral-alpha-medium"
+                background="surface"
+                className="project-card og-preview-card"
+                style={{ position: "relative", overflow: "hidden" }}
               >
+                <SmartLink
+                  href={preview.url}
+                  unstyled
+                  aria-label={preview.title}
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    zIndex: 1,
+                    display: "block",
+                  }}
+                >
+                  {null}
+                </SmartLink>
                 <Row
                   gap="16"
                   padding="16"
                   flex={1}
                   vertical="start"
-                  style={{ minWidth: 0 }}
+                  style={{ minWidth: 0, pointerEvents: "none" }}
                 >
                   <div
                     style={{
@@ -223,7 +240,7 @@ export function ShowcaseGallery({
                     </Text>
                   </Column>
                 </Row>
-              </SmartLink>
+              </Column>
             ))}
           </div>
         </Column>

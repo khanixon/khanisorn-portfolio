@@ -5,7 +5,6 @@ import {
   Heading,
   Icon,
   IconButton,
-  Media,
   SmartLink,
   Tag,
   Text,
@@ -22,6 +21,7 @@ import { resolveProjectInternalLinks } from "@/utils/projectLinks";
 import { getLocale } from "@/utils/i18n";
 import { resolveTechIcon, resolveTechLogo } from "@/utils/iconResolver";
 import { BrandMark } from "@/components/BrandMark";
+import { SkeletonMedia } from "@/components/SkeletonMedia";
 import Link from "next/link";
 import React from "react";
 
@@ -542,7 +542,7 @@ export default async function Home() {
                               minWidth={image.width}
                               height={image.height}
                             >
-                              <Media
+                              <SkeletonMedia
                                 enlarge
                                 radius="m"
                                 sizes={image.width.toString()}
@@ -618,7 +618,7 @@ export default async function Home() {
                             borderBottom: "1px solid var(--neutral-alpha-medium)",
                           }}
                         >
-                          <Media
+                          <SkeletonMedia
                             src={thumbnail}
                             alt={post.metadata.title}
                             aspectRatio="16 / 9"
@@ -745,7 +745,7 @@ export default async function Home() {
                 title={home.technical.title}
                 icon="codeBracket"
               />
-              <Column fillWidth gap="l" marginBottom="40">
+              <Column fillWidth gap="24" marginBottom="40">
                 {home.technical.skills.map((skill, index) => (
                   <Column key={`${skill.title}-${index}`} fillWidth gap="8">
                     <Text id={skill.title} variant="heading-strong-m">
@@ -795,7 +795,7 @@ export default async function Home() {
                             minWidth={image.width}
                             height={image.height}
                           >
-                            <Media
+                            <SkeletonMedia
                               enlarge
                               radius="m"
                               sizes={image.width.toString()}

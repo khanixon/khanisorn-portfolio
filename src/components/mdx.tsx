@@ -2,6 +2,7 @@ import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
 import remarkGfm from "remark-gfm";
 import { slugify as transliterate } from "transliteration";
+import { SkeletonMedia } from "@/components/SkeletonMedia";
 
 import {
   Heading,
@@ -20,7 +21,6 @@ import {
   Row,
   Column,
   Icon,
-  Media,
   SmartLink,
   List,
   ListItem,
@@ -63,7 +63,7 @@ function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
   }
 
   return (
-    <Media
+    <SkeletonMedia
       marginTop="8"
       marginBottom="16"
       enlarge
@@ -371,7 +371,6 @@ const components = {
   Row,
   Column,
   Icon,
-  Media,
   SmartLink,
 };
 

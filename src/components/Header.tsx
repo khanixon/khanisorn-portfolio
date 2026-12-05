@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon, Line, Row, Text, ToggleButton } from "@once-ui-system/core";
+import { Column, Icon, Line, Row, Text, ToggleButton } from "@once-ui-system/core";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -78,6 +78,7 @@ export const Header = () => {
         data-border="rounded"
         s={{
           position: "fixed",
+          padding: "4",
           style: { top: "auto" },
         }}
       >
@@ -110,7 +111,22 @@ export const Header = () => {
                     </ToggleButton>
                   </Row>
                   <Row hide s={{ hide: false }}>
-                    <ToggleButton prefixIcon="home" href="/" size="l" selected={pathname === "/"} />
+                    <ToggleButton
+                      size="l"
+                      href="/"
+                      selected={pathname === "/"}
+                      className={`nav-item mobile-nav-btn ${pathname === "/" ? "nav-item-selected" : ""}`}
+                    >
+                      <Column gap="2" horizontal="center" vertical="center">
+                        <Icon name="home" size="s" onBackground="neutral-weak" />
+                        <Text
+                          variant="label-strong-xs"
+                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                        >
+                          {navLabels.home}
+                        </Text>
+                      </Column>
+                    </ToggleButton>
                   </Row>
                 </>
               )}
@@ -135,10 +151,20 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       size="l"
-                      prefixIcon="grid"
                       href="/projects"
                       selected={pathname.startsWith("/projects")}
-                    />
+                      className={`nav-item mobile-nav-btn ${pathname.startsWith("/projects") ? "nav-item-selected" : ""}`}
+                    >
+                      <Column gap="2" horizontal="center" vertical="center">
+                        <Icon name="grid" size="s" onBackground="neutral-weak" />
+                        <Text
+                          variant="label-strong-xs"
+                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                        >
+                          {navLabels.projects}
+                        </Text>
+                      </Column>
+                    </ToggleButton>
                   </Row>
                 </>
               )}
@@ -162,10 +188,20 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       size="l"
-                      prefixIcon="gallery"
                       href="/showcase"
                       selected={pathname.startsWith("/showcase") || pathname.startsWith("/blog")}
-                    />
+                      className={`nav-item mobile-nav-btn ${pathname.startsWith("/showcase") || pathname.startsWith("/blog") ? "nav-item-selected" : ""}`}
+                    >
+                      <Column gap="2" horizontal="center" vertical="center">
+                        <Icon name="gallery" size="s" onBackground="neutral-weak" />
+                        <Text
+                          variant="label-strong-xs"
+                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                        >
+                          {navLabels.showcase}
+                        </Text>
+                      </Column>
+                    </ToggleButton>
                   </Row>
                 </>
               )}
@@ -189,10 +225,20 @@ export const Header = () => {
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       size="l"
-                      prefixIcon="person"
                       href="/contact"
                       selected={pathname.startsWith("/contact")}
-                    />
+                      className={`nav-item mobile-nav-btn ${pathname.startsWith("/contact") ? "nav-item-selected" : ""}`}
+                    >
+                      <Column gap="2" horizontal="center" vertical="center">
+                        <Icon name="person" size="s" onBackground="neutral-weak" />
+                        <Text
+                          variant="label-strong-xs"
+                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                        >
+                          {navLabels.contact}
+                        </Text>
+                      </Column>
+                    </ToggleButton>
                   </Row>
                 </>
               )}

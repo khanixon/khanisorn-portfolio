@@ -11,9 +11,9 @@ import {
   Text,
   SmartLink,
   Avatar,
-  Media,
   Line,
 } from "@once-ui-system/core";
+import { SkeletonMedia } from "@/components/SkeletonMedia";
 import { baseURL, home, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { getPosts } from "@/utils/utils";
@@ -126,7 +126,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             </Row>
           </Row>
           {post.metadata.image && (
-            <Media
+            <SkeletonMedia
               src={post.metadata.image}
               alt={post.metadata.title}
               aspectRatio="16/9"

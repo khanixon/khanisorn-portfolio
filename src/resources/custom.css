@@ -600,9 +600,24 @@ a.card-icon-btn:hover * {
 
 @media (max-width: 768px) {
   .main-content-shell {
-    padding-top: 156px;
-    padding-bottom: 112px;
+    padding: 40px 8px 36px !important;
   }
+
+  .hero-bg-overlay {
+    height: 240px !important;
+    opacity: 0.75;
+  }
+
+  .nav-pill {
+    padding: 3px !important;
+  }
+}
+
+.mobile-nav-btn {
+  height: auto !important;
+  min-height: 46px;
+  min-width: 52px;
+  padding: 6px 8px !important;
 }
 
 .breadcrumb-link {
@@ -728,29 +743,16 @@ a.card-icon-btn:hover * {
 }
 
 .og-preview-card {
-  display: flex !important;
-  flex-direction: row;
-  align-items: stretch;
-  justify-content: space-between;
   width: 100%;
   height: 100%;
   min-height: 124px;
-  border-radius: var(--radius-l);
-  border: 1px solid var(--neutral-alpha-medium);
-  background: var(--surface-background);
-  overflow: hidden;
-  text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: var(--radius-l) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--neutral-alpha-medium) !important;
 }
 
-.og-preview-card:hover {
-  transform: translate(-1px, -1px);
-  border-color: var(--neutral-border-strong) !important;
-  box-shadow: 2px 2px 0 0 rgba(18, 18, 21, 0.2);
-}
-
-[data-theme="dark"] .og-preview-card:hover {
-  box-shadow: 2px 2px 0 0 rgba(220, 219, 227, 0.22);
+[data-theme="dark"] .og-preview-card {
+  background: #1e2026 !important;
 }
 
 .og-preview-card:hover .og-preview-title,
@@ -791,6 +793,26 @@ a.card-icon-btn:hover * {
   background: #1d1e24;
   border-color: rgba(255, 255, 255, 0.16);
   color: #f6f5f8 !important;
+}
+
+@keyframes skeleton-shimmer-move {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--neutral-alpha-weak) 25%,
+    var(--neutral-alpha-medium) 50%,
+    var(--neutral-alpha-weak) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer-move 1.6s ease-in-out infinite;
 }
 
 .project-article > :first-child {

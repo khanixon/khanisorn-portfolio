@@ -7,13 +7,13 @@ import {
   Column,
   Heading,
   Icon,
-  Media,
   Row,
   SmartLink,
   Text,
 } from "@once-ui-system/core";
 import type { UIStrings } from "@/resources";
 import { resolveProjectInternalLinks } from "@/utils/projectLinks";
+import { SkeletonImage, SkeletonMedia } from "@/components/SkeletonMedia";
 
 export interface ProjectItem {
   slug: string;
@@ -119,7 +119,7 @@ export function ExplorerProjectCard({
             borderBottom: "1px solid var(--neutral-alpha-medium)",
           }}
         >
-          <Media
+          <SkeletonMedia
             priority={priority}
             src={imageSrc}
             alt={post.metadata.title}
@@ -379,7 +379,7 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
   };
 
   return (
-    <Column fillWidth gap="l" marginBottom="40">
+    <Column fillWidth gap="24">
       {/* Filter Chips: Type by default + expandable Platform & Discipline */}
       {(projectTypes.length > 0 || platforms.length > 0 || roles.length > 0) && (
         <Column fillWidth gap="0">
@@ -533,7 +533,7 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
                   padding="16"
                   style={{ height: "100%", position: "relative" }}
                 >
-                  <img
+                  <SkeletonImage
                     src="/images/illustrations/processing.png"
                     alt={ui?.moreProjectsTitle || "Additional Projects in Progress"}
                     style={{
@@ -593,7 +593,7 @@ export function ProjectsExplorer({ allProjects, ui }: ProjectsExplorerProps) {
             gap="20"
           >
             <div style={{ width: "220px", maxWidth: "100%" }}>
-              <img
+              <SkeletonImage
                 src="/images/illustrations/processing.png"
                 alt={ui?.noProjectsFound || "No projects found"}
                 style={{

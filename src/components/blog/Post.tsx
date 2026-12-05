@@ -1,8 +1,9 @@
 "use client";
 
-import { Card, Column, Media, Row, Avatar, Text } from "@once-ui-system/core";
+import { Card, Column, Row, Avatar, Text } from "@once-ui-system/core";
 import { formatDate } from "@/utils/formatDate";
 import { person } from "@/resources";
+import { SkeletonMedia } from "@/components/SkeletonMedia";
 
 interface PostProps {
   post: any;
@@ -27,7 +28,7 @@ export default function Post({ post, thumbnail, direction, prefix = "blog" }: Po
       s={{ direction: "column" }}
     >
       {post.metadata.image && thumbnail && (
-        <Media
+        <SkeletonMedia
           priority
           sizes="(max-width: 768px) 100vw, 640px"
           border="neutral-alpha-weak"

@@ -5,6 +5,7 @@ import { baseURL, contact, getLocalizedContent, person } from "@/resources";
 import { getLocale } from "@/utils/i18n";
 import { resolveLinkIcon, resolveLinkLogo } from "@/utils/iconResolver";
 import { BrandMark } from "@/components/BrandMark";
+import { SkeletonImage } from "@/components/SkeletonMedia";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -204,7 +205,7 @@ export default async function Contact() {
             align="center"
             style={{ width: "300px", maxWidth: "100%", flexShrink: 0 }}
           >
-            <img
+            <SkeletonImage
               src={illustrationSrc}
               alt={ui.contactPageTitle}
               style={{
