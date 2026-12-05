@@ -126,15 +126,6 @@ export default async function Project({
     tools.length > 0 ||
     team.length > 0;
 
-  const formatLinkHost = (url: string) => {
-    if (url.startsWith("mailto:")) return url.replace("mailto:", "");
-    try {
-      return new URL(url).hostname.replace(/^www\./, "");
-    } catch {
-      return url;
-    }
-  };
-
   // Find all pages belonging to this project
   const projectPages = allPosts
     .filter((p) => p.slug === parentSlug || p.metadata.parent === parentSlug)
@@ -479,8 +470,8 @@ export default async function Project({
                     unstyled
                     style={{
                       textDecoration: "none",
-                      flex: "1 1 200px",
-                      maxWidth: "260px",
+                      flex: "1 1 180px",
+                      maxWidth: "220px",
                     }}
                   >
                     <Row
@@ -501,18 +492,13 @@ export default async function Project({
                           fallbackIcon={resolveLinkIcon(item.url, item.label)}
                           size={22}
                         />
-                        <Column gap="4" style={{ minWidth: 0 }}>
-                          <Text
-                            variant="heading-strong-s"
-                            onBackground="neutral-strong"
-                            className="external-link-title"
-                          >
-                            {item.label}
-                          </Text>
-                          <Text variant="label-default-xs" onBackground="neutral-weak">
-                            {formatLinkHost(item.url)}
-                          </Text>
-                        </Column>
+                        <Text
+                          variant="heading-strong-s"
+                          onBackground="neutral-strong"
+                          className="external-link-title"
+                        >
+                          {item.label}
+                        </Text>
                       </Row>
                       <span
                         className="external-link-arrow"
@@ -533,12 +519,17 @@ export default async function Project({
 
             {/* Previous / Next Subpage Navigation */}
             {(prevSubpage || nextSubpage) && (
-              <Row maxWidth="s" fillWidth gap="12" horizontal="between" wrap paddingTop="16">
+              <Row maxWidth="s" fillWidth gap="12" horizontal="between" paddingTop="16">
                 {prevSubpage && (
                   <SmartLink
                     href={`/projects/${prevSubpage.slug}`}
                     unstyled
-                    style={{ textDecoration: "none", width: "260px", maxWidth: "100%" }}
+                    style={{
+                      textDecoration: "none",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "220px",
+                    }}
                   >
                     <Row
                       fillWidth
@@ -548,7 +539,7 @@ export default async function Project({
                       background="surface"
                       vertical="center"
                       gap="12"
-                      className="project-card external-link-card"
+                      className="project-card external-link-card subpage-nav-card"
                       style={{ height: "100%" }}
                     >
                       <span
@@ -556,12 +547,13 @@ export default async function Project({
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
+                          flexShrink: 0,
                           transform: "rotate(180deg)",
                         }}
                       >
                         <Icon name="arrowRight" size="s" onBackground="neutral-weak" />
                       </span>
-                      <Column gap="4" style={{ minWidth: 0 }}>
+                      <Column gap="4" style={{ minWidth: 0, flex: 1 }}>
                         <Text variant="label-default-xs" onBackground="neutral-weak">
                           {ui.previousLabel}
                         </Text>
@@ -583,8 +575,9 @@ export default async function Project({
                     unstyled
                     style={{
                       textDecoration: "none",
-                      width: "260px",
-                      maxWidth: "100%",
+                      flex: "1 1 0",
+                      minWidth: 0,
+                      maxWidth: "220px",
                       marginLeft: "auto",
                     }}
                   >
@@ -597,10 +590,10 @@ export default async function Project({
                       horizontal="end"
                       vertical="center"
                       gap="12"
-                      className="project-card external-link-card"
+                      className="project-card external-link-card subpage-nav-card"
                       style={{ height: "100%" }}
                     >
-                      <Column gap="4" align="end" style={{ minWidth: 0 }}>
+                      <Column gap="4" align="end" style={{ minWidth: 0, flex: 1 }}>
                         <Text variant="label-default-xs" onBackground="neutral-weak">
                           {ui.nextLabel}
                         </Text>
@@ -615,7 +608,7 @@ export default async function Project({
                       </Column>
                       <span
                         className="external-link-arrow"
-                        style={{ display: "inline-flex", alignItems: "center" }}
+                        style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}
                       >
                         <Icon name="arrowRight" size="s" onBackground="neutral-weak" />
                       </span>

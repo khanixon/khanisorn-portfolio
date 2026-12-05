@@ -1441,6 +1441,7 @@ export function FooterCityGame({
       >
         {headerLeft}
         <div
+          className="site-footer-actions"
           style={{
             display: "flex",
             alignItems: "center",

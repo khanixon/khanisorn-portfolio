@@ -1,5 +1,12 @@
 html {
   scroll-behavior: auto !important;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 :root {
@@ -596,6 +603,8 @@ a.card-icon-btn:hover * {
 .main-content-shell {
   padding-top: 48px;
   padding-bottom: 96px;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 @media (max-width: 768px) {
@@ -605,6 +614,22 @@ a.card-icon-btn:hover * {
 
   .site-footer {
     padding: 12px 8px 28px !important;
+  }
+
+  .site-footer-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .site-footer-actions {
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  .subpage-nav-card {
+    padding: 14px 12px !important;
+    gap: 8px !important;
   }
 
   .hero-bg-overlay {
@@ -789,6 +814,8 @@ a.card-icon-btn:hover * {
   background: #121318;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 16px 24px 28px;
+  max-width: 100%;
+  overflow-x: clip;
   color: #f6f5f8;
   --neutral-on-background-strong: #f6f5f8;
   --neutral-on-background-medium: #dcdbe3;
@@ -873,6 +900,11 @@ a.card-icon-btn:hover * {
 
 .runner-btn:hover .runner-leg-b {
   animation: pixel-run-leg-b 0.28s steps(1, end) infinite;
+}
+
+.project-article {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .project-article > :first-child {
