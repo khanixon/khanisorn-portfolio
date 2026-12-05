@@ -135,36 +135,35 @@ export function ShowcaseGallery({
           <ShowcaseSectionHeader title={section.title} />
           <div className="og-preview-grid">
             {section.items.map((preview) => (
-              <Column
+              <SmartLink
                 key={preview.url}
+                href={preview.url}
+                unstyled
                 fillWidth
-                gap="0"
-                radius="l"
-                border="neutral-alpha-medium"
-                background="surface"
-                className="project-card og-preview-card"
-                style={{ position: "relative", overflow: "hidden" }}
+                aria-label={preview.title}
+                style={{
+                  display: "flex",
+                  height: "100%",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                }}
               >
-                <SmartLink
-                  href={preview.url}
-                  unstyled
-                  aria-label={preview.title}
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    zIndex: 1,
-                    display: "block",
-                  }}
+                <Column
+                  fillWidth
+                  gap="0"
+                  radius="l"
+                  border="neutral-alpha-medium"
+                  background="surface"
+                  className="project-card og-preview-card"
+                  style={{ position: "relative", overflow: "hidden" }}
                 >
-                  {null}
-                </SmartLink>
-                <Row
-                  gap="16"
-                  padding="16"
-                  flex={1}
-                  vertical="start"
-                  style={{ minWidth: 0, pointerEvents: "none" }}
-                >
+                  <Row
+                    gap="16"
+                    padding="16"
+                    flex={1}
+                    vertical="start"
+                    style={{ minWidth: 0 }}
+                  >
                   <div
                     style={{
                       width: "44px",
@@ -241,6 +240,7 @@ export function ShowcaseGallery({
                   </Column>
                 </Row>
               </Column>
+              </SmartLink>
             ))}
           </div>
         </Column>

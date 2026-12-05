@@ -126,6 +126,15 @@ export default async function Project({
     tools.length > 0 ||
     team.length > 0;
 
+  const formatLinkHost = (url: string) => {
+    if (url.startsWith("mailto:")) return url.replace("mailto:", "");
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return url;
+    }
+  };
+
   // Find all pages belonging to this project
   const projectPages = allPosts
     .filter((p) => p.slug === parentSlug || p.metadata.parent === parentSlug)
@@ -492,13 +501,18 @@ export default async function Project({
                           fallbackIcon={resolveLinkIcon(item.url, item.label)}
                           size={22}
                         />
-                        <Text
-                          variant="heading-strong-s"
-                          onBackground="neutral-strong"
-                          className="external-link-title"
-                        >
-                          {item.label}
-                        </Text>
+                        <Column gap="4" style={{ minWidth: 0 }}>
+                          <Text
+                            variant="heading-strong-s"
+                            onBackground="neutral-strong"
+                            className="external-link-title"
+                          >
+                            {item.label}
+                          </Text>
+                          <Text variant="label-default-xs" onBackground="neutral-weak">
+                            {formatLinkHost(item.url)}
+                          </Text>
+                        </Column>
                       </Row>
                       <span
                         className="external-link-arrow"
