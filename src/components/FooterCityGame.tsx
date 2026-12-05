@@ -106,7 +106,13 @@ function CharacterIcon({ type }: { type: CharacterType }) {
   );
 }
 
-export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
+export function FooterCityGame({
+  headerLeft,
+  headerRight,
+}: {
+  headerLeft?: ReactNode;
+  headerRight?: ReactNode;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const expandWrapperRef = useRef<HTMLDivElement | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterType | null>(null);
@@ -1422,7 +1428,7 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
         maxWidth: "var(--responsive-width-m, 64rem)",
       }}
     >
-      {/* Top Bar: Minimal Character Selector (Left) + Copyright & Links (Right) */}
+      {/* Top Bar: Copyright (Left) + Social Links & Bonus Game Selector (Right) */}
       <div
         className="site-footer-top"
         style={{
@@ -1433,52 +1439,81 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
           flexWrap: "wrap",
         }}
       >
+        {headerLeft}
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "flex-start",
+            justifyContent: "flex-end",
             gap: "12px",
+            marginLeft: "auto",
+            flexWrap: "wrap",
           }}
         >
-          {(["dog", "cat"] as const).map((char) => {
-            const isActive = selectedCharacter === char;
-            const ariaLabel =
-              locale === "th"
-                ? char === "dog"
-                  ? "เล่นเป็นน้องหมา"
-                  : "เล่นเป็นน้องแมว"
-                : char === "dog"
-                  ? "Play as Dog"
-                  : "Play as Cat";
-            return (
-              <button
-                key={char}
-                type="button"
-                onClick={() => handleSelectCharacter(char)}
-                aria-label={ariaLabel}
-                aria-pressed={isActive}
-                className="runner-btn"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "32px",
-                  height: "32px",
-                  padding: 0,
-                  border: "none",
-                  background: "transparent",
-                  opacity: selectedCharacter && !isActive ? 0.45 : 1,
-                  cursor: "pointer",
-                  transition: "opacity 0.15s ease",
-                }}
-              >
-                <CharacterIcon type={char} />
-              </button>
-            );
-          })}
+          {headerRight}
+          {headerRight && (
+            <span
+              aria-hidden="true"
+              style={{
+                width: "1px",
+                height: "16px",
+                background: "rgba(255, 255, 255, 0.14)",
+              }}
+            />
+          )}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              gap: "var(--static-space-8)",
+            }}
+          >
+            {(["dog", "cat"] as const).map((char) => {
+              const isActive = selectedCharacter === char;
+              const tooltipLabel = char === "dog" ? "Dog Run" : "Cat Run";
+              const ariaLabel =
+                locale === "th"
+                  ? char === "dog"
+                    ? "เล่นเป็นน้องหมา"
+                    : "เล่นเป็นน้องแมว"
+                  : char === "dog"
+                    ? "Play as Dog"
+                    : "Play as Cat";
+              return (
+                <span
+                  key={char}
+                  className="has-tooltip"
+                  style={{ display: "inline-flex" }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSelectCharacter(char)}
+                    aria-label={ariaLabel}
+                    aria-pressed={isActive}
+                    className="runner-btn"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: "28px",
+                      height: "28px",
+                      padding: 0,
+                      border: "none",
+                      background: "transparent",
+                      opacity: selectedCharacter && !isActive ? 0.45 : 1,
+                      cursor: "pointer",
+                      transition: "opacity 0.15s ease",
+                    }}
+                  >
+                    <CharacterIcon type={char} />
+                  </button>
+                  <span className="tooltip-bubble">{tooltipLabel}</span>
+                </span>
+              );
+            })}
+          </div>
         </div>
-        {headerRight}
       </div>
 
       {/* Auto-sliding expandable City Runner Canvas */}

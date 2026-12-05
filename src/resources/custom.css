@@ -607,10 +607,6 @@ a.card-icon-btn:hover * {
     padding: 12px 8px 28px !important;
   }
 
-  .site-footer-top {
-    align-items: flex-end !important;
-  }
-
   .hero-bg-overlay {
     height: 240px !important;
     opacity: 0.75;
