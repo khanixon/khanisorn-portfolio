@@ -15,6 +15,7 @@ import {
 import { baseURL, getLocalizedContent, home as defaultHome, person, social } from "@/resources";
 import TableOfContents from "@/components/home/TableOfContents";
 import { ProfileAvatar } from "@/components/home/ProfileAvatar";
+import { CollapsibleProfileDetails } from "@/components/home/CollapsibleProfileDetails";
 import styles from "@/components/home/home.module.scss";
 import { getLocalizedProjects } from "@/utils/utils";
 import { resolveProjectInternalLinks } from "@/utils/projectLinks";
@@ -314,90 +315,93 @@ export default async function Home() {
                     </Text>
                   </Column>
                 </Row>
-                <div className="profile-contact-layout">
-                  <div className="profile-contact-info">
-                    <Row gap="12" vertical="center">
-                      <Icon onBackground="neutral-weak" name="checkCircle" size="s" />
-                      <Text
-                        variant="label-strong-s"
-                        style={{ color: "var(--status-available-text)", fontWeight: 600 }}
-                      >
-                        {ui.openToWork}
-                      </Text>
-                    </Row>
-                    {person.email && (
-                      <SmartLink
-                        href={`mailto:${person.email}`}
-                        unstyled
-                        className={styles.hover}
-                        style={{ cursor: "pointer", textDecoration: "none" }}
-                      >
-                        <Row gap="12" vertical="center">
-                          <Icon onBackground="neutral-weak" name="email" size="s" />
-                          <Text variant="label-strong-s" onBackground="neutral-medium">
-                            {person.email}
-                          </Text>
-                        </Row>
-                      </SmartLink>
-                    )}
-                    {person.phone && (
-                      <SmartLink
-                        href={`tel:${person.phone.replace(/-/g, "")}`}
-                        unstyled
-                        className={styles.hover}
-                        style={{ cursor: "pointer", textDecoration: "none" }}
-                      >
-                        <Row gap="12" vertical="center">
-                          <Icon onBackground="neutral-weak" name="phone" size="s" />
-                          <Text variant="label-strong-s" onBackground="neutral-medium">
-                            {person.phone}
-                          </Text>
-                        </Row>
-                      </SmartLink>
-                    )}
-                    {(localizedPerson.address || localizedPerson.location) && (
+
+                <CollapsibleProfileDetails collapseTriggerId={home.work.title}>
+                  <div className="profile-contact-layout">
+                    <div className="profile-contact-info">
                       <Row gap="12" vertical="center">
-                        <Icon onBackground="neutral-weak" name="mapPin" size="s" />
-                        <Text variant="body-default-s" onBackground="neutral-weak">
-                          {localizedPerson.address || localizedPerson.location}
+                        <Icon onBackground="neutral-weak" name="checkCircle" size="s" />
+                        <Text
+                          variant="label-strong-s"
+                          style={{ color: "var(--status-available-text)", fontWeight: 600 }}
+                        >
+                          {ui.openToWork}
                         </Text>
                       </Row>
+                      {person.email && (
+                        <SmartLink
+                          href={`mailto:${person.email}`}
+                          unstyled
+                          className={styles.hover}
+                          style={{ cursor: "pointer", textDecoration: "none" }}
+                        >
+                          <Row gap="12" vertical="center">
+                            <Icon onBackground="neutral-weak" name="email" size="s" />
+                            <Text variant="label-strong-s" onBackground="neutral-medium">
+                              {person.email}
+                            </Text>
+                          </Row>
+                        </SmartLink>
+                      )}
+                      {person.phone && (
+                        <SmartLink
+                          href={`tel:${person.phone.replace(/-/g, "")}`}
+                          unstyled
+                          className={styles.hover}
+                          style={{ cursor: "pointer", textDecoration: "none" }}
+                        >
+                          <Row gap="12" vertical="center">
+                            <Icon onBackground="neutral-weak" name="phone" size="s" />
+                            <Text variant="label-strong-s" onBackground="neutral-medium">
+                              {person.phone}
+                            </Text>
+                          </Row>
+                        </SmartLink>
+                      )}
+                      {(localizedPerson.address || localizedPerson.location) && (
+                        <Row gap="12" vertical="center">
+                          <Icon onBackground="neutral-weak" name="mapPin" size="s" />
+                          <Text variant="body-default-s" onBackground="neutral-weak">
+                            {localizedPerson.address || localizedPerson.location}
+                          </Text>
+                        </Row>
+                      )}
+                    </div>
+                    {social.length > 0 && (
+                      <div className="profile-social-chips">
+                        {social
+                          .filter((item) => item.essential && item.name !== "Email")
+                          .map(
+                            (item) =>
+                              item.link && (
+                                <SmartLink
+                                  key={item.name}
+                                  href={item.link}
+                                  unstyled
+                                  className="card-icon-btn has-tooltip profile-social-chip"
+                                  aria-label={item.name}
+                                >
+                                  <Icon name={item.icon} size="s" />
+                                  <span className="profile-social-label">{item.name}</span>
+                                  <span className="tooltip-bubble">{item.name}</span>
+                                </SmartLink>
+                              ),
+                          )}
+                      </div>
                     )}
                   </div>
-                  {social.length > 0 && (
-                    <div className="profile-social-chips">
-                      {social
-                        .filter((item) => item.essential && item.name !== "Email")
-                        .map(
-                          (item) =>
-                            item.link && (
-                              <SmartLink
-                                key={item.name}
-                                href={item.link}
-                                unstyled
-                                className="card-icon-btn has-tooltip profile-social-chip"
-                                aria-label={item.name}
-                              >
-                                <Icon name={item.icon} size="s" />
-                                <span className="profile-social-label">{item.name}</span>
-                                <span className="tooltip-bubble">{item.name}</span>
-                              </SmartLink>
-                            ),
-                        )}
-                    </div>
-                  )}
-                </div>
+                </CollapsibleProfileDetails>
 
                 {home.tableOfContent.display && (
                   <Column s={{ hide: true }} fillWidth gap="12">
-                    <div
-                      style={{
-                        width: "100%",
-                        height: "1px",
-                        background: "var(--neutral-alpha-medium)",
-                      }}
+                    <TableOfContents
+                      structure={structure}
+                      about={home}
+                      label={ui.onThisPage}
+                      collapsedIntroLabel={
+                        locale === "th" ? "แนะนำตัว และติดต่อ" : "Intro & Contact"
+                      }
                     />
-                    <TableOfContents structure={structure} about={home} label={ui.onThisPage} />
                   </Column>
                 )}
               </Column>

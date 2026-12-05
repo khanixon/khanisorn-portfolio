@@ -191,7 +191,7 @@ const home: Home = {
 
   technical: {
     display: true,
-    title: "ทักษะ",
+    title: "ทักษะทางเทคนิค",
     skills: [
       {
         title: "Programming",

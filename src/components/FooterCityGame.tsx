@@ -1391,21 +1391,31 @@ export function FooterCityGame({
         ctx.fillText(
           isThai ? "แตะหรือกด SPACE เพื่อเริ่ม" : "TAP OR PRESS SPACE TO START",
           width / 2,
-          30,
+          38,
         );
       } else if (s.status === "gameover") {
         ctx.textAlign = "center";
         ctx.fillStyle = "#fb7185";
+        ctx.font =
+          "700 11px ui-monospace, SFMono-Regular, Menlo, system-ui, sans-serif";
         ctx.fillText(
           s.gameOverReason === "vehicle"
             ? isThai
-              ? "เกือบไปแล้ว! · แตะหรือกด SPACE เพื่อเล่นใหม่"
-              : "PHEW! CLOSE CALL · TAP OR SPACE TO RETRY"
+              ? "เกือบไปแล้ว!"
+              : "PHEW! CLOSE CALL"
             : isThai
-              ? "อุ๊ย! ชนเข้าให้ · แตะหรือกด SPACE เพื่อเล่นใหม่"
-              : "WHOOPS! · TAP OR SPACE TO RETRY",
+              ? "อุ๊ย! ชนเข้าให้"
+              : "WHOOPS!",
           width / 2,
-          28,
+          34,
+        );
+        ctx.fillStyle = "#a8a7b5";
+        ctx.font =
+          "600 10px ui-monospace, SFMono-Regular, Menlo, system-ui, sans-serif";
+        ctx.fillText(
+          isThai ? "แตะหรือกด SPACE เพื่อเล่นใหม่" : "TAP OR SPACE TO RETRY",
+          width / 2,
+          49,
         );
       }
 

@@ -4,6 +4,39 @@ import React, { useCallback, useState } from "react";
 import { Media, type MediaProps } from "@once-ui-system/core";
 import { ImageZoomDialog } from "@/components/ImageZoomDialog";
 
+/** Session-level cache of already loaded/decoded image URLs to avoid shimmer flashes on navigation. */
+const loadedSrcCache = new Set<string>();
+const inFlightPreloads = new Set<string>();
+
+/** Preloads and decodes an image in the background so subsequent renders appear immediately. */
+export function preloadImage(src?: string) {
+  if (typeof window === "undefined" || !src) return;
+  if (loadedSrcCache.has(src) || inFlightPreloads.has(src)) return;
+  if (/\.(mp4|webm|mov)(\?.*)?$/i.test(src)) return;
+
+  inFlightPreloads.add(src);
+  const img = new window.Image();
+  img.decoding = "async";
+  img.src = src;
+
+  const markDone = () => {
+    inFlightPreloads.delete(src);
+    loadedSrcCache.add(src);
+  };
+
+  if (img.complete && img.naturalWidth > 0) {
+    img.decode?.().catch(() => {}).finally(markDone);
+    return;
+  }
+
+  img.onload = () => {
+    img.decode?.().catch(() => {}).finally(markDone);
+  };
+  img.onerror = () => {
+    inFlightPreloads.delete(src);
+  };
+}
+
 /**
  * Wraps Once UI <Media> with a shimmer skeleton overlay that clears
  * as soon as the underlying image finishes loading (works with lazy loading & cached images).
@@ -19,29 +52,36 @@ export function SkeletonMedia({
   alt,
   ...props
 }: MediaProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const [hovered, setHovered] = useState(false);
-
   const imageSrc = typeof src === "string" ? src : undefined;
   const isVideo = Boolean(imageSrc && /\.(mp4|webm|mov)(\?.*)?$/i.test(imageSrc));
   const canZoom = Boolean(enlarge && imageSrc && !isVideo);
 
-  const attachLoadListeners = useCallback((node: HTMLDivElement | null) => {
-    if (!node) return;
-    const img = node.querySelector("img");
-    if (!img) {
-      setLoaded(true);
-      return;
-    }
-    if (img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-      return;
-    }
-    const handleDone = () => setLoaded(true);
-    img.addEventListener("load", handleDone, { once: true });
-    img.addEventListener("error", handleDone, { once: true });
-  }, []);
+  const [loaded, setLoaded] = useState(() => Boolean(imageSrc && loadedSrcCache.has(imageSrc)));
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  const attachLoadListeners = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (!node) return;
+      const img = node.querySelector("img");
+      if (!img) {
+        setLoaded(true);
+        return;
+      }
+      if (img.complete && img.naturalWidth > 0) {
+        if (imageSrc) loadedSrcCache.add(imageSrc);
+        setLoaded(true);
+        return;
+      }
+      const handleDone = () => {
+        if (imageSrc) loadedSrcCache.add(imageSrc);
+        setLoaded(true);
+      };
+      img.addEventListener("load", handleDone, { once: true });
+      img.addEventListener("error", handleDone, { once: true });
+    },
+    [imageSrc],
+  );
 
   return (
     <>
@@ -161,15 +201,21 @@ export function SkeletonImage({
   loading = "lazy",
   onLoad,
   onError,
+  src,
   ...props
 }: React.ImgHTMLAttributes<HTMLImageElement>) {
-  const [loaded, setLoaded] = useState(false);
+  const imageSrc = typeof src === "string" ? src : undefined;
+  const [loaded, setLoaded] = useState(() => Boolean(imageSrc && loadedSrcCache.has(imageSrc)));
 
-  const handleRef = useCallback((img: HTMLImageElement | null) => {
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
-  }, []);
+  const handleRef = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img && img.complete && img.naturalWidth > 0) {
+        if (imageSrc) loadedSrcCache.add(imageSrc);
+        setLoaded(true);
+      }
+    },
+    [imageSrc],
+  );
 
   return (
     <div
@@ -197,10 +243,12 @@ export function SkeletonImage({
       )}
       <img
         {...props}
+        src={src}
         ref={handleRef}
         loading={loading}
         className={className}
         onLoad={(e) => {
+          if (imageSrc) loadedSrcCache.add(imageSrc);
           setLoaded(true);
           onLoad?.(e);
         }}

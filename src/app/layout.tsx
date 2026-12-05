@@ -14,6 +14,7 @@ import {
   SpacingToken,
 } from "@once-ui-system/core";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
+import { AssetPreloader } from "@/components/AssetPreloader";
 import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
 
 export async function generateMetadata() {
@@ -45,6 +46,7 @@ export default async function RootLayout({
       )}
     >
       <head>
+        <link rel="preload" as="image" href="/images/backgrounds/bg-dark.jpeg" />
         <script
           id="theme-init"
           dangerouslySetInnerHTML={{
@@ -100,6 +102,7 @@ export default async function RootLayout({
         />
       </head>
       <Providers>
+        <AssetPreloader />
         <Column
           as="body"
           background="page"

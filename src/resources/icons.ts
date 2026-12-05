@@ -33,6 +33,9 @@ import {
   PiGridFourDuotone,
   PiBookBookmarkDuotone,
   PiImageDuotone,
+  PiBrowsersDuotone,
+  PiFolderSimpleDuotone,
+  PiPaperPlaneTiltDuotone,
 } from "react-icons/pi";
 
 import {
@@ -97,6 +100,9 @@ export const iconLibrary: Record<string, IconType> = {
   calendar: HiCalendarDays,
   home: PiHouseDuotone,
   gallery: PiImageDuotone,
+  showcase: PiBrowsersDuotone,
+  folder: PiFolderSimpleDuotone,
+  contact: PiPaperPlaneTiltDuotone,
   discord: FaDiscord,
   eye: HiOutlineEye,
   eyeOff: HiOutlineEyeSlash,

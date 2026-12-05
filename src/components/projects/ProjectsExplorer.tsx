@@ -13,7 +13,7 @@ import {
 } from "@once-ui-system/core";
 import type { UIStrings } from "@/resources";
 import { resolveProjectInternalLinks } from "@/utils/projectLinks";
-import { SkeletonImage, SkeletonMedia } from "@/components/SkeletonMedia";
+import { SkeletonImage, SkeletonMedia, preloadImage } from "@/components/SkeletonMedia";
 
 export interface ProjectItem {
   slug: string;
@@ -101,6 +101,8 @@ export function ExplorerProjectCard({
         href={`/projects/${post.slug}`}
         className="project-card-link"
         aria-label={post.metadata.title}
+        onMouseEnter={() => preloadImage(imageSrc)}
+        onFocus={() => preloadImage(imageSrc)}
         style={{
           position: "absolute",
           inset: 0,

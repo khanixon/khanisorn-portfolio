@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Avatar } from "@once-ui-system/core";
 
 export function ProfileAvatar({
@@ -14,8 +14,34 @@ export function ProfileAvatar({
 }) {
   const [showReal, setShowReal] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
+  const [imagesReady, setImagesReady] = useState(false);
 
-  const secondarySrc = showReal ? cartoonSrc : realSrc;
+  // Preload and decode both avatars upfront so flipping is instant with zero flicker
+  useEffect(() => {
+    let cancelled = false;
+    const preload = (src: string) =>
+      new Promise<void>((resolve) => {
+        const img = new window.Image();
+        img.decoding = "sync";
+        img.src = src;
+        if (img.complete) {
+          img.decode?.().catch(() => {}).finally(() => resolve());
+          return;
+        }
+        img.onload = () => {
+          img.decode?.().catch(() => {}).finally(() => resolve());
+        };
+        img.onerror = () => resolve();
+      });
+
+    Promise.all([preload(realSrc), preload(cartoonSrc)]).then(() => {
+      if (!cancelled) setImagesReady(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [realSrc, cartoonSrc]);
 
   return (
     <button
@@ -36,7 +62,7 @@ export function ProfileAvatar({
         perspective: "900px",
       }}
     >
-      {/* 3D Flip Coin Avatar (both images stay mounted for zero-flicker swap) */}
+      {/* 3D Flip Coin Avatar (both images stay mounted & pre-decoded for instant swap) */}
       <div
         style={{
           position: "relative",
@@ -46,16 +72,18 @@ export function ProfileAvatar({
           transform: showReal ? "rotateY(0deg)" : "rotateY(180deg)",
         }}
       >
-        <div
-          aria-hidden="true"
-          className="skeleton-shimmer"
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: "999px",
-            pointerEvents: "none",
-          }}
-        />
+        {!imagesReady && (
+          <div
+            aria-hidden="true"
+            className="skeleton-shimmer"
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "999px",
+              pointerEvents: "none",
+            }}
+          />
+        )}
         <div
           style={{
             backfaceVisibility: "hidden",
@@ -79,10 +107,10 @@ export function ProfileAvatar({
         </div>
       </div>
 
-      {/* Mini preview thumbnail at bottom-right */}
+      {/* Mini preview thumbnail at bottom-right (both images kept mounted) */}
       <span
         aria-hidden="true"
-        className="skeleton-shimmer"
+        className={!imagesReady ? "skeleton-shimmer" : undefined}
         style={{
           position: "absolute",
           bottom: "0px",
@@ -92,6 +120,7 @@ export function ProfileAvatar({
           borderRadius: "999px",
           overflow: "hidden",
           border: "3px solid var(--static-white)",
+          background: "var(--surface-background)",
           transform: isHovered ? "translate(-3px, -3px)" : "translate(0, 0)",
           transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
           display: "block",
@@ -99,14 +128,33 @@ export function ProfileAvatar({
         }}
       >
         <img
-          src={secondarySrc}
+          src={cartoonSrc}
           alt=""
-          loading="lazy"
+          loading="eager"
+          decoding="sync"
           style={{
+            position: "absolute",
+            inset: 0,
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            display: "block",
+            opacity: showReal ? 1 : 0,
+            transition: "opacity 0.2s ease",
+          }}
+        />
+        <img
+          src={realSrc}
+          alt=""
+          loading="eager"
+          decoding="sync"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            opacity: showReal ? 0 : 1,
+            transition: "opacity 0.2s ease",
           }}
         />
       </span>

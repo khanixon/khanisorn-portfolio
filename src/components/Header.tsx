@@ -101,7 +101,7 @@ export const Header = () => {
                       className={`nav-item ${pathname === "/" ? "nav-item-selected" : ""}`}
                     >
                       <Row gap="8" vertical="center">
-                        <Icon name="home" size="s" onBackground="neutral-weak" />
+                        <Icon name="person" size="s" onBackground="neutral-weak" />
                         <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
                           {navLabels.home}
                         </Text>
@@ -116,7 +116,7 @@ export const Header = () => {
                       className={`nav-item mobile-nav-btn ${pathname === "/" ? "nav-item-selected" : ""}`}
                     >
                       <Column gap="2" horizontal="center" vertical="center">
-                        <Icon name="home" size="s" onBackground="neutral-weak" />
+                        <Icon name="person" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
                           className="mobile-nav-label-text"
@@ -140,7 +140,7 @@ export const Header = () => {
                       className={`nav-item ${pathname.startsWith("/projects") ? "nav-item-selected" : ""}`}
                     >
                       <Row gap="8" vertical="center">
-                        <Icon name="grid" size="s" onBackground="neutral-weak" />
+                        <Icon name="folder" size="s" onBackground="neutral-weak" />
                         <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
                           {navLabels.projects}
                         </Text>
@@ -155,7 +155,7 @@ export const Header = () => {
                       className={`nav-item mobile-nav-btn ${pathname.startsWith("/projects") ? "nav-item-selected" : ""}`}
                     >
                       <Column gap="2" horizontal="center" vertical="center">
-                        <Icon name="grid" size="s" onBackground="neutral-weak" />
+                        <Icon name="folder" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
                           className="mobile-nav-label-text"
@@ -178,7 +178,7 @@ export const Header = () => {
                       className={`nav-item ${pathname.startsWith("/showcase") || pathname.startsWith("/blog") ? "nav-item-selected" : ""}`}
                     >
                       <Row gap="8" vertical="center">
-                        <Icon name="gallery" size="s" onBackground="neutral-weak" />
+                        <Icon name="showcase" size="s" onBackground="neutral-weak" />
                         <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
                           {navLabels.showcase}
                         </Text>
@@ -193,7 +193,7 @@ export const Header = () => {
                       className={`nav-item mobile-nav-btn ${pathname.startsWith("/showcase") || pathname.startsWith("/blog") ? "nav-item-selected" : ""}`}
                     >
                       <Column gap="2" horizontal="center" vertical="center">
-                        <Icon name="gallery" size="s" onBackground="neutral-weak" />
+                        <Icon name="showcase" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
                           className="mobile-nav-label-text"
@@ -216,7 +216,7 @@ export const Header = () => {
                       className={`nav-item ${pathname.startsWith("/contact") ? "nav-item-selected" : ""}`}
                     >
                       <Row gap="8" vertical="center">
-                        <Icon name="person" size="s" onBackground="neutral-weak" />
+                        <Icon name="contact" size="s" onBackground="neutral-weak" />
                         <Text variant="label-strong-s" style={{ lineHeight: 1 }}>
                           {navLabels.contact}
                         </Text>
@@ -231,7 +231,7 @@ export const Header = () => {
                       className={`nav-item mobile-nav-btn ${pathname.startsWith("/contact") ? "nav-item-selected" : ""}`}
                     >
                       <Column gap="2" horizontal="center" vertical="center">
-                        <Icon name="person" size="s" onBackground="neutral-weak" />
+                        <Icon name="contact" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
                           className="mobile-nav-label-text"

@@ -18,15 +18,36 @@ interface TableOfContentsProps {
     };
   };
   label?: string;
+  collapsedIntroLabel?: string;
 }
 
 const TableOfContents: React.FC<TableOfContentsProps> = ({
   structure,
   about,
   label = "On this page",
+  collapsedIntroLabel,
 }) => {
   const visibleSections = structure.filter((section) => section.display);
   const [activeId, setActiveId] = useState<string>(visibleSections[0]?.title || "");
+  const [isContactCollapsed, setIsContactCollapsed] = useState(false);
+
+  useEffect(() => {
+    const syncInitial = () => {
+      const el = document.querySelector("[data-contact-collapsed]");
+      if (el) {
+        setIsContactCollapsed(el.getAttribute("data-contact-collapsed") === "true");
+      }
+    };
+    const handleToggle = (e: Event) => {
+      const detail = (e as CustomEvent<{ collapsed?: boolean }>).detail;
+      if (typeof detail?.collapsed === "boolean") {
+        setIsContactCollapsed(detail.collapsed);
+      }
+    };
+    syncInitial();
+    window.addEventListener("profile-contact-toggle", handleToggle);
+    return () => window.removeEventListener("profile-contact-toggle", handleToggle);
+  }, []);
 
   useEffect(() => {
     const ids = structure.filter((s) => s.display).map((s) => s.title);
@@ -45,6 +66,14 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
           }
         }
       }
+      const isAtBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 24;
+      if (isAtBottom) {
+        current = ids[ids.length - 1];
+      }
+
       setActiveId(current);
     };
 
@@ -53,7 +82,16 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [structure]);
 
-  const scrollTo = (id: string, offset: number) => {
+  const scrollTo = (id: string, offset: number, scrollToTop = false) => {
+    if (scrollToTop) {
+      setActiveId(id);
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+      return;
+    }
+
     const element = document.getElementById(id);
     if (element) {
       const elementPosition = element.getBoundingClientRect().top;
@@ -86,6 +124,10 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
       </Text>
       {visibleSections.map((section, sectionIndex) => {
         const isActive = activeId === section.title;
+        const displayTitle =
+          sectionIndex === 0 && isContactCollapsed && collapsedIntroLabel
+            ? collapsedIntroLabel
+            : section.title;
         return (
           <Column key={sectionIndex} gap="12">
             <Flex
@@ -93,7 +135,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
               gap="12"
               vertical="center"
               style={{ cursor: "pointer" }}
-              onClick={() => scrollTo(section.title, 80)}
+              onClick={() => scrollTo(section.title, 80, sectionIndex === 0)}
             >
               <Icon
                 name={(section.icon as any) || "document"}
@@ -104,7 +146,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
                 variant="label-strong-m"
                 onBackground={isActive ? "brand-weak" : "neutral-weak"}
               >
-                {section.title}
+                {displayTitle}
               </Text>
             </Flex>
             {about.tableOfContent.subItems && (
