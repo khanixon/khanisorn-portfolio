@@ -826,6 +826,50 @@ a.card-icon-btn:hover * {
   animation: skeleton-shimmer-move 1.6s ease-in-out infinite;
 }
 
+@keyframes pixel-run-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pixel-run-leg-a {
+  0%,
+  49% {
+    transform: translateY(0);
+  }
+  50%,
+  100% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pixel-run-leg-b {
+  0%,
+  49% {
+    transform: translateY(-2px);
+  }
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.runner-btn:hover .runner-sprite {
+  animation: pixel-run-bob 0.28s steps(2, end) infinite;
+}
+
+.runner-btn:hover .runner-leg-a {
+  animation: pixel-run-leg-a 0.28s steps(1, end) infinite;
+}
+
+.runner-btn:hover .runner-leg-b {
+  animation: pixel-run-leg-b 0.28s steps(1, end) infinite;
+}
+
 .project-article > :first-child {
   margin-top: 0 !important;
 }
