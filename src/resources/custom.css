@@ -600,7 +600,7 @@ a.card-icon-btn:hover * {
 
 @media (max-width: 768px) {
   .main-content-shell {
-    padding: 40px 8px 36px !important;
+    padding: 20px 8px 36px !important;
   }
 
   .hero-bg-overlay {
@@ -610,14 +610,25 @@ a.card-icon-btn:hover * {
 
   .nav-pill {
     padding: 3px !important;
+    max-width: calc(100vw - 12px);
   }
 }
 
 .mobile-nav-btn {
   height: auto !important;
-  min-height: 46px;
-  min-width: 52px;
-  padding: 6px 8px !important;
+  min-height: 44px;
+  min-width: 0;
+  padding: 5px 6px !important;
+}
+
+@media (max-width: 400px) {
+  .mobile-nav-btn {
+    padding: 4px !important;
+  }
+
+  .mobile-nav-label-text {
+    font-size: 9.5px !important;
+  }
 }
 
 .breadcrumb-link {

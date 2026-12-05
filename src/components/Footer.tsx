@@ -55,7 +55,6 @@ export const Footer = () => {
             ))}
         </Row>
       </Row>
-      <Row style={{ height: "68px" }} hide s={{ hide: false }} />
     </Row>
   );
 };

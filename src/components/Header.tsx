@@ -77,9 +77,7 @@ export const Header = () => {
         horizontal="center"
         data-border="rounded"
         s={{
-          position: "fixed",
           padding: "4",
-          style: { top: "auto" },
         }}
       >
         <Row fillWidth horizontal="center">
@@ -92,7 +90,7 @@ export const Header = () => {
             zIndex={1}
             className="nav-pill"
           >
-            <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
+            <Row gap="4" s={{ gap: "2" }} vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
                 <>
                   <Row s={{ hide: true }}>
@@ -121,7 +119,8 @@ export const Header = () => {
                         <Icon name="home" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
-                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                          className="mobile-nav-label-text"
+                          style={{ lineHeight: 1.1, fontSize: "10px", whiteSpace: "nowrap" }}
                         >
                           {navLabels.home}
                         </Text>
@@ -159,7 +158,8 @@ export const Header = () => {
                         <Icon name="grid" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
-                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                          className="mobile-nav-label-text"
+                          style={{ lineHeight: 1.1, fontSize: "10px", whiteSpace: "nowrap" }}
                         >
                           {navLabels.projects}
                         </Text>
@@ -196,7 +196,8 @@ export const Header = () => {
                         <Icon name="gallery" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
-                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                          className="mobile-nav-label-text"
+                          style={{ lineHeight: 1.1, fontSize: "10px", whiteSpace: "nowrap" }}
                         >
                           {navLabels.showcase}
                         </Text>
@@ -233,7 +234,8 @@ export const Header = () => {
                         <Icon name="person" size="s" onBackground="neutral-weak" />
                         <Text
                           variant="label-strong-xs"
-                          style={{ lineHeight: 1.1, fontSize: "10.5px", whiteSpace: "nowrap" }}
+                          className="mobile-nav-label-text"
+                          style={{ lineHeight: 1.1, fontSize: "10px", whiteSpace: "nowrap" }}
                         >
                           {navLabels.contact}
                         </Text>

@@ -9,13 +9,7 @@
 }
 
 @media (max-width: breakpoints.$s) {
-    .position {
-        top: auto;
-        bottom: var(--static-space-4);
-    }
-
     .mask {
-        transform: rotate(180deg);
-        bottom: 0;
+        bottom: auto;
     }
 }
