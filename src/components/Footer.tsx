@@ -52,8 +52,6 @@ export const Footer = () => {
       as="footer"
       className="site-footer"
       fillWidth
-      paddingY="8"
-      paddingX="16"
       horizontal="center"
       s={{ direction: "column" }}
     >

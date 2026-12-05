@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/utils/i18n";
 
 type CharacterType = "dog" | "cat";
 
@@ -49,8 +50,8 @@ interface SmokePuff {
   life: number;
 }
 
-const GROUND_OFFSET = 16;
-const CANVAS_HEIGHT = 96;
+const GROUND_OFFSET = 22;
+const CANVAS_HEIGHT = 128;
 const PLAYER_X = 38;
 const PLAYER_SIZE = 24;
 const GRAVITY = 0.62;
@@ -110,8 +111,22 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
   const expandWrapperRef = useRef<HTMLDivElement | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterType | null>(null);
   const [highScore, setHighScore] = useState(0);
+  const [locale, setLocale] = useState<Locale>("th");
   const highScoreRef = useRef(0);
   const characterRef = useRef<CharacterType>("dog");
+  const localeRef = useRef<Locale>("th");
+
+  useEffect(() => {
+    const readLocale = () => {
+      const match = document.cookie.match(/(?:^|;\s*)locale=(th|en)/);
+      const next: Locale = match?.[1] === "en" ? "en" : "th";
+      localeRef.current = next;
+      setLocale((prev) => (prev === next ? prev : next));
+    };
+    readLocale();
+    const id = setInterval(readLocale, 400);
+    return () => clearInterval(id);
+  }, []);
 
   const stateRef = useRef({
     status: "ready" as
@@ -132,6 +147,9 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
     btsTrackOffset: 0,
     btsX: -220,
     btsTimer: 220,
+    planeX: -90,
+    planeY: 20,
+    planeTimer: 520,
     introFrame: 0,
     reactionFrame: 0,
     gameOverReason: "static" as "static" | "vehicle",
@@ -828,6 +846,26 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
       }
     };
 
+    const drawAirplane = (px: number, py: number, frame: number) => {
+      if (px < -40 || px > width + 40) return;
+
+      // Minimal distant passenger plane silhouette
+      ctx.fillStyle = "#3e4150";
+      ctx.fillRect(px, py - 3, 3, 3); // tail fin
+      ctx.fillRect(px, py, 14, 2); // fuselage
+      ctx.fillRect(px + 5, py + 2, 5, 1.5); // wing
+
+      // Blinking navigation & strobe lights
+      const blink = Math.floor(frame / 16) % 3;
+      if (blink === 0) {
+        ctx.fillStyle = "#fb7185";
+        ctx.fillRect(px + 6, py + 2, 1.5, 1.5); // red beacon
+      } else if (blink === 1) {
+        ctx.fillStyle = "#f6f5f8";
+        ctx.fillRect(px + 13, py, 1.5, 1.5); // white strobe
+      }
+    };
+
     const drawBtsLayer = (trackOffset: number, btsX: number) => {
       const groundY = CANVAS_HEIGHT - GROUND_OFFSET;
       const trackY = groundY - 26;
@@ -880,6 +918,11 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
       if (!Array.isArray(s.smokePuffs)) {
         s.smokePuffs = [];
       }
+      if (typeof s.planeTimer !== "number") {
+        s.planeTimer = 520;
+        s.planeX = -90;
+        s.planeY = 20;
+      }
 
       if (s.status === "ready") {
         s.playerX = PLAYER_X;
@@ -919,6 +962,21 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
           if (s.btsX > width + 60) {
             s.btsX = -220;
             s.btsTimer = 380 + Math.floor(Math.random() * 340);
+          }
+        }
+
+        // Rare airplane flying across upper sky
+        if (s.planeTimer > 0) {
+          s.planeTimer -= 1;
+          if (s.planeTimer <= 0) {
+            s.planeX = -80;
+            s.planeY = 18 + Math.floor(Math.random() * 10);
+          }
+        } else {
+          s.planeX += 1.35;
+          if (s.planeX > width + 60) {
+            s.planeX = -90;
+            s.planeTimer = 780 + Math.floor(Math.random() * 620);
           }
         }
 
@@ -1202,6 +1260,9 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
       }
 
       ctx.clearRect(0, 0, width, CANVAS_HEIGHT);
+      if (s.planeTimer <= 0) {
+        drawAirplane(s.planeX, s.planeY, s.legFrame);
+      }
       drawSkyline();
       drawBtsLayer(s.btsTrackOffset, s.btsX);
 
@@ -1215,7 +1276,7 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
 
       ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
       for (let gx = -s.roadOffset; gx < width; gx += 28) {
-        ctx.fillRect(gx, groundY + 6, 12, 2);
+        ctx.fillRect(gx, groundY + 9, 12, 2);
       }
 
       for (const obs of s.obstacles) {
@@ -1234,13 +1295,18 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
           drawCat(s.otherCharX, catHop, s.legFrame * 1.35, false);
         }
 
-        // Bark effect ("WOOF!" + sound lines) during Beat 1 of intro
+        // Bark effect ("WOOF!" / "โฮ่ง!") during Beat 1 of intro
         if (s.introFrame <= 40) {
           const barkY = CANVAS_HEIGHT - GROUND_OFFSET - PLAYER_SIZE - 6;
           ctx.fillStyle = "#fb7185";
-          ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.font =
+            "700 10px ui-monospace, SFMono-Regular, Menlo, system-ui, sans-serif";
           ctx.textAlign = "left";
-          ctx.fillText("WOOF!", dogX + 18, barkY);
+          ctx.fillText(
+            localeRef.current === "th" ? "โฮ่ง!" : "WOOF!",
+            dogX + 18,
+            barkY,
+          );
           ctx.fillRect(dogX + 26, barkY + 6, 4, 1.5);
           ctx.fillRect(dogX + 25, barkY + 9, 5, 1.5);
         }
@@ -1294,12 +1360,19 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
         if (s.gameOverReason === "vehicle" && s.reactionFrame < 26) {
           ctx.textAlign = "left";
           ctx.fillStyle = "#dcdbe3";
-          ctx.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
-          ctx.fillText("SKRRRT!", s.playerX + 30, CANVAS_HEIGHT - GROUND_OFFSET - 26);
+          ctx.font =
+            "700 9px ui-monospace, SFMono-Regular, Menlo, system-ui, sans-serif";
+          ctx.fillText(
+            localeRef.current === "th" ? "เอี๊ยดด!" : "SKRRRT!",
+            s.playerX + 30,
+            CANVAS_HEIGHT - GROUND_OFFSET - 26,
+          );
         }
       }
 
-      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      const isThai = localeRef.current === "th";
+      ctx.font =
+        "600 11px ui-monospace, SFMono-Regular, Menlo, system-ui, sans-serif";
       ctx.textAlign = "right";
       const currentScore = String(Math.floor(s.score)).padStart(4, "0");
       const bestScore = String(highScoreRef.current).padStart(4, "0");
@@ -1309,14 +1382,22 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
       if (s.status === "ready") {
         ctx.textAlign = "center";
         ctx.fillStyle = "#a8a7b5";
-        ctx.fillText("TAP OR PRESS SPACE TO START", width / 2, 30);
+        ctx.fillText(
+          isThai ? "แตะหรือกด SPACE เพื่อเริ่ม" : "TAP OR PRESS SPACE TO START",
+          width / 2,
+          30,
+        );
       } else if (s.status === "gameover") {
         ctx.textAlign = "center";
         ctx.fillStyle = "#fb7185";
         ctx.fillText(
           s.gameOverReason === "vehicle"
-            ? "PHEW! CLOSE CALL · TAP OR SPACE TO RETRY"
-            : "WHOOPS! · TAP OR SPACE TO RETRY",
+            ? isThai
+              ? "เกือบไปแล้ว! · แตะหรือกด SPACE เพื่อเล่นใหม่"
+              : "PHEW! CLOSE CALL · TAP OR SPACE TO RETRY"
+            : isThai
+              ? "อุ๊ย! ชนเข้าให้ · แตะหรือกด SPACE เพื่อเล่นใหม่"
+              : "WHOOPS! · TAP OR SPACE TO RETRY",
           width / 2,
           28,
         );
@@ -1339,12 +1420,11 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
       style={{
         width: "100%",
         maxWidth: "var(--responsive-width-m, 64rem)",
-        padding: "0 16px",
-        marginTop: "6px",
       }}
     >
       {/* Top Bar: Minimal Character Selector (Left) + Copyright & Links (Right) */}
       <div
+        className="site-footer-top"
         style={{
           display: "flex",
           alignItems: "center",
@@ -1363,12 +1443,20 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
         >
           {(["dog", "cat"] as const).map((char) => {
             const isActive = selectedCharacter === char;
+            const ariaLabel =
+              locale === "th"
+                ? char === "dog"
+                  ? "เล่นเป็นน้องหมา"
+                  : "เล่นเป็นน้องแมว"
+                : char === "dog"
+                  ? "Play as Dog"
+                  : "Play as Cat";
             return (
               <button
                 key={char}
                 type="button"
                 onClick={() => handleSelectCharacter(char)}
-                aria-label={char === "dog" ? "Play as Dog" : "Play as Cat"}
+                aria-label={ariaLabel}
                 aria-pressed={isActive}
                 className="runner-btn"
                 style={{
@@ -1405,12 +1493,13 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
           }
         }}
         style={{
-          maxHeight: isExpanded ? `${CANVAS_HEIGHT + 12}px` : "0px",
+          maxHeight: isExpanded ? `${CANVAS_HEIGHT + 22}px` : "0px",
           opacity: isExpanded ? 1 : 0,
           overflow: "hidden",
-          marginTop: isExpanded ? "8px" : "0px",
+          marginTop: isExpanded ? "10px" : "0px",
+          marginBottom: isExpanded ? "10px" : "0px",
           transition:
-            "max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.25s ease",
+            "max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.25s ease, margin-bottom 0.25s ease",
         }}
       >
         {isExpanded && (
@@ -1424,7 +1513,11 @@ export function FooterCityGame({ headerRight }: { headerRight?: ReactNode }) {
             onPointerUp={releaseJump}
             onPointerCancel={releaseJump}
             onPointerLeave={releaseJump}
-            aria-label={`City Runner game (${selectedCharacter})${highScore > 0 ? `, high score ${highScore}` : ""}`}
+            aria-label={
+              locale === "th"
+                ? `เกม City Runner (${selectedCharacter === "dog" ? "หมา" : "แมว"})${highScore > 0 ? `, คะแนนสูงสุด ${highScore}` : ""}`
+                : `City Runner game (${selectedCharacter})${highScore > 0 ? `, high score ${highScore}` : ""}`
+            }
             style={{
               display: "block",
               width: "100%",
